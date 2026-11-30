@@ -11,12 +11,12 @@
       "cash": 1672335.3333333333,
       "quantity": 0.0,
       "buy_price": null,
-      "reference": 500821694.0
+      "reference": 502147705.0
     },
     "XRP": {
-      "cash": 1672335.3333333333,
-      "quantity": 0.0,
-      "buy_price": null,
+      "cash": 0.0,
+      "quantity": 5.899879570150687,
+      "buy_price": 283169.0,
       "reference": 284763.0
     }
   }
