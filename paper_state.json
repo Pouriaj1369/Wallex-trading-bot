@@ -8,9 +8,9 @@
       "reference": 17965738540.0
     },
     "ETH": {
-      "cash": 1672335.3333333333,
-      "quantity": 0.0,
-      "buy_price": null,
+      "cash": 0.0,
+      "quantity": 0.0033615382599726396,
+      "buy_price": 496993599.0,
       "reference": 502147705.0
     },
     "XRP": {
