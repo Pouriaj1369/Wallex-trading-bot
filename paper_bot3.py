@@ -1,3 +1,4 @@
+
 import json
 import os
 import urllib.request
@@ -7,8 +8,10 @@ STATE_FILE = "paper_state.json"
 
 INITIAL_USDT = 17
 COINS = ["BTC", "ETH", "XRP"]
-BUY_DROP = 0.01
+
+BUY_DROP = 0.005
 SELL_RISE = 0.015
+PAPER_FEE_RATE = 0.001
 
 with urllib.request.urlopen(URL, timeout=20) as response:
     data = json.loads(response.read())
@@ -16,9 +19,7 @@ with urllib.request.urlopen(URL, timeout=20) as response:
 markets = data["result"]["markets"]
 
 def get_price(symbol):
-    market = next(
-        m for m in markets if m["symbol"] == symbol
-    )
+    market = next(m for m in markets if m["symbol"] == symbol)
     return float(market["price"])
 
 usdt_price = get_price("USDTTMN")
@@ -52,16 +53,26 @@ for coin in COINS:
     price = prices[coin]
 
     if item["quantity"] == 0:
+        if price > item["reference"]:
+            item["reference"] = price
+
         if price <= item["reference"] * (1 - BUY_DROP):
-            item["quantity"] = item["cash"] / price
-            item["cash"] = 0.0
-            item["buy_price"] = price
-            print(coin, "PAPER BUY", price)
+            if item["cash"] > 0:
+                item["quantity"] = (
+                    item["cash"] * (1 - PAPER_FEE_RATE) / price
+                )
+                item["cash"] = 0.0
+                item["buy_price"] = price
+                print(coin, "PAPER BUY", price)
+            else:
+                print(coin, "NO CASH")
         else:
             print(coin, "WAITING", price)
 
     elif price >= item["buy_price"] * (1 + SELL_RISE):
-        item["cash"] = item["quantity"] * price
+        item["cash"] = (
+            item["quantity"] * price * (1 - PAPER_FEE_RATE)
+        )
         item["quantity"] = 0.0
         item["buy_price"] = None
         item["reference"] = price
@@ -75,7 +86,9 @@ total_value = 0.0
 for coin in COINS:
     item = state["coins"][coin]
     total_value += item["cash"]
-    total_value += item["quantity"] * prices[coin]
+    total_value += (
+        item["quantity"] * prices[coin] * (1 - PAPER_FEE_RATE)
+    )
 
 print("Total value in USDT:", round(total_value / usdt_price, 4))
 print("Paper trading only. No real orders.")
