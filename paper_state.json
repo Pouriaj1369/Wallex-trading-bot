@@ -2,10 +2,10 @@
   "initial_usdt": 17,
   "coins": {
     "BTC": {
-      "cash": 0.0,
-      "quantity": 9.504102869004764e-05,
-      "buy_price": 17821518081.0,
-      "reference": 18243507737.0
+      "cash": 1718532.8279451102,
+      "quantity": 0.0,
+      "buy_price": null,
+      "reference": 18100110076.0
     },
     "ETH": {
       "cash": 0.0,
