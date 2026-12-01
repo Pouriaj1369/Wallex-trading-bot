@@ -2,15 +2,15 @@
   "initial_usdt": 17,
   "coins": {
     "BTC": {
-      "cash": 1695470.8821186423,
-      "quantity": 0.0,
-      "buy_price": null,
+      "cash": 0.0,
+      "quantity": 9.504102869004764e-05,
+      "buy_price": 17821518081.0,
       "reference": 18243507737.0
     },
     "ETH": {
-      "cash": 1705414.0350346144,
-      "quantity": 0.0,
-      "buy_price": null,
+      "cash": 0.0,
+      "quantity": 0.003406232901631728,
+      "buy_price": 500173849.0,
       "reference": 511199999.0
     },
     "XRP": {
