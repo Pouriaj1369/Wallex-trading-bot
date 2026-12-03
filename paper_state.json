@@ -7,7 +7,7 @@
       "buy_price": 17939427950.0,
       "reference": 18100110076.0,
       "invested_cash": 1718532.8279451102,
-      "buy_time": null
+      "buy_time": "2026-12-03T13:59:48.669522+00:00"
     },
     "ETH": {
       "cash": 0.0,
@@ -15,7 +15,7 @@
       "buy_price": 500173849.0,
       "reference": 511199999.0,
       "invested_cash": 1705414.0350346144,
-      "buy_time": null
+      "buy_time": "2026-12-03T13:59:48.669549+00:00"
     },
     "XRP": {
       "cash": 0.0,
@@ -23,8 +23,39 @@
       "buy_price": 283169.0,
       "reference": 284763.0,
       "invested_cash": 1672335.3333333333,
-      "buy_time": null
+      "buy_time": "2026-12-03T13:59:48.669557+00:00"
     }
   },
-  "trade_history": []
+  "trade_history": [
+    {
+      "time": "2026-12-03T13:59:48.669522+00:00",
+      "coin": "BTC",
+      "type": "BUY",
+      "price": 17939427950.0,
+      "quantity": 9.570061542108231e-05,
+      "invested": 1718532.8279451102,
+      "legacy_import": true,
+      "note": "Original buy time unknown; imported existing position"
+    },
+    {
+      "time": "2026-12-03T13:59:48.669549+00:00",
+      "coin": "ETH",
+      "type": "BUY",
+      "price": 500173849.0,
+      "quantity": 0.003406232901631728,
+      "invested": 1705414.0350346144,
+      "legacy_import": true,
+      "note": "Original buy time unknown; imported existing position"
+    },
+    {
+      "time": "2026-12-03T13:59:48.669557+00:00",
+      "coin": "XRP",
+      "type": "BUY",
+      "price": 283169.0,
+      "quantity": 5.899879570150687,
+      "invested": 1672335.3333333333,
+      "legacy_import": true,
+      "note": "Original buy time unknown; imported existing position"
+    }
+  ]
 }
