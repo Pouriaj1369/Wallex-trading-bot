@@ -10,9 +10,9 @@ STATE_FILE = "paper_state.json"
 INITIAL_USDT = 17
 COINS = ["BTC", "ETH", "XRP"]
 
-# تنظیمات فعلی حفظ شده‌اند
 BUY_DROP = 0.005
 SELL_RISE = 0.015
+STOP_LOSS = 0.03
 PAPER_FEE_RATE = 0.001
 
 
@@ -38,13 +38,14 @@ def get_price(symbol):
 
 
 usdt_price = get_price("USDTTMN")
+
 prices = {
     coin: get_price(coin + "TMN")
     for coin in COINS
 }
 
 
-# خواندن وضعیت قبلی یا ساخت وضعیت جدید
+# خواندن وضعیت قبلی
 if os.path.exists(STATE_FILE):
     with open(STATE_FILE, "r") as f:
         state = json.load(f)
@@ -72,7 +73,7 @@ else:
 state.setdefault("trade_history", [])
 
 
-# اصلاح اطلاعات موقعیت‌های قبلی بدون حذف خریدها
+# حفظ و تکمیل اطلاعات قبلی
 for coin in COINS:
     item = state["coins"][coin]
 
@@ -85,7 +86,7 @@ for coin in COINS:
             / (1 - PAPER_FEE_RATE)
         )
 
-    # ثبت موقعیت قدیمی که زمان خرید آن مشخص نبوده
+    # ثبت موقعیت‌های قدیمی در تاریخچه
     if item["quantity"] > 0 and item["buy_time"] is None:
         migration_time = now()
         item["buy_time"] = migration_time
@@ -104,7 +105,7 @@ for coin in COINS:
         print(coin, "OLD POSITION ADDED TO HISTORY")
 
 
-# اجرای منطق خرید و فروش
+# اجرای معاملات
 for coin in COINS:
     item = state["coins"][coin]
     price = prices[coin]
@@ -118,6 +119,7 @@ for coin in COINS:
 
             if item["cash"] > 0:
                 invested = item["cash"]
+
                 quantity = (
                     invested * (1 - PAPER_FEE_RATE) / price
                 )
@@ -130,16 +132,28 @@ for coin in COINS:
                 item["invested_cash"] = invested
                 item["buy_time"] = buy_time
 
+                # حد ضرر فقط برای خرید جدید
+                item["stop_loss_price"] = (
+                    price * (1 - STOP_LOSS)
+                )
+
                 state["trade_history"].append({
                     "time": buy_time,
                     "coin": coin,
                     "type": "BUY",
                     "price": price,
                     "quantity": quantity,
-                    "invested": invested
+                    "invested": invested,
+                    "stop_loss_price": item["stop_loss_price"],
+                    "stop_loss_rate": STOP_LOSS
                 })
 
                 print(coin, "PAPER BUY", price)
+                print(
+                    coin,
+                    "STOP LOSS PRICE",
+                    round(item["stop_loss_price"], 2)
+                )
 
             else:
                 print(coin, "NO CASH")
@@ -147,19 +161,40 @@ for coin in COINS:
         else:
             print(coin, "WAITING", price)
 
-    elif price >= item["buy_price"] * (1 + SELL_RISE):
+    else:
+
+        stop_loss_price = item.get("stop_loss_price")
+
+        # بررسی حد ضرر خریدهای جدید
+        if (
+            stop_loss_price is not None
+            and price <= stop_loss_price
+        ):
+            exit_type = "STOP_LOSS"
+            exit_reason = "3 percent stop loss"
+
+        # بررسی حد سود
+        elif price >= item["buy_price"] * (1 + SELL_RISE):
+            exit_type = "SELL"
+            exit_reason = "Take profit"
+
+        else:
+            print(coin, "HOLD", price)
+            continue
 
         proceeds = (
             item["quantity"] * price * (1 - PAPER_FEE_RATE)
         )
 
         profit = proceeds - item["invested_cash"]
+
         sell_time = now()
 
         state["trade_history"].append({
             "time": sell_time,
             "coin": coin,
-            "type": "SELL",
+            "type": exit_type,
+            "reason": exit_reason,
             "buy_time": item["buy_time"],
             "buy_price": item["buy_price"],
             "sell_price": price,
@@ -176,18 +211,18 @@ for coin in COINS:
         item["buy_time"] = None
         item["reference"] = price
 
-        print(coin, "PAPER SELL", price)
-        print(coin, "TRADE PROFIT TMN", round(profit, 2))
+        # پاک کردن حد ضرر بعد از بسته شدن موقعیت
+        item.pop("stop_loss_price", None)
 
-    else:
-        print(coin, "HOLD", price)
+        print(coin, exit_type, price)
+        print(coin, "TRADE PROFIT TMN", round(profit, 2))
 
 
 # محاسبه سود و زیان
 realized_profit = sum(
     trade.get("profit", 0)
     for trade in state["trade_history"]
-    if trade["type"] == "SELL"
+    if trade["type"] in ("SELL", "STOP_LOSS")
 )
 
 unrealized_profit = 0.0
@@ -213,7 +248,7 @@ for coin in COINS:
 
 closed_trades = sum(
     1 for trade in state["trade_history"]
-    if trade["type"] == "SELL"
+    if trade["type"] in ("SELL", "STOP_LOSS")
 )
 
 buy_trades = sum(
@@ -221,7 +256,8 @@ buy_trades = sum(
     if trade["type"] == "BUY"
 )
 
-# نمایش گزارش
+
+# گزارش نهایی
 print("Realized profit TMN:", round(realized_profit, 2))
 print("Unrealized profit TMN:", round(unrealized_profit, 2))
 print("Total value in USDT:", round(total_value / usdt_price, 4))
@@ -229,6 +265,8 @@ print("Buy records:", buy_trades)
 print("Closed trades:", closed_trades)
 print("Paper trading only. No real orders.")
 
+
 # ذخیره وضعیت
 with open(STATE_FILE, "w") as f:
     json.dump(state, f, indent=2)
+
