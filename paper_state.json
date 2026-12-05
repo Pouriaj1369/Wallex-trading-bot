@@ -57,5 +57,25 @@
       "legacy_import": true,
       "note": "Original buy time unknown; imported existing position"
     }
-  ]
+  ],
+  "price_history": {
+    "BTC": [
+      {
+        "time": "2026-12-05T08:47:17.909390+00:00",
+        "price": 14009999999.0
+      }
+    ],
+    "ETH": [
+      {
+        "time": "2026-12-05T08:47:17.909408+00:00",
+        "price": 431133712.0
+      }
+    ],
+    "XRP": [
+      {
+        "time": "2026-12-05T08:47:17.909414+00:00",
+        "price": 231677.0
+      }
+    ]
+  }
 }
