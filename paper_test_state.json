@@ -1,11 +1,37 @@
 {
   "initial_usdt": 17,
-  "cash": 17,
-  "positions": {},
-  "trade_history": [],
+  "cash": 5.666666666666665,
+  "positions": {
+    "BTC": {
+      "buy_price": 46220.01,
+      "quantity": 0.00012247941962799228,
+      "cost": 5.666666666666667
+    },
+    "XRP": {
+      "buy_price": 0.76999,
+      "quantity": 7.352043533032898,
+      "cost": 5.666666666666667
+    }
+  },
+  "trade_history": [
+    {
+      "coin": "BTC",
+      "action": "PAPER_BUY",
+      "price": 46220.01,
+      "cost": 5.666666666666667,
+      "time": "2026-12-06T14:19:23.901865+00:00"
+    },
+    {
+      "coin": "XRP",
+      "action": "PAPER_BUY",
+      "price": 0.76999,
+      "cost": 5.666666666666667,
+      "time": "2026-12-06T14:19:23.901894+00:00"
+    }
+  ],
   "references": {
-    "BTC": 46970.51,
+    "BTC": 46220.01,
     "ETH": 1449.24,
-    "XRP": 0.781
+    "XRP": 0.76999
   }
 }
