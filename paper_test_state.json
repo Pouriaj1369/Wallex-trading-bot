@@ -1,1 +1,11 @@
-{"initial_usdt":17,"cash":17,"positions":{},"trade_history":[]}
+{
+  "initial_usdt": 17,
+  "cash": 17,
+  "positions": {},
+  "trade_history": [],
+  "references": {
+    "BTC": 46970.51,
+    "ETH": 1449.24,
+    "XRP": 0.781
+  }
+}
