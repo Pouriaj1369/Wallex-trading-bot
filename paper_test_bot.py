@@ -9,8 +9,10 @@ INITIAL_USDT = 17.0
 COINS = ["BTC", "ETH", "XRP"]
 
 FEE_RATE = 0.001
-BUY_DROP = 0.01
-SELL_RISE = 0.015
+
+BUY_DROP = 0.008
+SELL_RISE = 0.012
+STOP_LOSS = 0.015
 
 
 def get_prices():
@@ -49,44 +51,45 @@ def load_state():
             "initial_usdt": INITIAL_USDT,
             "cash": INITIAL_USDT,
             "positions": {},
-            "trade_history": {},
+            "trade_history": [],
             "references": {}
         }
 
     with open(STATE_FILE, "r", encoding="utf-8") as f:
         state = json.load(f)
 
-    for key, default in {
-        "initial_usdt": INITIAL_USDT,
-        "cash": INITIAL_USDT,
-        "positions": {},
-        "trade_history": [],
-        "references": {}
-    }.items():
-        if key not in state:
-            state[key] = default
+    state.setdefault("initial_usdt", INITIAL_USDT)
+    state.setdefault("positions", {})
+    state.setdefault("trade_history", [])
+    state.setdefault("references", {})
 
     return state
 
 
 def save_state(state):
     temp_file = STATE_FILE + ".tmp"
+
     with open(temp_file, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=2)
+
     os.replace(temp_file, STATE_FILE)
 
 
 def run():
-    print("PAPER TEST - NO REAL ORDERS")
-    print("--------------------------------")
-
     prices = get_prices()
     state = load_state()
 
+    print("PAPER TEST BOT - VERSION 2")
+    print("NO REAL ORDERS")
+    print("--------------------------------")
+
     for coin in COINS:
         price = prices[coin]
-        reference = state["references"].get(coin, price)
-        state["references"][coin] = reference
+        reference = state["references"].get(coin)
+
+        if reference is None:
+            reference = price
+            state["references"][coin] = price
 
         print(f"{coin} PRICE: {price}")
 
@@ -94,32 +97,58 @@ def run():
             position = state["positions"][coin]
             change = price / position["buy_price"] - 1
 
-            if change >= SELL_RISE:
-                proceeds = position["quantity"] * price * (1 - FEE_RATE)
+            if change >= SELL_RISE or change <= -STOP_LOSS:
+                proceeds = (
+                    position["quantity"] * price * (1 - FEE_RATE)
+                )
+
                 profit = proceeds - position["cost"]
                 state["cash"] += proceeds
-                del state["positions"][coin]
+
+                action = (
+                    "PAPER SELL PROFIT"
+                    if change >= SELL_RISE
+                    else "PAPER SELL STOP LOSS"
+                )
 
                 state["trade_history"].append({
                     "coin": coin,
-                    "action": "PAPER_SELL",
+                    "action": action,
                     "price": price,
                     "profit": profit,
                     "time": datetime.now(timezone.utc).isoformat()
                 })
 
-                print(f"{coin}: PAPER SELL | P/L {profit:.4f} USDT")
+                del state["positions"][coin]
+
+                # Reset reference after closing the position
+                state["references"][coin] = price
+
+                print(
+                    f"{coin}: {action} | "
+                    f"P/L {profit:.4f} USDT"
+                )
+
             else:
-                print(f"{coin}: HOLD | CHANGE {change * 100:.2f}%")
+                print(
+                    f"{coin}: HOLD | "
+                    f"CHANGE {change * 100:.2f}%"
+                )
 
         else:
             drop = price / reference - 1
 
             if drop <= -BUY_DROP:
-                allocation = min(state["initial_usdt"] / 3, state["cash"])
+                allocation = min(
+                    state["initial_usdt"] / 3,
+                    state["cash"]
+                )
 
                 if allocation > 0:
-                    quantity = allocation * (1 - FEE_RATE) / price
+                    quantity = (
+                        allocation * (1 - FEE_RATE) / price
+                    )
+
                     state["cash"] -= allocation
 
                     state["positions"][coin] = {
@@ -130,18 +159,26 @@ def run():
 
                     state["trade_history"].append({
                         "coin": coin,
-                        "action": "PAPER_BUY",
+                        "action": "PAPER BUY",
                         "price": price,
                         "cost": allocation,
                         "time": datetime.now(timezone.utc).isoformat()
                     })
 
                     state["references"][coin] = price
-                    print(f"{coin}: PAPER BUY | COST {allocation:.4f} USDT")
+
+                    print(
+                        f"{coin}: PAPER BUY | "
+                        f"COST {allocation:.4f} USDT"
+                    )
                 else:
                     print(f"{coin}: WAITING - NO CASH")
+
             else:
-                print(f"{coin}: WAITING | CHANGE {drop * 100:.2f}%")
+                print(
+                    f"{coin}: WAITING | "
+                    f"CHANGE {drop * 100:.2f}%"
+                )
 
     total = state["cash"]
 
@@ -153,7 +190,10 @@ def run():
     print("--------------------------------")
     print(f"CASH: {state['cash']:.4f} USDT")
     print(f"TOTAL VALUE: {total:.4f} USDT")
-    print(f"PAPER P/L: {total - state['initial_usdt']:.4f} USDT")
+    print(
+        f"PAPER P/L: "
+        f"{total - state['initial_usdt']:.4f} USDT"
+    )
     print(f"OPEN POSITIONS: {len(state['positions'])}")
     print("PAPER TRADING ONLY - NO REAL ORDERS")
 
