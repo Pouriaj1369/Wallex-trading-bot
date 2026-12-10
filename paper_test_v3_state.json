@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "initial_usdt": 17.0,
+  "cash": 17.0,
+  "positions": {},
+  "peaks": {
+    "BTC": 47789.99,
+    "ETH": 1470.15,
+    "XRP": 0.7964
+  },
+  "trade_history": []
+}
