@@ -1,0 +1,44 @@
+
+name: Paper Test Bot V3
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-test-v3
+  cancel-in-progress: false
+
+jobs:
+  paper-test-v3:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Initialize V3 state
+        run: |
+          if [ ! -f paper_test_v3_state.json ]; then
+            echo '{"version":3,"initial_usdt":17.0,"cash":17.0,"positions":{},"peaks":{},"trade_history":[]}' > paper_test_v3_state.json
+          fi
+
+      - name: Run V3 paper bot
+        run: python paper_test_bot_v3.py
+
+      - name: Save V3 state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paper_test_v3_state.json
+          git commit -m "Update V3 paper trading state" || echo "No state changes"
+          git push
