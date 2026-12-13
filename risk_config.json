@@ -1,0 +1,12 @@
+
+{
+  "trading_enabled": false,
+  "initial_capital_tmn": 1500000,
+  "max_order_tmn": 250000,
+  "max_daily_loss_tmn": 50000,
+  "max_open_positions": 2,
+  "stop_loss_percent": 1.5,
+  "withdrawals_enabled": false,
+  "require_manual_approval": true,
+  "emergency_stop": true
+}
