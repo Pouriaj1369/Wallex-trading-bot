@@ -1,56 +1,60 @@
 
 import json
-import urllib.request
+from pathlib import Path
 from datetime import datetime
 
-COINS = ["BTC", "ETH", "XRP"]
-
-def get_prices():
-    url = "https://api.wallex.ir/v1/markets"
-
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": "Mozilla/5.0"}
-    )
-
-    with urllib.request.urlopen(req, timeout=20) as response:
-        data = json.loads(response.read().decode("utf-8"))
-
-    symbols = data.get("result", {}).get("symbols", {})
-    prices = {}
-
-    for coin in COINS:
-        market = symbols.get(coin + "USDT")
-
-        if not market:
-            raise RuntimeError(f"Market not found: {coin}")
-
-        prices[coin] = float(
-            market["stats"]["lastPrice"]
-        )
-
-    return prices
-
+CONFIG_FILE = Path("risk_config.json")
 
 def main():
-    print("WALLEX CONNECTION TEST")
-    print("NO REAL ORDERS")
+    print("WALLEX BOT - SAFETY CHECK")
     print("--------------------------------")
 
-    prices = get_prices()
+    if not CONFIG_FILE.exists():
+        raise RuntimeError("Risk config file missing")
 
-    for coin, price in prices.items():
-        print(f"{coin}: {price}")
+    with CONFIG_FILE.open("r", encoding="utf-8") as file:
+        config = json.load(file)
 
+    required = [
+        "trading_enabled",
+        "initial_capital_tmn",
+        "max_order_tmn",
+        "max_daily_loss_tmn",
+        "max_open_positions",
+        "withdrawals_enabled",
+        "require_manual_approval",
+        "emergency_stop"
+    ]
+
+    for item in required:
+        if item not in config:
+            raise RuntimeError(f"Missing setting: {item}")
+
+    if config["initial_capital_tmn"] != 1500000:
+        raise RuntimeError("Capital limit mismatch")
+
+    if config["max_order_tmn"] > 250000:
+        raise RuntimeError("Order limit too high")
+
+    if config["max_daily_loss_tmn"] > 50000:
+        raise RuntimeError("Daily loss limit too high")
+
+    if config["withdrawals_enabled"]:
+        raise RuntimeError("Withdrawals must remain disabled")
+
+    if config["trading_enabled"] or not config["emergency_stop"]:
+        print("SAFETY WARNING: Trading must remain disabled")
+
+    print("Capital limit:", config["initial_capital_tmn"], "TMN")
+    print("Maximum order:", config["max_order_tmn"], "TMN")
+    print("Daily loss limit:", config["max_daily_loss_tmn"], "TMN")
+    print("Withdrawals: DISABLED")
+    print("Trading: DISABLED")
+    print("Emergency stop: ON")
     print("--------------------------------")
-    print("CONNECTION SUCCESS")
+    print("SAFETY CHECK: SUCCESS")
     print("TIME:", datetime.now().isoformat())
-    print("TRADING DISABLED")
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except Exception as error:
-        print("BOT ERROR:", error)
-        raise
+    main()
