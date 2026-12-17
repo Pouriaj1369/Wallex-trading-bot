@@ -29,6 +29,9 @@ BUY_THRESHOLD = 0.001
 TAKE_PROFIT = 0.015
 STOP_LOSS = 0.015
 
+# جلوگیری از خرید مجدد تا دو اسکن بعد از فروش
+COOLDOWN_SCANS = 2
+
 EXCLUDED_COINS = {
     "USDT", "USDC", "BUSD", "DAI", "TUSD",
     "FDUSD", "EUR", "TRY"
@@ -56,7 +59,6 @@ def load_markets():
         raise RuntimeError("Wallex market API returned an error")
 
     result = data.get("result", {})
-
     raw = result.get("symbols")
 
     if isinstance(raw, dict):
@@ -82,15 +84,8 @@ def market_info(market):
         or 0
     )
 
-    volume = float(
-        stats.get("24h_quoteVolume")
-        or 0
-    )
-
-    change = float(
-        stats.get("24h_ch")
-        or 0
-    )
+    volume = float(stats.get("24h_quoteVolume") or 0)
+    change = float(stats.get("24h_ch") or 0)
 
     return {
         "symbol": symbol,
@@ -104,12 +99,14 @@ def market_info(market):
 
 def new_state():
     return {
-        "version": 1,
+        "version": 2,
         "initial_usdt": INITIAL_USDT,
         "cash": INITIAL_USDT,
         "positions": {},
         "price_history": {},
-        "trade_history": []
+        "trade_history": [],
+        "scan_count": 0,
+        "cooldowns": {}
     }
 
 
@@ -120,11 +117,21 @@ def load_state():
     with open(STATE_FILE, "r") as f:
         state = json.load(f)
 
-    required = ("cash", "positions", "price_history", "trade_history")
+    required = (
+        "cash",
+        "positions",
+        "price_history",
+        "trade_history"
+    )
 
     for key in required:
         if key not in state:
             raise ValueError("Invalid scanner state: " + key)
+
+    # افزودن تنظیمات جدید بدون پاک کردن اطلاعات قبلی
+    state.setdefault("initial_usdt", INITIAL_USDT)
+    state.setdefault("scan_count", 0)
+    state.setdefault("cooldowns", {})
 
     return state
 
@@ -170,7 +177,6 @@ def get_signal(state, item):
         and 0 < change < 8
     ):
         score = (short_avg / long_avg - 1) * 100
-
         return "BUY", score
 
     return "WAIT", 0
@@ -195,6 +201,11 @@ def sell_position(state, symbol, price, reason):
         "price": price,
         "profit": profit
     })
+
+    # جلوگیری از خرید مجدد فوری
+    state["cooldowns"][symbol] = (
+        state["scan_count"] + COOLDOWN_SCANS
+    )
 
     del state["positions"][symbol]
 
@@ -246,6 +257,16 @@ def buy_position(state, item):
     )
 
 
+def calculate_realized_profit(state):
+    total = 0
+
+    for trade in state["trade_history"]:
+        if trade.get("action") == "PAPER SELL":
+            total += float(trade.get("profit", 0))
+
+    return total
+
+
 def main():
     print("WALLEX AUTO SCANNER")
     print("PAPER ONLY - NO REAL ORDERS")
@@ -289,7 +310,13 @@ def main():
 
     state = load_state()
 
-    # Update history for selected markets
+    # شمارنده اسکن
+    state["scan_count"] += 1
+    current_scan = state["scan_count"]
+
+    sold_this_run = set()
+
+    # به‌روزرسانی تاریخچه قیمت
     for item in candidates:
         add_history(
             state,
@@ -297,21 +324,23 @@ def main():
             item["price"]
         )
 
-    # Also update history for existing positions
+    candidate_symbols = {
+        x["symbol"] for x in candidates
+    }
+
     for symbol in list(state["positions"]):
-        if symbol in all_usdt and symbol not in {
-            x["symbol"] for x in candidates
-        }:
+        if symbol in all_usdt and symbol not in candidate_symbols:
             add_history(
                 state,
                 symbol,
                 all_usdt[symbol]["price"]
             )
 
+    print("SCAN NUMBER:", current_scan)
     print("MARKETS SCANNED:", len(candidates))
     print("--------------------------------")
 
-    # First check existing positions
+    # بررسی موقعیت‌های باز
     for symbol in list(state["positions"]):
         item = all_usdt.get(symbol)
 
@@ -329,13 +358,15 @@ def main():
             sell_position(
                 state, symbol, current_price, "TAKE PROFIT"
             )
+            sold_this_run.add(symbol)
 
         elif change <= -STOP_LOSS:
             sell_position(
                 state, symbol, current_price, "STOP LOSS"
             )
+            sold_this_run.add(symbol)
 
-    # Rank new buy opportunities
+    # بررسی فرصت‌های خرید
     opportunities = []
 
     print("--------------------------------")
@@ -362,13 +393,25 @@ def main():
         reverse=True
     )
 
-    # Buy only the best available opportunities
+    # خرید فقط بهترین فرصت‌ها
     for score, item in opportunities:
+        symbol = item["symbol"]
 
         if len(state["positions"]) >= MAX_POSITIONS:
             break
 
-        if item["symbol"] in state["positions"]:
+        if symbol in state["positions"]:
+            continue
+
+        # جلوگیری از خرید مجدد در همین اجرا
+        if symbol in sold_this_run:
+            continue
+
+        # جلوگیری از خرید تا پایان دوره توقف
+        cooldown_until = state["cooldowns"].get(symbol, 0)
+
+        if current_scan <= cooldown_until:
+            print("COOLDOWN:", symbol)
             continue
 
         if state["cash"] < 1:
@@ -376,7 +419,14 @@ def main():
 
         buy_position(state, item)
 
-    # Portfolio valuation
+    # پاکسازی دوره‌های توقف تمام‌شده
+    state["cooldowns"] = {
+        symbol: until
+        for symbol, until in state["cooldowns"].items()
+        if current_scan <= until
+    }
+
+    # محاسبه ارزش کل سبد
     total_value = state["cash"]
 
     for symbol, position in state["positions"].items():
@@ -388,15 +438,29 @@ def main():
                 * item["price"]
                 * (1 - PAPER_FEE)
             )
+        else:
+            # اگر قیمت فعلی در دسترس نبود،
+            # ارزش موقعیت با قیمت خرید محاسبه می‌شود.
+            total_value += (
+                position["quantity"]
+                * position["buy_price"]
+                * (1 - PAPER_FEE)
+            )
 
     initial = state["initial_usdt"]
-    profit = total_value - initial
+
+    # سود کل شامل سود معاملات بسته و ارزش فعلی موقعیت‌های باز است
+    total_profit = total_value - initial
+
+    # فقط سود و زیان معاملات بسته‌شده
+    realized_profit = calculate_realized_profit(state)
 
     print("--------------------------------")
     print("CASH:", round(state["cash"], 4), "USDT")
     print("OPEN POSITIONS:", len(state["positions"]))
     print("TOTAL VALUE:", round(total_value, 4), "USDT")
-    print("TOTAL P/L:", round(profit, 4), "USDT")
+    print("REALIZED P/L:", round(realized_profit, 4), "USDT")
+    print("TOTAL P/L:", round(total_profit, 4), "USDT")
     print("--------------------------------")
     print("PAPER ONLY - NO REAL ORDERS")
 
