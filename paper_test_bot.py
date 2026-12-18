@@ -79,8 +79,8 @@ def run():
     prices = get_prices()
     state = load_state()
 
-    print("PAPER TEST BOT - VERSION 2")
-    print("NO REAL ORDERS")
+    print("PAPER TEST BOT - VERSION 3")
+    print("PAPER ONLY - NO REAL ORDERS")
     print("--------------------------------")
 
     for coin in COINS:
@@ -91,7 +91,7 @@ def run():
             reference = price
             state["references"][coin] = price
 
-        print(f"{coin} PRICE: {price}")
+        print(f"\n{coin} PRICE: {price}")
 
         if coin in state["positions"]:
             position = state["positions"][coin]
@@ -120,8 +120,6 @@ def run():
                 })
 
                 del state["positions"][coin]
-
-                # Reset reference after closing the position
                 state["references"][coin] = price
 
                 print(
@@ -134,9 +132,16 @@ def run():
                     f"{coin}: HOLD | "
                     f"CHANGE {change * 100:.2f}%"
                 )
+                print(
+                    f"SELL TARGET: {position['buy_price'] * (1 + SELL_RISE):.8f}"
+                )
+                print(
+                    f"STOP LOSS: {position['buy_price'] * (1 - STOP_LOSS):.8f}"
+                )
 
         else:
             drop = price / reference - 1
+            buy_price = reference * (1 - BUY_DROP)
 
             if drop <= -BUY_DROP:
                 allocation = min(
@@ -175,9 +180,17 @@ def run():
                     print(f"{coin}: WAITING - NO CASH")
 
             else:
+                remaining = (price / buy_price - 1) * 100
+
                 print(
                     f"{coin}: WAITING | "
-                    f"CHANGE {drop * 100:.2f}%"
+                    f"VS REFERENCE: {drop * 100:+.2f}%"
+                )
+                print(f"REFERENCE PRICE: {reference}")
+                print(f"BUY TARGET: {buy_price}")
+                print(
+                    f"NEED PRICE DROP: {remaining:.2f}% "
+                    f"FROM CURRENT PRICE"
                 )
 
     total = state["cash"]
@@ -187,7 +200,7 @@ def run():
 
     save_state(state)
 
-    print("--------------------------------")
+    print("\n--------------------------------")
     print(f"CASH: {state['cash']:.4f} USDT")
     print(f"TOTAL VALUE: {total:.4f} USDT")
     print(
@@ -195,7 +208,7 @@ def run():
         f"{total - state['initial_usdt']:.4f} USDT"
     )
     print(f"OPEN POSITIONS: {len(state['positions'])}")
-    print("PAPER TRADING ONLY - NO REAL ORDERS")
+    print("PAPER ONLY - NO REAL ORDERS")
 
 
 if __name__ == "__main__":
@@ -204,4 +217,3 @@ if __name__ == "__main__":
     except Exception as error:
         print("BOT ERROR:", str(error))
         raise
-
