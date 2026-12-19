@@ -66,10 +66,10 @@
     }
   ],
   "cooldowns": {
-    "TOSHITMN": 2,
-    "ENATMN": 4
+    "TOSHITMN": 1,
+    "ENATMN": 3
   },
-  "scan_number": 6,
+  "scan_number": 7,
   "daily_date": "2026-12-19",
   "daily_start_tmn": 1500000.0
 }
