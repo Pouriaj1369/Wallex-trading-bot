@@ -52,7 +52,8 @@ def load_state():
             "cash": INITIAL_USDT,
             "positions": {},
             "trade_history": [],
-            "references": {}
+            "references": {},
+            "peak_prices": {}
         }
 
     with open(STATE_FILE, "r", encoding="utf-8") as f:
@@ -62,6 +63,7 @@ def load_state():
     state.setdefault("positions", {})
     state.setdefault("trade_history", [])
     state.setdefault("references", {})
+    state.setdefault("peak_prices", {})
 
     return state
 
@@ -79,17 +81,18 @@ def run():
     prices = get_prices()
     state = load_state()
 
-    print("PAPER TEST BOT - VERSION 3")
-    print("PAPER ONLY - NO REAL ORDERS")
+    print("PAPER TEST BOT - VERSION 4")
+    print("TRAILING BUY - PAPER ONLY")
+    print("NO REAL ORDERS")
     print("--------------------------------")
 
     for coin in COINS:
         price = prices[coin]
-        reference = state["references"].get(coin)
 
-        if reference is None:
-            reference = price
-            state["references"][coin] = price
+        if coin not in state["peak_prices"]:
+            state["peak_prices"][coin] = price
+
+        peak = state["peak_prices"][coin]
 
         print(f"\n{coin} PRICE: {price}")
 
@@ -120,7 +123,7 @@ def run():
                 })
 
                 del state["positions"][coin]
-                state["references"][coin] = price
+                state["peak_prices"][coin] = price
 
                 print(
                     f"{coin}: {action} | "
@@ -133,17 +136,27 @@ def run():
                     f"CHANGE {change * 100:.2f}%"
                 )
                 print(
-                    f"SELL TARGET: {position['buy_price'] * (1 + SELL_RISE):.8f}"
+                    f"SELL TARGET: "
+                    f"{position['buy_price'] * (1 + SELL_RISE):.8f}"
                 )
                 print(
-                    f"STOP LOSS: {position['buy_price'] * (1 - STOP_LOSS):.8f}"
+                    f"STOP LOSS: "
+                    f"{position['buy_price'] * (1 - STOP_LOSS):.8f}"
                 )
 
         else:
-            drop = price / reference - 1
-            buy_price = reference * (1 - BUY_DROP)
+            if price > peak:
+                peak = price
+                state["peak_prices"][coin] = peak
 
-            if drop <= -BUY_DROP:
+            buy_price = peak * (1 - BUY_DROP)
+            drop = (price / peak - 1) * 100
+
+            print(f"RECENT PEAK: {peak}")
+            print(f"BUY TARGET: {buy_price}")
+            print(f"DROP FROM PEAK: {drop:.2f}%")
+
+            if price <= buy_price:
                 allocation = min(
                     state["initial_usdt"] / 3,
                     state["cash"]
@@ -170,7 +183,7 @@ def run():
                         "time": datetime.now(timezone.utc).isoformat()
                     })
 
-                    state["references"][coin] = price
+                    state["peak_prices"][coin] = price
 
                     print(
                         f"{coin}: PAPER BUY | "
@@ -184,13 +197,8 @@ def run():
 
                 print(
                     f"{coin}: WAITING | "
-                    f"VS REFERENCE: {drop * 100:+.2f}%"
-                )
-                print(f"REFERENCE PRICE: {reference}")
-                print(f"BUY TARGET: {buy_price}")
-                print(
-                    f"NEED PRICE DROP: {remaining:.2f}% "
-                    f"FROM CURRENT PRICE"
+                    f"NEED DROP: {remaining:.2f}% "
+                    f"TO BUY"
                 )
 
     total = state["cash"]
