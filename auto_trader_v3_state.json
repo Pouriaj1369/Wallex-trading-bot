@@ -65,10 +65,8 @@
       "time": "2026-12-19T20:57:52.732082+00:00"
     }
   ],
-  "cooldowns": {
-    "ENATMN": 1
-  },
-  "scan_number": 9,
+  "cooldowns": {},
+  "scan_number": 10,
   "daily_date": "2026-12-19",
   "daily_start_tmn": 1500000.0
 }
