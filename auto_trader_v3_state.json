@@ -1,7 +1,7 @@
 {
   "version": 3,
   "initial_tmn": 1500000.0,
-  "cash_tmn": 1000000.0,
+  "cash_tmn": 992746.323216201,
   "cash_usdt": 0.00425,
   "positions": {
     "WLDTMN": {
@@ -11,12 +11,12 @@
       "quote": "TMN",
       "time": "2026-12-19T18:31:35.561235+00:00"
     },
-    "TOSHITMN": {
-      "buy_price": 19.579,
-      "quantity": 12756.014096736299,
+    "ENATMN": {
+      "buy_price": 37721.0,
+      "quantity": 6.620980355769995,
       "cost_tmn": 250000.0,
       "quote": "TMN",
-      "time": "2026-12-19T18:31:35.561256+00:00"
+      "time": "2026-12-19T19:55:37.981343+00:00"
     }
   },
   "trade_history": [
@@ -33,10 +33,27 @@
       "price": 19.579,
       "cost_tmn": 250000.0,
       "time": "2026-12-19T18:31:35.561258+00:00"
+    },
+    {
+      "symbol": "TOSHITMN",
+      "action": "PAPER_SELL",
+      "price": 19.049,
+      "profit_tmn": -7253.68,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-19T19:55:37.981265+00:00"
+    },
+    {
+      "symbol": "ENATMN",
+      "action": "PAPER_BUY",
+      "price": 37721.0,
+      "cost_tmn": 250000.0,
+      "time": "2026-12-19T19:55:37.981346+00:00"
     }
   ],
-  "cooldowns": {},
-  "scan_number": 3,
+  "cooldowns": {
+    "TOSHITMN": 4
+  },
+  "scan_number": 4,
   "daily_date": "2026-12-19",
   "daily_start_tmn": 1500000.0
 }
