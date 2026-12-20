@@ -261,9 +261,9 @@
     }
   ],
   "cooldowns": {
-    "PUMPTMN": 2
+    "PUMPTMN": 1
   },
-  "scan_number": 39,
+  "scan_number": 40,
   "daily_date": "2026-12-20",
   "daily_start_tmn": 1491532.7302786908
 }
