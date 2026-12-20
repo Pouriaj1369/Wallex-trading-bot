@@ -1,7 +1,7 @@
 {
   "version": 3,
   "initial_tmn": 1500000.0,
-  "cash_tmn": 964125.5479512229,
+  "cash_tmn": 983641.2065031906,
   "cash_usdt": 0.00425,
   "positions": {
     "NOTTMN": {
@@ -12,11 +12,11 @@
       "time": "2026-12-20T05:44:30.062178+00:00"
     },
     "STRKTMN": {
-      "buy_price": 13874.0,
-      "quantity": 18.00129739080294,
+      "buy_price": 14987.0,
+      "quantity": 16.664442516847934,
       "cost_tmn": 250000.0,
       "quote": "TMN",
-      "time": "2026-12-20T07:27:08.659198+00:00"
+      "time": "2026-12-20T08:10:57.966531+00:00"
     }
   },
   "trade_history": [
@@ -138,12 +138,27 @@
       "price": 13874.0,
       "cost_tmn": 250000.0,
       "time": "2026-12-20T07:27:08.659202+00:00"
+    },
+    {
+      "symbol": "STRKTMN",
+      "action": "PAPER_SELL",
+      "price": 14987.0,
+      "profit_tmn": 19515.66,
+      "reason": "TAKE_PROFIT",
+      "time": "2026-12-20T08:10:57.966470+00:00"
+    },
+    {
+      "symbol": "STRKTMN",
+      "action": "PAPER_BUY",
+      "price": 14987.0,
+      "cost_tmn": 250000.0,
+      "time": "2026-12-20T08:10:57.966534+00:00"
     }
   ],
   "cooldowns": {
-    "ENATMN": 4
+    "ENATMN": 3
   },
-  "scan_number": 22,
+  "scan_number": 23,
   "daily_date": "2026-12-20",
   "daily_start_tmn": 1491532.7302786908
 }
