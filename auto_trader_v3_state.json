@@ -1,22 +1,22 @@
 {
   "version": 3,
   "initial_tmn": 1500000.0,
-  "cash_tmn": 965958.3859742768,
+  "cash_tmn": 971075.3477633763,
   "cash_usdt": 0.00425,
   "positions": {
-    "NOTTMN": {
-      "buy_price": 84.4,
-      "quantity": 2959.123222748815,
-      "cost_tmn": 250000.0,
-      "quote": "TMN",
-      "time": "2026-12-20T03:30:25.993445+00:00"
-    },
     "ENATMN": {
       "buy_price": 38063.0,
       "quantity": 6.561490161048788,
       "cost_tmn": 250000.0,
       "quote": "TMN",
       "time": "2026-12-20T04:21:29.881029+00:00"
+    },
+    "NOTTMN": {
+      "buy_price": 86.3,
+      "quantity": 2893.9745075318656,
+      "cost_tmn": 250000.0,
+      "quote": "TMN",
+      "time": "2026-12-20T05:44:30.062178+00:00"
     }
   },
   "trade_history": [
@@ -108,14 +108,29 @@
       "price": 38063.0,
       "cost_tmn": 250000.0,
       "time": "2026-12-20T04:21:29.881032+00:00"
+    },
+    {
+      "symbol": "NOTTMN",
+      "action": "PAPER_SELL",
+      "price": 86.3,
+      "profit_tmn": 5116.96,
+      "reason": "TAKE_PROFIT",
+      "time": "2026-12-20T05:44:30.062106+00:00"
+    },
+    {
+      "symbol": "NOTTMN",
+      "action": "PAPER_BUY",
+      "price": 86.3,
+      "cost_tmn": 250000.0,
+      "time": "2026-12-20T05:44:30.062180+00:00"
     }
   ],
   "cooldowns": {
-    "WLDTMN": 2,
-    "PEPETMN": 2,
-    "MMTTMN": 3
+    "WLDTMN": 1,
+    "PEPETMN": 1,
+    "MMTTMN": 2
   },
-  "scan_number": 19,
+  "scan_number": 20,
   "daily_date": "2026-12-20",
   "daily_start_tmn": 1491532.7302786908
 }
