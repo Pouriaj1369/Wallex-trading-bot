@@ -1,22 +1,22 @@
 {
   "version": 3,
   "initial_tmn": 1500000.0,
-  "cash_tmn": 987940.6252628064,
+  "cash_tmn": 976906.5954232565,
   "cash_usdt": 0.00425,
   "positions": {
-    "WLDTMN": {
-      "buy_price": 75927.0,
-      "quantity": 3.2893437117231024,
+    "NOTTMN": {
+      "buy_price": 84.4,
+      "quantity": 2959.123222748815,
       "cost_tmn": 250000.0,
       "quote": "TMN",
-      "time": "2026-12-19T18:31:35.561235+00:00"
+      "time": "2026-12-20T03:30:25.993445+00:00"
     },
-    "PEPETMN": {
-      "buy_price": 1.2001,
-      "quantity": 208107.6576951921,
+    "MMTTMN": {
+      "buy_price": 49000.0,
+      "quantity": 5.096938775510204,
       "cost_tmn": 250000.0,
       "quote": "TMN",
-      "time": "2026-12-19T20:57:52.732080+00:00"
+      "time": "2026-12-20T03:30:25.993456+00:00"
     }
   },
   "trade_history": [
@@ -63,10 +63,43 @@
       "price": 1.2001,
       "cost_tmn": 250000.0,
       "time": "2026-12-19T20:57:52.732082+00:00"
+    },
+    {
+      "symbol": "WLDTMN",
+      "action": "PAPER_SELL",
+      "price": 74145.0,
+      "profit_tmn": -6355.5,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-20T03:30:25.993367+00:00"
+    },
+    {
+      "symbol": "PEPETMN",
+      "action": "PAPER_SELL",
+      "price": 1.18,
+      "profit_tmn": -4678.53,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-20T03:30:25.993395+00:00"
+    },
+    {
+      "symbol": "NOTTMN",
+      "action": "PAPER_BUY",
+      "price": 84.4,
+      "cost_tmn": 250000.0,
+      "time": "2026-12-20T03:30:25.993449+00:00"
+    },
+    {
+      "symbol": "MMTTMN",
+      "action": "PAPER_BUY",
+      "price": 49000.0,
+      "cost_tmn": 250000.0,
+      "time": "2026-12-20T03:30:25.993459+00:00"
     }
   ],
-  "cooldowns": {},
-  "scan_number": 16,
+  "cooldowns": {
+    "WLDTMN": 4,
+    "PEPETMN": 4
+  },
+  "scan_number": 17,
   "daily_date": "2026-12-20",
   "daily_start_tmn": 1491532.7302786908
 }
