@@ -111,11 +111,11 @@
     }
   ],
   "cooldowns": {
-    "WLDTMN": 3,
-    "PEPETMN": 3,
-    "MMTTMN": 4
+    "WLDTMN": 2,
+    "PEPETMN": 2,
+    "MMTTMN": 3
   },
-  "scan_number": 18,
+  "scan_number": 19,
   "daily_date": "2026-12-20",
   "daily_start_tmn": 1491532.7302786908
 }
