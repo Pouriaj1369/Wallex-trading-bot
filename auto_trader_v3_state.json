@@ -1,7 +1,7 @@
 {
   "version": 3,
   "initial_tmn": 1500000.0,
-  "cash_tmn": 968240.7369006323,
+  "cash_tmn": 979498.6137617168,
   "cash_usdt": 0.00425,
   "positions": {
     "PUMPTMN": {
@@ -12,11 +12,11 @@
       "time": "2026-12-20T08:52:32.022572+00:00"
     },
     "STRKTMN": {
-      "buy_price": 14642.0,
-      "quantity": 17.057096025133177,
+      "buy_price": 15332.0,
+      "quantity": 16.289459953039394,
       "cost_tmn": 250000.0,
       "quote": "TMN",
-      "time": "2026-12-20T15:21:46.476049+00:00"
+      "time": "2026-12-20T16:00:05.164375+00:00"
     }
   },
   "trade_history": [
@@ -213,12 +213,27 @@
       "price": 14642.0,
       "cost_tmn": 250000.0,
       "time": "2026-12-20T15:21:46.476052+00:00"
+    },
+    {
+      "symbol": "STRKTMN",
+      "action": "PAPER_SELL",
+      "price": 15332.0,
+      "profit_tmn": 11257.88,
+      "reason": "TAKE_PROFIT",
+      "time": "2026-12-20T16:00:05.164309+00:00"
+    },
+    {
+      "symbol": "STRKTMN",
+      "action": "PAPER_BUY",
+      "price": 15332.0,
+      "cost_tmn": 250000.0,
+      "time": "2026-12-20T16:00:05.164378+00:00"
     }
   ],
   "cooldowns": {
-    "ARBTMN": 4
+    "ARBTMN": 3
   },
-  "scan_number": 33,
+  "scan_number": 34,
   "daily_date": "2026-12-20",
   "daily_start_tmn": 1491532.7302786908
 }
