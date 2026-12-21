@@ -1,0 +1,436 @@
+
+import json
+import urllib.request
+from pathlib import Path
+from datetime import datetime, timezone
+
+# ==========================================
+# WALLEX AUTO TRADER V4
+# PAPER ONLY - NO REAL ORDERS
+# ==========================================
+
+API_URL = "https://api.wallex.ir/v1/markets"
+STATE_FILE = Path("auto_trader_v4_state.json")
+
+INITIAL_TMN = 1_500_000.0
+INITIAL_USDT = 0.00425
+
+MAX_ORDER_TMN = 250_000.0
+MAX_POSITIONS = 2
+MAX_DAILY_LOSS_TMN = 50_000.0
+
+STOP_LOSS = 0.015
+TAKE_PROFIT = 0.02
+PAPER_FEE = 0.001
+
+COOLDOWN_SCANS = 4
+
+MIN_VOLUME_TMN = 500_000_000
+MIN_VOLUME_USDT = 10_000
+
+MIN_24H_CHANGE = 0.5
+MAX_24H_CHANGE = 8.0
+MIN_SCAN_RISE = 0.0015
+
+EXCLUDED = {"USDT", "USDC", "DAI", "EUR", "TRY"}
+
+
+def now():
+    return datetime.now(timezone.utc)
+
+
+def today():
+    return now().date().isoformat()
+
+
+def new_state():
+    return {
+        "version": 4,
+        "initial_tmn": INITIAL_TMN,
+        "cash_tmn": INITIAL_TMN,
+        "cash_usdt": INITIAL_USDT,
+        "positions": {},
+        "trade_history": [],
+        "cooldowns": {},
+        "previous_prices": {},
+        "scan_number": 0,
+        "daily_date": today(),
+        "daily_start_tmn": INITIAL_TMN
+    }
+
+
+def load_state():
+    if not STATE_FILE.exists():
+        return new_state()
+
+    with STATE_FILE.open("r", encoding="utf-8") as f:
+        state = json.load(f)
+
+    if state.get("version") != 4:
+        raise RuntimeError(
+            "Invalid V4 state file. Do not reuse V3 state."
+        )
+
+    state.setdefault("positions", {})
+    state.setdefault("trade_history", [])
+    state.setdefault("cooldowns", {})
+    state.setdefault("previous_prices", {})
+    state.setdefault("scan_number", 0)
+
+    return state
+
+
+def save_state(state):
+    temp = STATE_FILE.with_suffix(".tmp")
+
+    with temp.open("w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
+
+    temp.replace(STATE_FILE)
+
+
+def get_markets():
+    request = urllib.request.Request(
+        API_URL,
+        headers={"User-Agent": "Wallex-Paper-Trader-V4"},
+        method="GET"
+    )
+
+    with urllib.request.urlopen(request, timeout=25) as response:
+        data = json.loads(response.read().decode("utf-8"))
+
+    if not data.get("success"):
+        raise RuntimeError("Wallex market request failed")
+
+    symbols = data.get("result", {}).get("symbols", {})
+
+    if not isinstance(symbols, dict) or not symbols:
+        raise RuntimeError("Market data unavailable")
+
+    return symbols
+
+
+def parse_market(symbol, item):
+    if symbol.endswith("TMN"):
+        quote = "TMN"
+        base = symbol[:-3]
+        minimum_volume = MIN_VOLUME_TMN
+
+    elif symbol.endswith("USDT"):
+        quote = "USDT"
+        base = symbol[:-4]
+        minimum_volume = MIN_VOLUME_USDT
+
+    else:
+        return None
+
+    if base in EXCLUDED:
+        return None
+
+    stats = item.get("stats") or {}
+
+    try:
+        price = float(stats.get("lastPrice") or 0)
+        change = float(stats.get("24h_ch") or 0)
+        volume = float(stats.get("24h_quoteVolume") or 0)
+    except (TypeError, ValueError):
+        return None
+
+    if price <= 0 or volume < minimum_volume:
+        return None
+
+    return {
+        "symbol": symbol,
+        "price": price,
+        "change": change,
+        "volume": volume,
+        "quote": quote
+    }
+
+
+def equity_tmn(state, prices):
+    total = state["cash_tmn"]
+
+    for symbol, position in state["positions"].items():
+        if position["quote"] == "TMN":
+            price = prices.get(
+                symbol,
+                position["buy_price"]
+            )
+
+            total += position["quantity"] * price
+
+    return total
+
+
+def reset_daily(state, prices):
+    if state.get("daily_date") != today():
+        state["daily_date"] = today()
+        state["daily_start_tmn"] = equity_tmn(
+            state, prices
+        )
+
+
+def close_position(state, symbol, price, reason):
+    position = state["positions"][symbol]
+
+    proceeds = (
+        position["quantity"] * price * (1 - PAPER_FEE)
+    )
+
+    profit = proceeds - position["cost_tmn"]
+
+    entry_fee = position["cost_tmn"] * PAPER_FEE
+    exit_fee = (
+        position["quantity"] * price * PAPER_FEE
+    )
+
+    net_percent = (
+        profit / position["cost_tmn"] * 100
+    )
+
+    state["cash_tmn"] += proceeds
+
+    state["trade_history"].append({
+        "symbol": symbol,
+        "action": "PAPER_SELL",
+        "price": price,
+        "profit_tmn": round(profit, 2),
+        "net_percent": round(net_percent, 3),
+        "entry_fee_tmn": round(entry_fee, 2),
+        "exit_fee_tmn": round(exit_fee, 2),
+        "reason": reason,
+        "time": now().isoformat()
+    })
+
+    del state["positions"][symbol]
+
+    # جلوگیری از خرید مجدد برای چهار اسکن کامل
+    state["cooldowns"][symbol] = (
+        state["scan_number"] + COOLDOWN_SCANS
+    )
+
+    print(
+        f"PAPER SELL: {symbol} | "
+        f"Profit: {profit:.2f} TMN | "
+        f"Return: {net_percent:.2f}% | {reason}"
+    )
+
+
+def main():
+    print("=" * 45)
+    print("WALLEX AUTO TRADER V4")
+    print("PAPER ONLY - NO REAL ORDERS")
+    print("=" * 45)
+
+    state = load_state()
+    state["scan_number"] += 1
+
+    markets = get_markets()
+
+    parsed = {}
+    prices = {}
+
+    for symbol, item in markets.items():
+        market = parse_market(symbol, item)
+
+        if market:
+            parsed[symbol] = market
+            prices[symbol] = market["price"]
+
+    print("SCAN:", state["scan_number"])
+    print("TOTAL MARKETS:", len(markets))
+    print("VALID MARKETS:", len(parsed))
+
+    # تغییر روز و محاسبه سرمایه شروع روز
+    reset_daily(state, prices)
+
+    # حذف دوره‌های انتظار منقضی‌شده
+    for symbol, until_scan in list(
+        state["cooldowns"].items()
+    ):
+        if state["scan_number"] > until_scan:
+            del state["cooldowns"][symbol]
+
+    # بررسی حد سود و حد ضرر با احتساب کارمزد
+    for symbol in list(state["positions"]):
+        if symbol not in prices:
+            continue
+
+        position = state["positions"][symbol]
+        price = prices[symbol]
+
+        estimated_proceeds = (
+            position["quantity"] * price * (1 - PAPER_FEE)
+        )
+
+        net_return = (
+            estimated_proceeds / position["cost_tmn"]
+        ) - 1
+
+        if net_return <= -STOP_LOSS:
+            close_position(
+                state, symbol, price, "STOP_LOSS"
+            )
+
+        elif net_return >= TAKE_PROFIT:
+            close_position(
+                state, symbol, price, "TAKE_PROFIT"
+            )
+
+    equity = equity_tmn(state, prices)
+
+    daily_loss = (
+        state["daily_start_tmn"] - equity
+    )
+
+    daily_loss = max(0, daily_loss)
+
+    print("CASH:", round(state["cash_tmn"], 2))
+    print("POSITIONS:", len(state["positions"]))
+    print("EQUITY:", round(equity, 2))
+    print("DAILY LOSS:", round(daily_loss, 2))
+    print("COOLDOWNS:", state["cooldowns"])
+
+    # فقط بازارهای تومانی با روند مثبت
+    candidates = []
+
+    for symbol, market in parsed.items():
+        if market["quote"] != "TMN":
+            continue
+
+        change = market["change"]
+
+        if not (
+            MIN_24H_CHANGE <= change <= MAX_24H_CHANGE
+        ):
+            continue
+
+        previous = state["previous_prices"].get(symbol)
+
+        # برای تأیید روند، قیمت اسکن قبلی لازم است
+        if previous is None or previous <= 0:
+            continue
+
+        scan_rise = (
+            market["price"] / previous
+        ) - 1
+
+        if scan_rise < MIN_SCAN_RISE:
+            continue
+
+        candidates.append(market)
+
+    print("ENTRY CANDIDATES:", len(candidates))
+
+    candidates.sort(
+        key=lambda x: (
+            x["change"],
+            x["volume"]
+        ),
+        reverse=True
+    )
+
+    for market in candidates[:10]:
+        print(
+            market["symbol"],
+            market["price"],
+            market["change"]
+        )
+
+    # توقف خرید در صورت رسیدن به سقف زیان
+    if daily_loss >= MAX_DAILY_LOSS_TMN:
+        print("DAILY LOSS LIMIT - BUYING STOPPED")
+
+    else:
+        # خرید آزمایشی
+        for market in candidates:
+            if len(state["positions"]) >= MAX_POSITIONS:
+                break
+
+            symbol = market["symbol"]
+
+            if symbol in state["positions"]:
+                continue
+
+            until_scan = state["cooldowns"].get(symbol)
+
+            if (
+                until_scan is not None
+                and state["scan_number"] <= until_scan
+            ):
+                print("COOLDOWN:", symbol)
+                continue
+
+            # کنترل مجدد سقف زیان
+            current_equity = equity_tmn(state, prices)
+
+            current_loss = max(
+                0,
+                state["daily_start_tmn"] - current_equity
+            )
+
+            if current_loss >= MAX_DAILY_LOSS_TMN:
+                print("DAILY LOSS LIMIT - BUYING STOPPED")
+                break
+
+            amount = min(
+                MAX_ORDER_TMN,
+                state["cash_tmn"]
+            )
+
+            if amount < 10_000:
+                break
+
+            price = market["price"]
+
+            quantity = (
+                amount * (1 - PAPER_FEE) / price
+            )
+
+            state["cash_tmn"] -= amount
+
+            state["positions"][symbol] = {
+                "buy_price": price,
+                "quantity": quantity,
+                "cost_tmn": amount,
+                "quote": "TMN",
+                "time": now().isoformat()
+            }
+
+            state["trade_history"].append({
+                "symbol": symbol,
+                "action": "PAPER_BUY",
+                "price": price,
+                "cost_tmn": amount,
+                "entry_fee_tmn": round(
+                    amount * PAPER_FEE, 2
+                ),
+                "time": now().isoformat()
+            })
+
+            print(
+                f"PAPER BUY: {symbol} | "
+                f"Price: {price} | "
+                f"Cost: {amount:.2f}"
+            )
+
+    # ذخیره قیمت‌ها برای تأیید روند در اسکن بعدی
+    state["previous_prices"] = prices
+
+    print("--------------------------------")
+    print("USDT MARKETS: WATCH ONLY")
+    print("REAL TRADING: DISABLED")
+    print("WITHDRAWALS: NOT USED")
+    print("TIME:", now().isoformat())
+
+    save_state(state)
+    print("STATE SAVED")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as error:
+        print("ERROR:", str(error))
+        raise
