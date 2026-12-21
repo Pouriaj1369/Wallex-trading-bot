@@ -1,15 +1,15 @@
 {
   "version": 3,
   "initial_tmn": 1500000.0,
-  "cash_tmn": 1171576.0748752435,
+  "cash_tmn": 1166120.229998087,
   "cash_usdt": 0.00425,
   "positions": {
-    "CHZTMN": {
-      "buy_price": 1913.0,
-      "quantity": 130.55410350235232,
+    "MMTTMN": {
+      "buy_price": 44570.0,
+      "quantity": 5.6035449854162,
       "cost_tmn": 250000.0,
       "quote": "TMN",
-      "time": "2026-12-21T08:29:08.820740+00:00"
+      "time": "2026-12-21T10:32:22.174024+00:00"
     }
   },
   "trade_history": [
@@ -319,14 +319,30 @@
       "profit_tmn": -15953.11,
       "reason": "STOP_LOSS",
       "time": "2026-12-21T09:33:07.660663+00:00"
+    },
+    {
+      "symbol": "CHZTMN",
+      "action": "PAPER_SELL",
+      "price": 1875.0,
+      "profit_tmn": -5455.84,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-21T10:32:22.173971+00:00"
+    },
+    {
+      "symbol": "MMTTMN",
+      "action": "PAPER_BUY",
+      "price": 44570.0,
+      "cost_tmn": 250000.0,
+      "time": "2026-12-21T10:32:22.174027+00:00"
     }
   ],
   "cooldowns": {
-    "STRKTMN": 2,
-    "TOSHITMN": 3,
-    "EIGENTMN": 4
+    "STRKTMN": 1,
+    "TOSHITMN": 2,
+    "EIGENTMN": 3,
+    "CHZTMN": 4
   },
-  "scan_number": 53,
+  "scan_number": 54,
   "daily_date": "2026-12-21",
   "daily_start_tmn": 1465067.8833188403
 }
