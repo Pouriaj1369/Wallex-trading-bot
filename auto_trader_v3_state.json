@@ -337,10 +337,9 @@
     }
   ],
   "cooldowns": {
-    "CHZTMN": 1,
-    "MMTTMN": 2
+    "MMTTMN": 1
   },
-  "scan_number": 57,
+  "scan_number": 58,
   "daily_date": "2026-12-21",
   "daily_start_tmn": 1465067.8833188403
 }
