@@ -1,17 +1,9 @@
 {
   "version": 3,
   "initial_tmn": 1500000.0,
-  "cash_tmn": 1166120.229998087,
+  "cash_tmn": 1410319.229453999,
   "cash_usdt": 0.00425,
-  "positions": {
-    "MMTTMN": {
-      "buy_price": 44570.0,
-      "quantity": 5.6035449854162,
-      "cost_tmn": 250000.0,
-      "quote": "TMN",
-      "time": "2026-12-21T10:32:22.174024+00:00"
-    }
-  },
+  "positions": {},
   "trade_history": [
     {
       "symbol": "WLDTMN",
@@ -334,15 +326,23 @@
       "price": 44570.0,
       "cost_tmn": 250000.0,
       "time": "2026-12-21T10:32:22.174027+00:00"
+    },
+    {
+      "symbol": "MMTTMN",
+      "action": "PAPER_SELL",
+      "price": 43623.0,
+      "profit_tmn": -5801.0,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-21T11:28:55.080165+00:00"
     }
   ],
   "cooldowns": {
-    "STRKTMN": 1,
-    "TOSHITMN": 2,
-    "EIGENTMN": 3,
-    "CHZTMN": 4
+    "TOSHITMN": 1,
+    "EIGENTMN": 2,
+    "CHZTMN": 3,
+    "MMTTMN": 4
   },
-  "scan_number": 54,
+  "scan_number": 55,
   "daily_date": "2026-12-21",
   "daily_start_tmn": 1465067.8833188403
 }
