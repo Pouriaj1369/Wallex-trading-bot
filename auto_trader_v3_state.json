@@ -336,10 +336,8 @@
       "time": "2026-12-21T11:28:55.080165+00:00"
     }
   ],
-  "cooldowns": {
-    "MMTTMN": 1
-  },
-  "scan_number": 58,
+  "cooldowns": {},
+  "scan_number": 59,
   "daily_date": "2026-12-21",
   "daily_start_tmn": 1465067.8833188403
 }
