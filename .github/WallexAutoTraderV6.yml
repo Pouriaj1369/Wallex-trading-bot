@@ -38,3 +38,4 @@ jobs:
           git add auto_trader_v6_state.json
           git diff --cached --quiet || git commit -m "Update V6 paper trading state"
           git push
+
