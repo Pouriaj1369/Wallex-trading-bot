@@ -1,8 +1,9 @@
-
 name: Wallex Auto Trader V6 Paper
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
