@@ -32,6 +32,8 @@ MIN_VOLUME_TMN = 500_000_000.0
 MIN_24H_CHANGE = 0.5
 MAX_24H_CHANGE = 6.0
 MIN_SCAN_RISE = 0.002
+# Avoid chasing sharp one-scan pumps (prices are sampled every workflow run).
+MAX_SCAN_RISE = 0.01
 
 COOLDOWN_SCANS = 4
 
@@ -341,17 +343,19 @@ def main():
 
             scan_rise = market["price"] / previous - 1
 
-            if scan_rise < MIN_SCAN_RISE:
+            if not (MIN_SCAN_RISE <= scan_rise <= MAX_SCAN_RISE):
                 continue
 
             market["scan_rise"] = scan_rise
             candidates.append(market)
 
+        # Prefer liquid markets with moderate 24h momentum; do not rank
+        # candidates simply by the largest short-term price spike.
         candidates.sort(
             key=lambda x: (
-                x["scan_rise"],
                 x["volume"],
-                x["change"]
+                -abs(x["change"] - 2.5),
+                -x["scan_rise"]
             ),
             reverse=True
         )
