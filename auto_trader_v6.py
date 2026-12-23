@@ -20,6 +20,8 @@ MAX_ORDER_TMN = 250_000.0
 MAX_POSITIONS = 2
 MAX_NEW_BUYS_PER_SCAN = 1
 MAX_DAILY_LOSS_TMN = 50_000.0
+# Stop opening new paper positions after a 5% cumulative drawdown.
+MAX_TOTAL_DRAWDOWN_TMN = 75_000.0
 
 # Assumptions for paper simulation
 PAPER_FEE = 0.003
@@ -319,11 +321,13 @@ def main():
         0,
         state["daily_start_tmn"] - equity
     )
+    total_drawdown = max(0, state["initial_tmn"] - equity)
 
     print("CASH:", round(state["cash_tmn"], 2))
     print("OPEN POSITIONS:", len(state["positions"]))
     print("EQUITY:", round(equity, 2))
     print("DAILY LOSS:", round(daily_loss, 2))
+    print("TOTAL DRAWDOWN:", round(total_drawdown, 2))
 
     # Daily loss emergency: close remaining paper positions.
     if daily_loss >= MAX_DAILY_LOSS_TMN:
@@ -344,6 +348,12 @@ def main():
         )
 
         print("BUYING DISABLED FOR TODAY")
+
+    elif total_drawdown >= MAX_TOTAL_DRAWDOWN_TMN:
+        print(
+            "TOTAL DRAWDOWN LIMIT REACHED - NEW PAPER ENTRIES PAUSED; "
+            "OPEN POSITIONS LEFT UNCHANGED"
+        )
 
     else:
         candidates = []
@@ -472,12 +482,15 @@ def main():
         0,
         state["daily_start_tmn"] - equity
     )
+    total_drawdown = max(0, state["initial_tmn"] - equity)
 
     print("--------------------------------")
     print("FINAL CASH:", round(state["cash_tmn"], 2))
     print("FINAL POSITIONS:", len(state["positions"]))
     print("FINAL EQUITY:", round(equity, 2))
     print("FINAL DAILY LOSS:", round(daily_loss, 2))
+    print("FINAL TOTAL DRAWDOWN:", round(total_drawdown, 2))
+    print("MAX TOTAL DRAWDOWN:", MAX_TOTAL_DRAWDOWN_TMN)
     print("FEE PER SIDE:", PAPER_FEE)
     print("SIMULATED SLIPPAGE PER SIDE:", PAPER_SLIPPAGE)
     print("REAL TRADING: DISABLED")
