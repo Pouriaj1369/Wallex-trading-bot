@@ -1,6 +1,8 @@
 
 import json
 import urllib.request
+import time
+import urllib.error
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -101,23 +103,44 @@ def get_markets():
         API_URL,
         headers={
             "User-Agent": "Wallex-Paper-Trader-V6",
-            "Accept": "application/json"
+            "Accept": "application/json",
+            "Connection": "close"
         },
         method="GET"
     )
 
-    with urllib.request.urlopen(request, timeout=30) as response:
-        data = json.loads(response.read().decode("utf-8"))
+    # Public market endpoint can occasionally have a slow TLS handshake.
+    # Retry transient network failures without touching the paper state.
+    last_error = None
 
-    if not data.get("success"):
-        raise RuntimeError("Wallex market request failed.")
+    for attempt in range(1, 4):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                data = json.loads(response.read().decode("utf-8"))
 
-    symbols = data.get("result", {}).get("symbols", {})
+            if not data.get("success"):
+                raise RuntimeError("Wallex market request failed.")
 
-    if not isinstance(symbols, dict) or not symbols:
-        raise RuntimeError("Market data unavailable.")
+            symbols = data.get("result", {}).get("symbols", {})
 
-    return symbols
+            if not isinstance(symbols, dict) or not symbols:
+                raise RuntimeError("Market data unavailable.")
+
+            return symbols
+
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            last_error = error
+            print(
+                f"WALLEX CONNECTION ATTEMPT {attempt}/3 FAILED: {error}"
+            )
+            if attempt < 3:
+                delay = 5 * attempt
+                print(f"RETRYING IN {delay} SECONDS...")
+                time.sleep(delay)
+
+    raise RuntimeError(
+        f"Wallex market endpoint unavailable after 3 attempts: {last_error}"
+    )
 
 
 def parse_market(symbol, item):
