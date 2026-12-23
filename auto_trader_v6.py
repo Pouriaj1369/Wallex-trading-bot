@@ -422,9 +422,17 @@ def main():
                 0,
                 state["daily_start_tmn"] - current_equity
             )
+            current_total_drawdown = max(
+                0,
+                state["initial_tmn"] - current_equity
+            )
 
             if current_loss >= MAX_DAILY_LOSS_TMN:
                 print("DAILY LOSS LIMIT - BUYING STOPPED")
+                break
+
+            if current_total_drawdown >= MAX_TOTAL_DRAWDOWN_TMN:
+                print("TOTAL DRAWDOWN LIMIT - BUYING STOPPED")
                 break
 
             amount = min(MAX_ORDER_TMN, state["cash_tmn"])
