@@ -18,7 +18,7 @@ INITIAL_TMN = 1_500_000.0
 
 MAX_ORDER_TMN = 250_000.0
 MAX_POSITIONS = 2
-MAX_NEW_BUYS_PER_SCAN = 1
+MAX_NEW_BUYS_PER_SCAN = 0  # Temporarily pause new paper entries pending strategy review
 MAX_DAILY_LOSS_TMN = 50_000.0
 # Stop opening new paper positions after a 5% cumulative drawdown.
 MAX_TOTAL_DRAWDOWN_TMN = 75_000.0
