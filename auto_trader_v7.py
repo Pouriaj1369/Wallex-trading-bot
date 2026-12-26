@@ -32,6 +32,7 @@ MAX_SCAN_RISE = 0.010
 COOLDOWN_SCANS = 6
 MAX_NEW_BUYS_PER_SCAN = 1
 HISTORY_LENGTH = 4
+MIN_HISTORY_INTERVAL_SECONDS = 900  # Require 15 minutes between saved market snapshots.
 EXCLUDED = {"USDT", "USDC", "DAI", "EUR", "TRY"}
 
 
@@ -174,11 +175,26 @@ def close_position(state, symbol, price, reason):
 
 
 def update_price_history(state, prices):
+    # The markets endpoint provides a live snapshot, not candle history.
+    # Avoid treating repeated manual runs seconds apart as independent trend data.
     history = state.setdefault("price_history", {})
+    last_updates = state.setdefault("price_history_last_update", {})
+    timestamp = time.time()
     for symbol, price in prices.items():
         values = history.setdefault(symbol, [])
-        values.append(price)
-        history[symbol] = values[-HISTORY_LENGTH:]
+        last_update = last_updates.get(symbol)
+
+        if not values:
+            values.append(price)
+            last_updates[symbol] = timestamp
+        elif last_update is None:
+            # Existing V7 history had no timestamps; start the interval clock
+            # without adding a potentially duplicate snapshot.
+            last_updates[symbol] = timestamp
+        elif timestamp - float(last_update) >= MIN_HISTORY_INTERVAL_SECONDS:
+            values.append(price)
+            history[symbol] = values[-HISTORY_LENGTH:]
+            last_updates[symbol] = timestamp
 
 
 def candidate_reasons(market, history, cooldown_until, scan_number):
@@ -269,8 +285,16 @@ def main():
     print("EQUITY:", round(current_equity, 2))
     print("DAILY LOSS:", round(daily_loss, 2))
     print("TOTAL DRAWDOWN:", round(drawdown, 2))
+    history_ready = sum(
+        1 for symbol in markets
+        if len(history.get(symbol, [])) >= HISTORY_LENGTH
+    )
+    print("MARKETS WITH CONFIRMED SNAPSHOT HISTORY:", history_ready, "/", len(markets))
+    print("HISTORY REQUIREMENT:", HISTORY_LENGTH, "snapshots separated by at least",
+          MIN_HISTORY_INTERVAL_SECONDS, "seconds")
     print("ENTRY CANDIDATES:", len(eligible))
-    print("REJECTION COUNTS:", json.dumps(counts, ensure_ascii=False, sort_keys=True))
+    print("REJECTION COUNTS (OVERLAPPING):",
+          json.dumps(counts, ensure_ascii=False, sort_keys=True))
 
     if state.get("risk_lock"):
         print("RISK LOCK ACTIVE - ENTRIES DISABLED; MANUAL REVIEW REQUIRED")
