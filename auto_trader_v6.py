@@ -16,11 +16,13 @@ STATE_FILE = Path("auto_trader_v6_state.json")
 
 INITIAL_TMN = 1_500_000.0
 
-MAX_ORDER_TMN = 250_000.0
-MAX_POSITIONS = 2
+MAX_ORDER_TMN = 100_000.0
+MAX_POSITIONS = 1
 MAX_NEW_BUYS_PER_SCAN = 1  # Allow at most one new PAPER entry per 5-minute scan
-MAX_DAILY_LOSS_TMN = 50_000.0
-# Stop opening new paper positions after a 5% cumulative drawdown.
+MAX_DAILY_LOSS_TMN = 20_000.0
+# Latch a paper-trading lock after a 3% cumulative drawdown.
+# It stays locked until a deliberate manual reset in the state file.
+ENTRY_PAUSE_DRAWDOWN_TMN = 45_000.0
 MAX_TOTAL_DRAWDOWN_TMN = 75_000.0
 
 # Assumptions for paper simulation
@@ -31,11 +33,11 @@ STOP_LOSS = 0.015
 TAKE_PROFIT = 0.02
 
 MIN_ORDER_TMN = 50_000.0
-MIN_VOLUME_TMN = 500_000_000.0
+MIN_VOLUME_TMN = 1_000_000_000.0
 
-MIN_24H_CHANGE = 0.5
-MAX_24H_CHANGE = 6.0
-MIN_SCAN_RISE = 0.002
+MIN_24H_CHANGE = 1.0
+MAX_24H_CHANGE = 4.0
+MIN_SCAN_RISE = 0.004
 # Avoid chasing sharp one-scan pumps (prices are sampled every workflow run).
 MAX_SCAN_RISE = 0.01
 
@@ -62,6 +64,7 @@ def new_state():
         "cooldowns": {},
         "previous_prices": {},
         "scan_number": 0,
+        "risk_lock": False,
         "daily_date": today(),
         "daily_start_tmn": INITIAL_TMN
     }
@@ -88,6 +91,8 @@ def load_state():
     if not required.issubset(state):
         raise RuntimeError("V6 state is incomplete.")
 
+    # Backward-compatible safety latch for existing V6 state files.
+    state.setdefault("risk_lock", False)
     return state
 
 
@@ -323,6 +328,9 @@ def main():
     )
     total_drawdown = max(0, state["initial_tmn"] - equity)
 
+    if total_drawdown >= ENTRY_PAUSE_DRAWDOWN_TMN:
+        state["risk_lock"] = True
+
     print("CASH:", round(state["cash_tmn"], 2))
     print("OPEN POSITIONS:", len(state["positions"]))
     print("EQUITY:", round(equity, 2))
@@ -348,6 +356,12 @@ def main():
         )
 
         print("BUYING DISABLED FOR TODAY")
+
+    elif state.get("risk_lock"):
+        print(
+            "RISK LOCK ACTIVE - NEW PAPER ENTRIES DISABLED; "
+            "MANUAL RESET REQUIRED AFTER REVIEW"
+        )
 
     elif total_drawdown >= MAX_TOTAL_DRAWDOWN_TMN:
         print(
@@ -498,7 +512,11 @@ def main():
     print("FINAL EQUITY:", round(equity, 2))
     print("FINAL DAILY LOSS:", round(daily_loss, 2))
     print("FINAL TOTAL DRAWDOWN:", round(total_drawdown, 2))
+    print("ENTRY PAUSE DRAWDOWN:", ENTRY_PAUSE_DRAWDOWN_TMN)
     print("MAX TOTAL DRAWDOWN:", MAX_TOTAL_DRAWDOWN_TMN)
+    print("RISK LOCK:", state.get("risk_lock", False))
+    print("MAX ORDER:", MAX_ORDER_TMN)
+    print("MAX DAILY LOSS:", MAX_DAILY_LOSS_TMN)
     print("FEE PER SIDE:", PAPER_FEE)
     print("SIMULATED SLIPPAGE PER SIDE:", PAPER_SLIPPAGE)
     print("REAL TRADING: DISABLED")
