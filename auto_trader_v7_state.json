@@ -1,0 +1,975 @@
+{
+  "version": 7,
+  "initial_tmn": 1500000.0,
+  "cash_tmn": 1435821.8601241214,
+  "positions": {},
+  "trade_history": [
+    {
+      "symbol": "DOTTMN",
+      "action": "PAPER_BUY",
+      "market_price": 168614.0,
+      "simulated_fill_price": 168951.228,
+      "quantity": 1.4752778239646769,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-22T22:32:40.416816+00:00"
+    },
+    {
+      "symbol": "DOTTMN",
+      "action": "PAPER_SELL",
+      "market_price": 165519.0,
+      "simulated_fill_price": 165187.962,
+      "proceeds_tmn": 242967.04,
+      "profit_tmn": -7032.96,
+      "net_percent": -2.813,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 731.09,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-22T23:07:37.856616+00:00"
+    },
+    {
+      "symbol": "ONDOTMN",
+      "action": "PAPER_BUY",
+      "market_price": 47272.0,
+      "simulated_fill_price": 47366.544,
+      "quantity": 5.262152966025978,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-22T23:07:37.856677+00:00"
+    },
+    {
+      "symbol": "ONDOTMN",
+      "action": "PAPER_SELL",
+      "market_price": 46921.0,
+      "simulated_fill_price": 46827.158,
+      "proceeds_tmn": 245672.43,
+      "profit_tmn": -4327.57,
+      "net_percent": -1.731,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 739.24,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-22T23:41:54.827535+00:00"
+    },
+    {
+      "symbol": "POLTMN",
+      "action": "PAPER_BUY",
+      "market_price": 17084.0,
+      "simulated_fill_price": 17118.168,
+      "quantity": 14.560553442401078,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-22T23:41:54.827604+00:00"
+    },
+    {
+      "symbol": "POLTMN",
+      "action": "PAPER_SELL",
+      "market_price": 16671.0,
+      "simulated_fill_price": 16637.658,
+      "proceeds_tmn": 241526.75,
+      "profit_tmn": -8473.25,
+      "net_percent": -3.389,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 726.76,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-23T00:14:04.597499+00:00"
+    },
+    {
+      "symbol": "TRXTMN",
+      "action": "PAPER_BUY",
+      "market_price": 82993.0,
+      "simulated_fill_price": 83158.986,
+      "quantity": 2.9972707940426306,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-23T00:14:04.597570+00:00"
+    },
+    {
+      "symbol": "BTTCTMN",
+      "action": "PAPER_BUY",
+      "market_price": 0.115392,
+      "simulated_fill_price": 0.11562278399999999,
+      "quantity": 2155716.990865745,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-23T01:22:15.984837+00:00"
+    },
+    {
+      "symbol": "BTTCTMN",
+      "action": "PAPER_SELL",
+      "market_price": 0.113458,
+      "simulated_fill_price": 0.11323108400000001,
+      "proceeds_tmn": 243361.89,
+      "profit_tmn": -6638.11,
+      "net_percent": -2.655,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 732.28,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-23T07:30:21.942556+00:00"
+    },
+    {
+      "symbol": "STMN",
+      "action": "PAPER_BUY",
+      "market_price": 7316.0,
+      "simulated_fill_price": 7330.632,
+      "quantity": 34.001161155000005,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-23T07:30:21.942635+00:00"
+    },
+    {
+      "symbol": "STMN",
+      "action": "PAPER_SELL",
+      "market_price": 7269.0,
+      "simulated_fill_price": 7254.4619999999995,
+      "proceeds_tmn": 245920.15,
+      "profit_tmn": -4079.85,
+      "net_percent": -1.632,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 739.98,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-23T08:29:51.400136+00:00"
+    },
+    {
+      "symbol": "SOLTMN",
+      "action": "PAPER_BUY",
+      "market_price": 17301670.0,
+      "simulated_fill_price": 17336273.34,
+      "quantity": 0.014377369063794422,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-23T08:29:51.400194+00:00"
+    },
+    {
+      "symbol": "SOLTMN",
+      "action": "PAPER_SELL",
+      "market_price": 17184592.0,
+      "simulated_fill_price": 17150222.816,
+      "proceeds_tmn": 245835.36,
+      "profit_tmn": -4164.64,
+      "net_percent": -1.666,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 739.73,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-23T10:09:15.439981+00:00"
+    },
+    {
+      "symbol": "SHIBTMN",
+      "action": "PAPER_BUY",
+      "market_price": 0.9274,
+      "simulated_fill_price": 0.9292548,
+      "quantity": 268225.6793292862,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-23T10:09:15.440045+00:00"
+    },
+    {
+      "symbol": "SHIBTMN",
+      "action": "PAPER_SELL",
+      "market_price": 0.922,
+      "simulated_fill_price": 0.9201560000000001,
+      "proceeds_tmn": 246069.04,
+      "profit_tmn": -3930.96,
+      "net_percent": -1.572,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 740.43,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-23T10:52:47.899092+00:00"
+    },
+    {
+      "symbol": "XRPTMN",
+      "action": "PAPER_BUY",
+      "market_price": 224498.0,
+      "simulated_fill_price": 224946.996,
+      "quantity": 1.1080388021718681,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-23T10:52:47.899170+00:00"
+    },
+    {
+      "symbol": "XRPTMN",
+      "action": "PAPER_SELL",
+      "market_price": 221001.0,
+      "simulated_fill_price": 220558.998,
+      "proceeds_tmn": 243654.76,
+      "profit_tmn": -6345.24,
+      "net_percent": -2.538,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 733.16,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-23T13:59:56.168750+00:00"
+    },
+    {
+      "symbol": "GRAMTMN",
+      "action": "PAPER_BUY",
+      "market_price": 213750.0,
+      "simulated_fill_price": 214177.5,
+      "quantity": 1.1637543626197897,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-23T13:59:56.168804+00:00"
+    },
+    {
+      "symbol": "TRXTMN",
+      "action": "PAPER_SELL",
+      "market_price": 82450.0,
+      "simulated_fill_price": 82285.1,
+      "proceeds_tmn": 245890.83,
+      "profit_tmn": -4109.17,
+      "net_percent": -1.644,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 739.89,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-23T14:50:02.961951+00:00"
+    },
+    {
+      "symbol": "GRAMTMN",
+      "action": "PAPER_SELL",
+      "market_price": 212000.0,
+      "simulated_fill_price": 211576.0,
+      "proceeds_tmn": 245483.83,
+      "profit_tmn": -4516.17,
+      "net_percent": -1.806,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 738.67,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-23T14:50:02.961973+00:00"
+    },
+    {
+      "symbol": "HMSTRTMN",
+      "action": "PAPER_BUY",
+      "market_price": 28.5,
+      "simulated_fill_price": 28.557,
+      "quantity": 8728.157719648423,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-23T14:50:02.962023+00:00"
+    },
+    {
+      "symbol": "HMSTRTMN",
+      "action": "PAPER_SELL",
+      "market_price": 28.3,
+      "simulated_fill_price": 28.2434,
+      "proceeds_tmn": 245773.31,
+      "profit_tmn": -4226.69,
+      "net_percent": -1.691,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 739.54,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-23T15:32:55.555191+00:00"
+    },
+    {
+      "symbol": "STMN",
+      "action": "PAPER_BUY",
+      "market_price": 7269.0,
+      "simulated_fill_price": 7283.5380000000005,
+      "quantity": 34.22100632961618,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-23T15:32:55.555257+00:00"
+    },
+    {
+      "symbol": "BTCTMN",
+      "action": "PAPER_BUY",
+      "market_price": 13589999990.0,
+      "simulated_fill_price": 13617179989.98,
+      "quantity": 1.830408353149528e-05,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-23T16:23:43.357762+00:00"
+    },
+    {
+      "symbol": "STMN",
+      "action": "PAPER_SELL",
+      "market_price": 7600.0,
+      "simulated_fill_price": 7584.8,
+      "proceeds_tmn": 258780.81,
+      "profit_tmn": 8780.81,
+      "net_percent": 3.512,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 778.68,
+      "exit_slippage_rate": 0.002,
+      "reason": "TAKE_PROFIT",
+      "time": "2026-12-23T20:08:48.157933+00:00"
+    },
+    {
+      "symbol": "SHIBTMN",
+      "action": "PAPER_BUY",
+      "market_price": 0.9192,
+      "simulated_fill_price": 0.9210384,
+      "quantity": 270618.4671562011,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-23T20:08:48.158025+00:00"
+    },
+    {
+      "symbol": "SHIBTMN",
+      "action": "PAPER_SELL",
+      "market_price": 0.9143,
+      "simulated_fill_price": 0.9124714,
+      "proceeds_tmn": 246190.82,
+      "profit_tmn": -3809.18,
+      "net_percent": -1.524,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 740.79,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-23T23:16:47.873034+00:00"
+    },
+    {
+      "symbol": "FORMTMN",
+      "action": "PAPER_BUY",
+      "market_price": 37413.0,
+      "simulated_fill_price": 37487.826,
+      "quantity": 6.6488251412605255,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-23T23:16:47.873099+00:00"
+    },
+    {
+      "symbol": "BTCTMN",
+      "action": "PAPER_SELL",
+      "market_price": 14078101241.0,
+      "simulated_fill_price": 14049945038.518,
+      "proceeds_tmn": 256399.85,
+      "profit_tmn": 6399.85,
+      "net_percent": 2.56,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 771.51,
+      "exit_slippage_rate": 0.002,
+      "reason": "TAKE_PROFIT",
+      "time": "2026-12-24T10:17:22.147805+00:00"
+    },
+    {
+      "symbol": "ETHTMN",
+      "action": "PAPER_BUY",
+      "market_price": 459499832.0,
+      "simulated_fill_price": 460418831.664,
+      "quantity": 0.0005413549204735728,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-24T10:17:22.147877+00:00"
+    },
+    {
+      "symbol": "ETHTMN",
+      "action": "PAPER_SELL",
+      "market_price": 456560303.0,
+      "simulated_fill_price": 455647182.394,
+      "proceeds_tmn": 245926.84,
+      "profit_tmn": -4073.16,
+      "net_percent": -1.629,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 740.0,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-24T11:10:43.710829+00:00"
+    },
+    {
+      "symbol": "PEPETMN",
+      "action": "PAPER_BUY",
+      "market_price": 1.153,
+      "simulated_fill_price": 1.155306,
+      "quantity": 215743.70772764966,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-24T11:10:43.710914+00:00"
+    },
+    {
+      "symbol": "FORMTMN",
+      "action": "PAPER_SELL",
+      "market_price": 38769.0,
+      "simulated_fill_price": 38691.462,
+      "proceeds_tmn": 256481.01,
+      "profit_tmn": 6481.01,
+      "net_percent": 2.592,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 771.76,
+      "exit_slippage_rate": 0.002,
+      "reason": "TAKE_PROFIT",
+      "time": "2026-12-24T13:36:19.677743+00:00"
+    },
+    {
+      "symbol": "ZECTMN",
+      "action": "PAPER_BUY",
+      "market_price": 222026798.0,
+      "simulated_fill_price": 222470851.596,
+      "quantity": 0.0011203714923185986,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-24T13:36:19.677804+00:00"
+    },
+    {
+      "symbol": "PEPETMN",
+      "action": "PAPER_SELL",
+      "market_price": 1.1433,
+      "simulated_fill_price": 1.1410134,
+      "proceeds_tmn": 245427.96,
+      "profit_tmn": -4572.04,
+      "net_percent": -1.829,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 738.5,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-24T14:26:17.867408+00:00"
+    },
+    {
+      "symbol": "ZECTMN",
+      "action": "PAPER_SELL",
+      "market_price": 220000000.0,
+      "simulated_fill_price": 219560000.0,
+      "proceeds_tmn": 245250.8,
+      "profit_tmn": -4749.2,
+      "net_percent": -1.9,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 737.97,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-24T19:30:44.876319+00:00"
+    },
+    {
+      "symbol": "ZECTMN",
+      "action": "PAPER_BUY",
+      "market_price": 233619117.0,
+      "simulated_fill_price": 234086355.234,
+      "quantity": 0.0010647779950729804,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-25T21:27:40.832378+00:00"
+    },
+    {
+      "symbol": "ETHTMN",
+      "action": "PAPER_BUY",
+      "market_price": 462300000.0,
+      "simulated_fill_price": 463224600.0,
+      "quantity": 0.0005380759139303051,
+      "cost_tmn": 250000.0,
+      "entry_fee_tmn": 750.0,
+      "entry_slippage_rate": 0.002,
+      "time": "2026-12-26T01:29:16.204467+00:00"
+    },
+    {
+      "symbol": "ZECTMN",
+      "action": "PAPER_SELL",
+      "market_price": 232403362.0,
+      "simulated_fill_price": 231938555.276,
+      "proceeds_tmn": 246222.18,
+      "profit_tmn": -3777.82,
+      "net_percent": -1.511,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 740.89,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-26T07:42:25.232146+00:00"
+    },
+    {
+      "symbol": "ETHTMN",
+      "action": "PAPER_SELL",
+      "market_price": 453850000.0,
+      "simulated_fill_price": 452942300.0,
+      "proceeds_tmn": 242986.19,
+      "profit_tmn": -7013.81,
+      "net_percent": -2.806,
+      "entry_fee_tmn": 750.0,
+      "exit_fee_tmn": 731.15,
+      "exit_slippage_rate": 0.002,
+      "reason": "STOP_LOSS",
+      "time": "2026-12-26T07:42:25.232167+00:00"
+    }
+  ],
+  "cooldowns": {
+    "ZECTMN": 72,
+    "ETHTMN": 72
+  },
+  "price_history": {
+    "XLMTMN": [
+      33675.0
+    ],
+    "ONDOTMN": [
+      45218.0
+    ],
+    "KAITOTMN": [
+      31981.0
+    ],
+    "TTMN": [
+      1073.0
+    ],
+    "FETTMN": [
+      23535.0
+    ],
+    "MMTTMN": [
+      41979.0
+    ],
+    "SANDTMN": [
+      8308.0
+    ],
+    "LRCTMN": [
+      1539.3
+    ],
+    "JSTTMN": [
+      49378.0
+    ],
+    "ASTERTMN": [
+      116498.0
+    ],
+    "SLVONTMN": [
+      11218974.0
+    ],
+    "RENDERTMN": [
+      300395.0
+    ],
+    "FLOWTMN": [
+      3710.0
+    ],
+    "IOTMN": [
+      20651.0
+    ],
+    "SOONTMN": [
+      54373.0
+    ],
+    "1BBABYDOGETMN": [
+      64114.0
+    ],
+    "MOGTMN": [
+      0.0152
+    ],
+    "PEPETMN": [
+      1.1385
+    ],
+    "ZORATMN": [
+      1004.0
+    ],
+    "MAGICTMN": [
+      23240.0
+    ],
+    "CHZTMN": [
+      1891.0
+    ],
+    "IMXTMN": [
+      20757.0
+    ],
+    "KMNOTMN": [
+      4800.0
+    ],
+    "EDUTMN": [
+      9899.0
+    ],
+    "TURBOTMN": [
+      135.0
+    ],
+    "WLDTMN": [
+      75002.0
+    ],
+    "XAUTTMN": [
+      1051777777.0
+    ],
+    "XRPTMN": [
+      234601.0
+    ],
+    "RUNETMN": [
+      138980.0
+    ],
+    "APETMN": [
+      14240.0
+    ],
+    "ATOMTMN": [
+      273575.0
+    ],
+    "USOONTMN": [
+      39450369.0
+    ],
+    "DOGETMN": [
+      14408.0
+    ],
+    "NEARTMN": [
+      646285.0
+    ],
+    "ELONTMN": [
+      0.00314
+    ],
+    "SAHARATMN": [
+      1134.0
+    ],
+    "WIFTMN": [
+      32836.2
+    ],
+    "ETHTMN": [
+      459169820.0
+    ],
+    "MORPHOTMN": [
+      465859.0
+    ],
+    "GRTTMN": [
+      4093.0
+    ],
+    "BTTCTMN": [
+      0.114957
+    ],
+    "SKLTMN": [
+      695.0
+    ],
+    "SNXTMN": [
+      33352.0
+    ],
+    "TIATMN": [
+      70986.0
+    ],
+    "HMSTRTMN": [
+      29.0
+    ],
+    "PENGUTMN": [
+      956.0
+    ],
+    "POLSTMN": [
+      9666.0
+    ],
+    "BTCTMN": [
+      14430000000.0
+    ],
+    "ALICETMN": [
+      23888.0
+    ],
+    "DYDXTMN": [
+      15777.0
+    ],
+    "NEIROTMN": [
+      11.7
+    ],
+    "LINEATMN": [
+      465.0
+    ],
+    "XPLTMN": [
+      6985.0
+    ],
+    "MNTTMN": [
+      56325.0
+    ],
+    "MEMETMN": [
+      107.0
+    ],
+    "EGLDTMN": [
+      720386.0
+    ],
+    "TNSRTMN": [
+      3868.0
+    ],
+    "POLTMN": [
+      16564.0
+    ],
+    "ARBTMN": [
+      31075.0
+    ],
+    "PROVETMN": [
+      29610.0
+    ],
+    "BNBTMN": [
+      136004014.0
+    ],
+    "VIRTUALTMN": [
+      90000.0
+    ],
+    "TOSHITMN": [
+      20.0
+    ],
+    "BOMETMN": [
+      122.1
+    ],
+    "ENJTMN": [
+      4502.0
+    ],
+    "AVAXTMN": [
+      1678801.0
+    ],
+    "BATTMN": [
+      19500.0
+    ],
+    "GRAMTMN": [
+      216495.0
+    ],
+    "COPXONTMN": [
+      18704401.0
+    ],
+    "UMATMN": [
+      63066.0
+    ],
+    "CRVTMN": [
+      40988.0
+    ],
+    "SEITMN": [
+      8824.0
+    ],
+    "FLOKITMN": [
+      4.4015
+    ],
+    "CAKETMN": [
+      443374.0
+    ],
+    "DOGSTMN": [
+      6.43
+    ],
+    "ICPTMN": [
+      417907.0
+    ],
+    "DEXETMN": [
+      245423.0
+    ],
+    "NMRTMN": [
+      2391393.0
+    ],
+    "BICOTMN": [
+      2090.0
+    ],
+    "METTMN": [
+      47200.0
+    ],
+    "FLRTMN": [
+      1169.0
+    ],
+    "DASHTMN": [
+      8763458.0
+    ],
+    "PUMPTMN": [
+      904.0
+    ],
+    "AEVOTMN": [
+      4427.0
+    ],
+    "SUSHITMN": [
+      38892.5
+    ],
+    "PEOPLETMN": [
+      1227.0
+    ],
+    "HOTTMN": [
+      81.54
+    ],
+    "NOTTMN": [
+      86.3
+    ],
+    "STRKTMN": [
+      17538.0
+    ],
+    "ZECTMN": [
+      234849465.0
+    ],
+    "RAYTMN": [
+      387997.0
+    ],
+    "LAYERTMN": [
+      10179.0
+    ],
+    "TRBTMN": [
+      3542784.0
+    ],
+    "ATMN": [
+      16435.0
+    ],
+    "ENATMN": [
+      37604.0
+    ],
+    "QNTTMN": [
+      34636198.0
+    ],
+    "WTMN": [
+      1844.0
+    ],
+    "TRXTMN": [
+      84089.0
+    ],
+    "EIGENTMN": [
+      20690.0
+    ],
+    "SUITMN": [
+      166384.0
+    ],
+    "ORCATMN": [
+      307000.0
+    ],
+    "BCHTMN": [
+      54064528.0
+    ],
+    "TAOTMN": [
+      52888376.0
+    ],
+    "AEROTMN": [
+      120092.0
+    ],
+    "CATITMN": [
+      14000.0
+    ],
+    "LTCTMN": [
+      12270548.0
+    ],
+    "UNGONTMN": [
+      2924645.0
+    ],
+    "HYPETMN": [
+      20279470.0
+    ],
+    "MAJORTMN": [
+      6058.0
+    ],
+    "SUPERTMN": [
+      31817.0
+    ],
+    "XMRTMN": [
+      119090000.0
+    ],
+    "UNITMN": [
+      1300187.0
+    ],
+    "ZILTMN": [
+      313.0
+    ],
+    "2ZTMN": [
+      3805.0
+    ],
+    "JUPTMN": [
+      57405.0
+    ],
+    "MOVETMN": [
+      1361.0
+    ],
+    "CATTMN": [
+      0.342
+    ],
+    "ETHFITMN": [
+      101200.0
+    ],
+    "HBARTMN": [
+      13492.0
+    ],
+    "BONKTMN": [
+      0.5714
+    ],
+    "ETCTMN": [
+      1436808.0
+    ],
+    "ADATMN": [
+      37298.0
+    ],
+    "PAXGTMN": [
+      1050164123.0
+    ],
+    "SYRUPTMN": [
+      19716.0
+    ],
+    "COOKIETMN": [
+      1986.0
+    ],
+    "AIOZTMN": [
+      17248.0
+    ],
+    "SLPTMN": [
+      106.64
+    ],
+    "GMTTMN": [
+      1282.0
+    ],
+    "BANKTMN": [
+      3720.0
+    ],
+    "SOLTMN": [
+      17506460.0
+    ],
+    "SHIBTMN": [
+      0.9155
+    ],
+    "XTZTMN": [
+      55399.0
+    ],
+    "DOTTMN": [
+      157903.0
+    ],
+    "APTTMN": [
+      100547.0
+    ],
+    "1INCHTMN": [
+      14809.0
+    ],
+    "SKYTMN": [
+      12784.0
+    ],
+    "OSMOTMN": [
+      6601.0
+    ],
+    "ATHTMN": [
+      801.6
+    ],
+    "USDSTMN": [
+      291933.0
+    ],
+    "ONETMN": [
+      256.0
+    ],
+    "GALATMN": [
+      262.0
+    ],
+    "MANATMN": [
+      13401.0
+    ],
+    "FORMTMN": [
+      34000.6
+    ],
+    "LINKTMN": [
+      2273712.0
+    ],
+    "STMN": [
+      7587.0
+    ],
+    "ALGOTMN": [
+      31544.0
+    ],
+    "AVNTTMN": [
+      15749.0
+    ],
+    "AIXBTTMN": [
+      3131.0
+    ],
+    "CVCTMN": [
+      2800.0
+    ],
+    "FILTMN": [
+      129000.0
+    ],
+    "AAVETMN": [
+      27546518.0
+    ],
+    "AGLDTMN": [
+      30992.0
+    ]
+  },
+  "scan_number": 70,
+  "risk_lock": true,
+  "daily_date": "2026-12-26",
+  "daily_start_tmn": 1447423.2760257288,
+  "migration_note": "Migrated from V6; risk lock intentionally forced ON."
+}
