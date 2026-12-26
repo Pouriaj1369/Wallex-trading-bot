@@ -1,12 +1,13 @@
-
 {
   "trading_enabled": false,
   "initial_capital_tmn": 1500000,
-  "max_order_tmn": 250000,
-  "max_daily_loss_tmn": 50000,
-  "max_open_positions": 2,
+  "max_order_tmn": 100000,
+  "max_daily_loss_tmn": 20000,
+  "max_open_positions": 1,
   "stop_loss_percent": 1.5,
   "withdrawals_enabled": false,
   "require_manual_approval": true,
-  "emergency_stop": true
+  "emergency_stop": true,
+  "paper_entry_pause_drawdown_tmn": 45000,
+  "paper_max_total_drawdown_tmn": 75000
 }
