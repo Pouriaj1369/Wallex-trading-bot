@@ -279,9 +279,38 @@ def main():
     elif drawdown >= MAX_TOTAL_DRAWDOWN_TMN:
         print("MAX DRAWDOWN - ENTRIES DISABLED")
     else:
-        # V7 is intentionally locked during initial validation. No entry path is
-        # enabled until the lock is explicitly reviewed outside this script.
-        print("VALIDATION MODE - NO NEW PAPER ENTRIES")
+        # Entry engine is available only after a deliberate manual risk-lock reset.
+        buys = 0
+        for market in eligible:
+            if len(state["positions"]) >= MAX_POSITIONS or buys >= MAX_NEW_BUYS_PER_SCAN:
+                break
+            symbol = market["symbol"]
+            amount = min(MAX_ORDER_TMN, state["cash_tmn"])
+            if amount < MIN_ORDER_TMN:
+                break
+            fill = entry_fill(market["price"])
+            fee = amount * PAPER_FEE
+            quantity = (amount - fee) / fill
+            state["cash_tmn"] -= amount
+            state["positions"][symbol] = {
+                "buy_price": fill, "market_price_at_entry": market["price"],
+                "quantity": quantity, "cost_tmn": amount,
+                "entry_fee_tmn": round(fee, 2),
+                "entry_slippage_rate": PAPER_SLIPPAGE,
+                "quote": "TMN", "time": now().isoformat()
+            }
+            state["trade_history"].append({
+                "symbol": symbol, "action": "PAPER_BUY",
+                "market_price": market["price"], "simulated_fill_price": fill,
+                "quantity": quantity, "cost_tmn": amount,
+                "entry_fee_tmn": round(fee, 2),
+                "entry_slippage_rate": PAPER_SLIPPAGE,
+                "time": now().isoformat()
+            })
+            buys += 1
+            print(f"PAPER BUY {symbol}: COST {amount:.2f} TMN; FEE {fee:.2f}")
+        if buys == 0:
+            print("NO ENTRY: no candidate passed all V7 filters")
 
     update_price_history(state, prices)
     current_equity = equity(state, prices)
