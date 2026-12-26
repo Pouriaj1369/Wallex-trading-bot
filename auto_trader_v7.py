@@ -2,6 +2,7 @@ import json
 import time
 import urllib.request
 import urllib.error
+import urllib.parse
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -32,7 +33,9 @@ MAX_SCAN_RISE = 0.010
 COOLDOWN_SCANS = 6
 MAX_NEW_BUYS_PER_SCAN = 1
 HISTORY_LENGTH = 4
-MIN_HISTORY_INTERVAL_SECONDS = 900  # Require 15 minutes between saved market snapshots.
+CANDLE_RESOLUTION = "60"  # Wallex documented reliable hourly OHLC candles.
+CANDLE_LOOKBACK_SECONDS = 8 * 60 * 60
+CANDLE_REQUEST_PAUSE_SECONDS = 0.05
 EXCLUDED = {"USDT", "USDC", "DAI", "EUR", "TRY"}
 
 
@@ -174,44 +177,82 @@ def close_position(state, symbol, price, reason):
     print(f"PAPER SELL {symbol}: NET {pnl:.2f} TMN ({pnl / pos['cost_tmn'] * 100:.2f}%) {reason}")
 
 
-def update_price_history(state, prices):
-    # The markets endpoint provides a live snapshot, not candle history.
-    # Avoid treating repeated manual runs seconds apart as independent trend data.
-    history = state.setdefault("price_history", {})
-    last_updates = state.setdefault("price_history_last_update", {})
-    timestamp = time.time()
-    for symbol, price in prices.items():
-        values = history.setdefault(symbol, [])
-        last_update = last_updates.get(symbol)
+def fetch_candle_history(symbol):
+    """Fetch completed hourly OHLC candles from Wallex public UDF history."""
+    end_ts = int(time.time())
+    start_ts = end_ts - CANDLE_LOOKBACK_SECONDS
+    query = urllib.parse.urlencode({
+        "symbol": symbol,
+        "resolution": CANDLE_RESOLUTION,
+        "from": start_ts,
+        "to": end_ts
+    })
+    url = "https://api.wallex.ir/v1/udf/history?" + query
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Wallex-Paper-Trader-V7",
+                 "Accept": "application/json", "Connection": "close"},
+        method="GET"
+    )
+    last_error = None
+    for attempt in range(1, 3):
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                data = json.loads(response.read().decode("utf-8"))
+            if data.get("s") != "ok":
+                return []
+            times = data.get("t") or []
+            closes = data.get("c") or []
+            candles = []
+            for stamp, close in zip(times, closes):
+                stamp = int(stamp)
+                # Ignore the still-forming candle; only completed hourly bars count.
+                if stamp + 3600 <= end_ts:
+                    value = float(close)
+                    if value > 0:
+                        candles.append({"time": stamp, "close": value})
+            candles.sort(key=lambda item: item["time"])
+            return candles[-HISTORY_LENGTH:]
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError,
+                TypeError, json.JSONDecodeError) as exc:
+            last_error = exc
+            if attempt < 2:
+                time.sleep(1)
+    print(f"CANDLE HISTORY ERROR {symbol}: {last_error}")
+    return []
 
-        if not values:
-            values.append(price)
-            last_updates[symbol] = timestamp
-        elif last_update is None:
-            # Existing V7 history had no timestamps; start the interval clock
-            # without adding a potentially duplicate snapshot.
-            last_updates[symbol] = timestamp
-        elif timestamp - float(last_update) >= MIN_HISTORY_INTERVAL_SECONDS:
-            values.append(price)
-            history[symbol] = values[-HISTORY_LENGTH:]
-            last_updates[symbol] = timestamp
+
+def fetch_candidate_histories(markets):
+    """Only request candles for markets passing inexpensive ticker filters."""
+    histories = {}
+    checked = 0
+    for symbol, market in markets.items():
+        if market["volume"] < MIN_VOLUME_TMN:
+            continue
+        if not MIN_24H_CHANGE <= market["change"] <= MAX_24H_CHANGE:
+            continue
+        histories[symbol] = fetch_candle_history(symbol)
+        checked += 1
+        time.sleep(CANDLE_REQUEST_PAUSE_SECONDS)
+    print("HOURLY CANDLE MARKETS CHECKED:", checked)
+    return histories
 
 
-def candidate_reasons(market, history, cooldown_until, scan_number):
+def candidate_reasons(market, candles, cooldown_until, scan_number):
     reasons = []
     if market["volume"] < MIN_VOLUME_TMN:
         reasons.append("LOW_VOLUME")
     if not MIN_24H_CHANGE <= market["change"] <= MAX_24H_CHANGE:
         reasons.append("24H_CHANGE_OUT_OF_RANGE")
-    if len(history) < HISTORY_LENGTH:
-        reasons.append("INSUFFICIENT_PRICE_HISTORY")
+    if len(candles) < HISTORY_LENGTH:
+        reasons.append("INSUFFICIENT_COMPLETED_HOURLY_CANDLES")
     else:
-        # Require a positive sequence over several observations, not a single spike.
-        if not all(history[i] > history[i - 1] for i in range(1, len(history))):
-            reasons.append("TREND_NOT_CONFIRMED")
-        rise = market["price"] / history[-1] - 1 if history[-1] else -1
+        closes = [item["close"] for item in candles]
+        if not all(closes[i] > closes[i - 1] for i in range(1, len(closes))):
+            reasons.append("HOURLY_TREND_NOT_CONFIRMED")
+        rise = market["price"] / closes[-1] - 1 if closes[-1] else -1
         if not MIN_SCAN_RISE <= rise <= MAX_SCAN_RISE:
-            reasons.append("LATEST_MOVE_OUT_OF_RANGE")
+            reasons.append("MOVE_FROM_LAST_HOURLY_CLOSE_OUT_OF_RANGE")
     if cooldown_until is not None and scan_number <= cooldown_until:
         reasons.append("COOLDOWN")
     return reasons
@@ -262,20 +303,20 @@ def main():
     if drawdown >= ENTRY_PAUSE_DRAWDOWN_TMN:
         state["risk_lock"] = True
 
-    # Store current prices after evaluating candidates against prior observations.
-    history = state.setdefault("price_history", {})
+    # Use actual completed hourly OHLC candles, not repeated live-price snapshots.
+    candle_history = fetch_candidate_histories(markets)
     counts = {}
     eligible = []
     for symbol, market in markets.items():
+        candles = candle_history.get(symbol, [])
         reasons = candidate_reasons(
-            market, history.get(symbol, []),
+            market, candles,
             state.get("cooldowns", {}).get(symbol), state["scan_number"]
         )
         for reason in reasons:
             counts[reason] = counts.get(reason, 0) + 1
         if not reasons:
-            prior = history[symbol]
-            market["scan_rise"] = market["price"] / prior[-1] - 1
+            market["scan_rise"] = market["price"] / candles[-1]["close"] - 1
             eligible.append(market)
 
     eligible.sort(key=lambda m: (m["volume"], -abs(m["change"] - 2.5)), reverse=True)
@@ -286,12 +327,13 @@ def main():
     print("DAILY LOSS:", round(daily_loss, 2))
     print("TOTAL DRAWDOWN:", round(drawdown, 2))
     history_ready = sum(
-        1 for symbol in markets
-        if len(history.get(symbol, [])) >= HISTORY_LENGTH
+        1 for candles in candle_history.values()
+        if len(candles) >= HISTORY_LENGTH
     )
-    print("MARKETS WITH CONFIRMED SNAPSHOT HISTORY:", history_ready, "/", len(markets))
-    print("HISTORY REQUIREMENT:", HISTORY_LENGTH, "snapshots separated by at least",
-          MIN_HISTORY_INTERVAL_SECONDS, "seconds")
+    print("MARKETS WITH CONFIRMED COMPLETED HOURLY CANDLES:",
+          history_ready, "/", len(candle_history))
+    print("CANDLE SOURCE: Wallex public OHLC history; resolution:",
+          CANDLE_RESOLUTION, "minutes; completed candles only")
     print("ENTRY CANDIDATES:", len(eligible))
     print("REJECTION COUNTS (OVERLAPPING):",
           json.dumps(counts, ensure_ascii=False, sort_keys=True))
@@ -336,7 +378,6 @@ def main():
         if buys == 0:
             print("NO ENTRY: no candidate passed all V7 filters")
 
-    update_price_history(state, prices)
     current_equity = equity(state, prices)
     daily_loss = max(0, state["daily_start_tmn"] - current_equity)
     drawdown = max(0, state["initial_tmn"] - current_equity)
