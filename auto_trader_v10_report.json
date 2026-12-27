@@ -1,0 +1,70 @@
+{
+  "version": 10,
+  "generated_utc": "2026-12-27T08:29:32.983672+00:00",
+  "lookback_days": 90,
+  "train_fraction": 0.7,
+  "markets_selected": 20,
+  "valid_markets": 20,
+  "history_status_counts": {
+    "OK": 20
+  },
+  "costs": {
+    "fee_per_side": 0.003,
+    "slippage_per_side": 0.002
+  },
+  "risk_model": {
+    "risk_per_trade_pct": 1.0,
+    "stop_loss_pct": 2.0,
+    "take_profit_pct": 4.0,
+    "max_hold_bars": 36
+  },
+  "summaries": {
+    "EMA_CROSS_RSI": {
+      "markets_tested": 20,
+      "markets_with_oos_trades": 20,
+      "oos_trades": 74,
+      "oos_win_rate_pct": 48.65,
+      "profitable_oos_markets": 8,
+      "average_oos_market_return_pct": 0.133,
+      "median_oos_market_return_pct": -0.15,
+      "average_oos_profit_factor": 16.667,
+      "average_oos_max_drawdown_pct": 1.539,
+      "average_buy_hold_return_pct": 7.963
+    },
+    "TREND_PULLBACK": {
+      "markets_tested": 20,
+      "markets_with_oos_trades": 20,
+      "oos_trades": 93,
+      "oos_win_rate_pct": 30.11,
+      "profitable_oos_markets": 1,
+      "average_oos_market_return_pct": -1.785,
+      "median_oos_market_return_pct": -1.599,
+      "average_oos_profit_factor": 0.87,
+      "average_oos_max_drawdown_pct": 2.425,
+      "average_buy_hold_return_pct": 7.963
+    },
+    "DONCHIAN_BREAKOUT": {
+      "markets_tested": 20,
+      "markets_with_oos_trades": 19,
+      "oos_trades": 65,
+      "oos_win_rate_pct": 44.62,
+      "profitable_oos_markets": 8,
+      "average_oos_market_return_pct": -0.413,
+      "median_oos_market_return_pct": -0.724,
+      "average_oos_profit_factor": 11.514,
+      "average_oos_max_drawdown_pct": 1.683,
+      "average_buy_hold_return_pct": 7.963
+    }
+  },
+  "qualification": {
+    "EMA_CROSS_RSI": true,
+    "TREND_PULLBACK": false,
+    "DONCHIAN_BREAKOUT": false
+  },
+  "entries_enabled": false,
+  "paper_orders": false,
+  "real_trading": false,
+  "withdrawals": false,
+  "risk_lock": true,
+  "note": "Research only. No automatic qualification unlock or trading."
+}
