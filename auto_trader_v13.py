@@ -1,0 +1,409 @@
+import json
+import time
+import urllib.request
+import urllib.error
+import urllib.parse
+from pathlib import Path
+from datetime import datetime, timezone
+
+# WALLEX AUTO TRADER V13
+# Long-history, market-regime and transaction-cost robustness research.
+# Public OHLC only. No private API, orders, paper ledger writes, or auto-unlock.
+
+MARKETS_URL = "https://api.wallex.ir/v1/markets"
+HISTORY_URL = "https://api.wallex.ir/v1/udf/history"
+REPORT_FILE = Path("auto_trader_v13_report.json")
+LOOKBACK_DAYS = 365
+RESOLUTION = "60"
+TIMEOUT = 35
+PAUSE = 0.12
+MIN_QUOTE_VOLUME_TMN = 1_000_000_000
+MAX_MARKETS = 40
+MIN_CANDLES = 3000
+TRAIN_FRACTION = 0.70
+BASE_FEE = 0.003
+BASE_SLIPPAGE = 0.002
+COST_SCENARIOS = [
+    {"name": "BASE", "fee": 0.003, "slippage": 0.002},
+    {"name": "MODERATE", "fee": 0.005, "slippage": 0.003},
+    {"name": "STRESS", "fee": 0.0075, "slippage": 0.005},
+]
+STOP_LOSS = 0.02
+TAKE_PROFIT = 0.04
+MAX_HOLD_BARS = 36
+RISK_FRACTION = 0.01
+START_EQUITY = 100_000.0
+BENCHMARK_EXPOSURE = 0.50
+EXCLUDED = {"USDT", "USDC", "DAI", "EUR", "TRY"}
+
+# Fixed ex ante; no parameter selection based on final OOS.
+CANDIDATES = [
+    {"name": "EMA_8_21_RSI_45_65", "kind": "ema", "fast": 8, "slow": 21, "rsi_low": 45, "rsi_high": 65, "trend": False},
+    {"name": "EMA_9_26_RSI_48_68", "kind": "ema", "fast": 9, "slow": 26, "rsi_low": 48, "rsi_high": 68, "trend": False},
+    {"name": "EMA_12_36_RSI_45_65", "kind": "ema", "fast": 12, "slow": 36, "rsi_low": 45, "rsi_high": 65, "trend": False},
+    {"name": "EMA_8_21_TREND_FILTER", "kind": "ema", "fast": 8, "slow": 21, "rsi_low": 45, "rsi_high": 65, "trend": True},
+    {"name": "EMA_9_26_TREND_FILTER", "kind": "ema", "fast": 9, "slow": 26, "rsi_low": 48, "rsi_high": 68, "trend": True},
+    {"name": "DONCHIAN_20_RSI", "kind": "donchian", "window": 20, "rsi_low": 50, "rsi_high": 72, "trend": False},
+    {"name": "DONCHIAN_30_TREND", "kind": "donchian", "window": 30, "rsi_low": 48, "rsi_high": 70, "trend": True},
+    {"name": "DONCHIAN_40_TREND", "kind": "donchian", "window": 40, "rsi_low": 48, "rsi_high": 70, "trend": True},
+]
+
+
+def request_json(url, timeout=TIMEOUT):
+    req = urllib.request.Request(url, headers={"User-Agent": "Wallex-AutoTrader-V13-Research", "Accept": "application/json", "Connection": "close"})
+    with urllib.request.urlopen(req, timeout=timeout) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def fetch_markets():
+    last = None
+    for attempt in range(1, 4):
+        try:
+            data = request_json(MARKETS_URL, 60)
+            if not data.get("success"):
+                raise RuntimeError("Market endpoint success=false")
+            symbols = data.get("result", {}).get("symbols", {})
+            if not isinstance(symbols, dict) or not symbols:
+                raise RuntimeError("No market symbols")
+            return symbols
+        except Exception as exc:
+            last = exc
+            print(f"MARKET RETRY {attempt}/3: {exc}")
+            if attempt < 3:
+                time.sleep(attempt * 3)
+    raise RuntimeError(f"Market fetch failed: {last}")
+
+
+def select_markets(raw):
+    rows = []
+    for symbol, item in raw.items():
+        if not symbol.endswith("TMN") or symbol[:-3] in EXCLUDED:
+            continue
+        stats = item.get("stats") or {}
+        try:
+            price = float(stats.get("lastPrice") or 0)
+            volume = float(stats.get("24h_quoteVolume") or 0)
+        except (TypeError, ValueError):
+            continue
+        if price > 0 and volume >= MIN_QUOTE_VOLUME_TMN:
+            rows.append((symbol, volume))
+    rows.sort(key=lambda x: x[1], reverse=True)
+    return [s for s, _ in rows[:MAX_MARKETS]]
+
+
+def fetch_ohlc(symbol):
+    end = int(time.time())
+    params = urllib.parse.urlencode({"symbol": symbol, "resolution": RESOLUTION, "from": end - LOOKBACK_DAYS * 86400, "to": end})
+    try:
+        data = request_json(HISTORY_URL + "?" + params)
+        if data.get("s") != "ok":
+            return "NO_DATA", [], str(data.get("errmsg", ""))[:120]
+        fields = [data.get(k) or [] for k in ("t", "o", "h", "l", "c")]
+        candles = []
+        for values in zip(*fields):
+            stamp, opn, high, low, close = values
+            stamp = int(stamp)
+            opn, high, low, close = map(float, (opn, high, low, close))
+            if stamp + 3600 > end or min(opn, high, low, close) <= 0:
+                continue
+            if high < max(opn, close, low) or low > min(opn, close, high):
+                continue
+            candles.append({"t": stamp, "o": opn, "h": high, "l": low, "c": close})
+        unique = {x["t"]: x for x in candles}
+        return "OK", [unique[t] for t in sorted(unique)], ""
+    except urllib.error.HTTPError as exc:
+        return "HTTP_ERROR", [], str(exc.code)
+    except Exception as exc:
+        return "FETCH_ERROR", [], str(exc)[:120]
+
+
+def ema(values, period):
+    if len(values) < period:
+        return None
+    alpha = 2.0 / (period + 1)
+    value = sum(values[:period]) / period
+    for x in values[period:]:
+        value = alpha * x + (1 - alpha) * value
+    return value
+
+
+def rsi(values, period=14):
+    if len(values) <= period:
+        return None
+    changes = [values[i] - values[i - 1] for i in range(1, len(values))]
+    gains = [max(x, 0) for x in changes]
+    losses = [max(-x, 0) for x in changes]
+    avg_g = sum(gains[:period]) / period
+    avg_l = sum(losses[:period]) / period
+    for i in range(period, len(changes)):
+        avg_g = (avg_g * (period - 1) + gains[i]) / period
+        avg_l = (avg_l * (period - 1) + losses[i]) / period
+    if avg_l == 0:
+        return 100.0
+    return 100 - 100 / (1 + avg_g / avg_l)
+
+
+def make_signal(candles, i, cfg):
+    closes = [x["c"] for x in candles[:i + 1]]
+    if len(closes) < max(60, cfg.get("window", 0) + 2):
+        return False
+    strength = rsi(closes, 14)
+    if strength is None or not cfg["rsi_low"] <= strength <= cfg["rsi_high"]:
+        return False
+    if cfg.get("trend"):
+        trend50 = ema(closes, 50)
+        if trend50 is None or closes[-1] <= trend50:
+            return False
+    if cfg["kind"] == "ema":
+        fast, slow = ema(closes, cfg["fast"]), ema(closes, cfg["slow"])
+        prev_fast, prev_slow = ema(closes[:-1], cfg["fast"]), ema(closes[:-1], cfg["slow"])
+        return None not in (fast, slow, prev_fast, prev_slow) and prev_fast <= prev_slow and fast > slow
+    prior_high = max(x["h"] for x in candles[i - cfg["window"]:i])
+    return closes[-1] > prior_high
+
+
+def simulate(candles, start, end, cfg, fee, slippage):
+    equity = START_EQUITY
+    peak = equity
+    max_dd = 0.0
+    trades = []
+    i = max(start, 60)
+    while i < end - 1:
+        if not make_signal(candles, i, cfg):
+            i += 1
+            continue
+        entry_bar = i + 1
+        entry_raw = candles[entry_bar]["o"]
+        entry_fill = entry_raw * (1 + slippage) * (1 + fee)
+        stop = entry_raw * (1 - STOP_LOSS)
+        target = entry_raw * (1 + TAKE_PROFIT)
+        risk_cash = equity * RISK_FRACTION
+        per_unit_risk = max(entry_fill - stop * (1 - slippage) * (1 - fee), entry_fill * 0.0001)
+        qty = min(risk_cash / per_unit_risk, equity / entry_fill)
+        last_bar = min(end - 1, entry_bar + MAX_HOLD_BARS)
+        exit_bar, exit_raw, reason = last_bar, candles[last_bar]["c"], "TIME_EXIT"
+        for j in range(entry_bar, last_bar + 1):
+            bar = candles[j]
+            # Conservative stop-first rule if both levels trade within one candle.
+            if bar["l"] <= stop:
+                exit_bar, exit_raw, reason = j, stop, "STOP"
+                break
+            if bar["h"] >= target:
+                exit_bar, exit_raw, reason = j, target, "TARGET"
+                break
+        exit_fill = exit_raw * (1 - slippage) * (1 - fee)
+        pnl = qty * (exit_fill - entry_fill)
+        equity += pnl
+        trades.append({"entry_time": candles[entry_bar]["t"], "exit_time": candles[exit_bar]["t"], "pnl": pnl, "reason": reason})
+        peak = max(peak, equity)
+        max_dd = max(max_dd, (peak - equity) / peak * 100)
+        i = exit_bar + 1
+    wins = [t for t in trades if t["pnl"] > 0]
+    losses = [t for t in trades if t["pnl"] < 0]
+    return {"trades": len(trades), "wins": len(wins), "net_pnl": sum(t["pnl"] for t in trades),
+            "return_pct": (equity / START_EQUITY - 1) * 100,
+            "gross_profit": sum(t["pnl"] for t in wins),
+            "gross_loss": abs(sum(t["pnl"] for t in losses)),
+            "max_drawdown_pct": max_dd, "trade_log": trades}
+
+
+def benchmark(candles, start, end, fee, slippage):
+    if end <= start + 1:
+        return 0.0
+    buy = candles[start + 1]["o"] * (1 + slippage) * (1 + fee)
+    sell = candles[end - 1]["c"] * (1 - slippage) * (1 - fee)
+    return (sell / buy - 1) * BENCHMARK_EXPOSURE * 100
+
+
+def median(values):
+    values = sorted(values)
+    if not values:
+        return 0.0
+    mid = len(values) // 2
+    if len(values) % 2:
+        return values[mid]
+    return (values[mid - 1] + values[mid]) / 2
+
+
+def summarize(rows):
+    all_trades = [t for row in rows for t in row["result"]["trade_log"]]
+    wins = sum(t["pnl"] > 0 for t in all_trades)
+    gp = sum(t["pnl"] for t in all_trades if t["pnl"] > 0)
+    gl = abs(sum(t["pnl"] for t in all_trades if t["pnl"] < 0))
+    returns = [r["result"]["return_pct"] for r in rows]
+    benchmarks = [r["benchmark_pct"] for r in rows]
+    dds = [r["result"]["max_drawdown_pct"] for r in rows]
+    return {
+        "markets_tested": len(rows),
+        "oos_trades": len(all_trades),
+        "oos_win_rate_pct": round(wins / len(all_trades) * 100, 2) if all_trades else 0,
+        "pooled_profit_factor": round(gp / gl, 3) if gl else None,
+        "gross_profit_tmn": round(gp, 2),
+        "gross_loss_tmn": round(gl, 2),
+        "profitable_markets": sum(x > 0 for x in returns),
+        "average_oos_market_return_pct": round(sum(returns) / len(returns), 3) if returns else 0,
+        "median_oos_market_return_pct": round(median(returns), 3),
+        "average_risk_matched_buy_hold_pct": round(sum(benchmarks) / len(benchmarks), 3) if benchmarks else 0,
+        "excess_vs_buy_hold_pct": round(sum(returns) / len(returns) - sum(benchmarks) / len(benchmarks), 3) if returns else 0,
+        "average_oos_max_drawdown_pct": round(sum(dds) / len(dds), 3) if dds else 0
+    }
+
+
+def regime_name(price_return_pct):
+    # Ex-post descriptive label for a completed window, not a predictive signal.
+    if price_return_pct >= 5:
+        return "BULL"
+    if price_return_pct <= -5:
+        return "BEAR"
+    return "SIDEWAYS"
+
+
+def main():
+    print("=" * 64)
+    print("WALLEX AUTO TRADER V13")
+    print("365-DAY HISTORY / REGIME / COST ROBUSTNESS RESEARCH ONLY")
+    print("=" * 64)
+    raw = fetch_markets()
+    markets = select_markets(raw)
+    if not markets:
+        raise RuntimeError("No liquid TMN markets selected")
+    print("EXCHANGE MARKETS:", len(raw))
+    print("LIQUID MARKETS SELECTED:", len(markets))
+    print("LOOKBACK DAYS:", LOOKBACK_DAYS)
+    print("TRAIN / FINAL OOS:", int(TRAIN_FRACTION * 100), "/", int((1 - TRAIN_FRACTION) * 100))
+    print("CANDIDATES:", len(CANDIDATES))
+    print("COST SCENARIOS:", len(COST_SCENARIOS))
+    status_counts = {}
+    valid = []
+    for idx, symbol in enumerate(markets, 1):
+        status, candles, error = fetch_ohlc(symbol)
+        status_counts[status] = status_counts.get(status, 0) + 1
+        if status != "OK" or len(candles) < MIN_CANDLES:
+            print(f"SKIP {symbol}: {status}; candles={len(candles)}; {error}")
+        else:
+            valid.append((symbol, candles))
+            coverage_days = (candles[-1]["t"] - candles[0]["t"]) / 86400
+            print("HISTORY", symbol, "candles=", len(candles), "coverage_days=", round(coverage_days, 1))
+        if idx < len(markets):
+            time.sleep(PAUSE)
+
+    print("HISTORY STATUS:", json.dumps(status_counts, sort_keys=True))
+    print("VALID MARKETS:", len(valid), "/", len(markets))
+    if not valid:
+        raise RuntimeError("No markets met the 365-day history requirement")
+
+    split_by_symbol = {symbol: int(len(candles) * TRAIN_FRACTION) for symbol, candles in valid}
+    base_results = {cfg["name"]: [] for cfg in CANDIDATES}
+    regime_rows = {cfg["name"]: {"BULL": [], "BEAR": [], "SIDEWAYS": []} for cfg in CANDIDATES}
+
+    for cfg in CANDIDATES:
+        for symbol, candles in valid:
+            split = split_by_symbol[symbol]
+            train = simulate(candles, 60, split, cfg, BASE_FEE, BASE_SLIPPAGE)
+            oos = simulate(candles, split, len(candles), cfg, BASE_FEE, BASE_SLIPPAGE)
+            base_results[cfg["name"]].append({
+                "symbol": symbol,
+                "train_return_pct": train["return_pct"],
+                "oos": oos,
+                "benchmark_pct": benchmark(candles, split, len(candles), BASE_FEE, BASE_SLIPPAGE)
+            })
+
+            # Divide the untouched OOS interval into consecutive ~30-day windows.
+            # Regime labels are descriptive classifications using each completed window.
+            window = 24 * 30
+            for start in range(split, len(candles) - 60, window):
+                end = min(len(candles), start + window)
+                if end - start < 48:
+                    continue
+                market_move = (candles[end - 1]["c"] / candles[start + 1]["o"] - 1) * 100
+                regime = regime_name(market_move)
+                rr = simulate(candles, start, end, cfg, BASE_FEE, BASE_SLIPPAGE)
+                regime_rows[cfg["name"]][regime].append({
+                    "symbol": symbol, "return_pct": rr["return_pct"],
+                    "trades": rr["trades"], "benchmark_pct": benchmark(candles, start, end, BASE_FEE, BASE_SLIPPAGE)
+                })
+
+    summaries = {}
+    for cfg in CANDIDATES:
+        name = cfg["name"]
+        rows = base_results[name]
+        summaries[name] = summarize([{"result": x["oos"], "benchmark_pct": x["benchmark_pct"]} for x in rows])
+        summaries[name]["average_train_market_return_pct"] = round(sum(x["train_return_pct"] for x in rows) / len(rows), 3)
+        summaries[name]["regime_windows"] = {}
+        for regime, entries in regime_rows[name].items():
+            summaries[name]["regime_windows"][regime] = {
+                "windows": len(entries),
+                "average_strategy_return_pct": round(sum(x["return_pct"] for x in entries) / len(entries), 3) if entries else None,
+                "average_buy_hold_pct": round(sum(x["benchmark_pct"] for x in entries) / len(entries), 3) if entries else None,
+                "total_trades": sum(x["trades"] for x in entries)
+            }
+        print("BASE COST CANDIDATE", name, json.dumps(summaries[name], sort_keys=True))
+
+    cost_sensitivity = {}
+    for scenario in COST_SCENARIOS:
+        cost_sensitivity[scenario["name"]] = {}
+        for cfg in CANDIDATES:
+            name = cfg["name"]
+            rows = []
+            for symbol, candles in valid:
+                split = split_by_symbol[symbol]
+                result = simulate(candles, split, len(candles), cfg, scenario["fee"], scenario["slippage"])
+                rows.append({"result": result, "benchmark_pct": benchmark(candles, split, len(candles), scenario["fee"], scenario["slippage"])})
+            cost_sensitivity[scenario["name"]][name] = summarize(rows)
+            print("COST", scenario["name"], name, json.dumps(cost_sensitivity[scenario["name"]][name], sort_keys=True))
+
+    qualification = {}
+    for name, s in summaries.items():
+        qualification[name] = bool(
+            s["oos_trades"] >= 150
+            and s["oos_win_rate_pct"] >= 45
+            and s["pooled_profit_factor"] is not None
+            and s["pooled_profit_factor"] >= 1.2
+            and s["profitable_markets"] >= max(8, int(len(valid) * 0.50))
+            and s["excess_vs_buy_hold_pct"] > 0
+            and s["average_oos_max_drawdown_pct"] <= 8
+            and s["average_train_market_return_pct"] > 0
+            and cost_sensitivity["STRESS"][name]["pooled_profit_factor"] is not None
+            and cost_sensitivity["STRESS"][name]["pooled_profit_factor"] >= 1.0
+            and cost_sensitivity["STRESS"][name]["excess_vs_buy_hold_pct"] > 0
+        )
+
+    report = {
+        "version": 13,
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "lookback_days_requested": LOOKBACK_DAYS,
+        "train_fraction": TRAIN_FRACTION,
+        "markets_selected": len(markets),
+        "valid_markets": len(valid),
+        "history_status_counts": status_counts,
+        "actual_history_coverage_days": {
+            symbol: round((candles[-1]["t"] - candles[0]["t"]) / 86400, 2)
+            for symbol, candles in valid
+        },
+        "candidate_parameters": CANDIDATES,
+        "cost_scenarios": COST_SCENARIOS,
+        "risk_model": {"risk_per_trade_pct": RISK_FRACTION * 100, "stop_loss_pct": STOP_LOSS * 100,
+                       "take_profit_pct": TAKE_PROFIT * 100, "max_hold_bars": MAX_HOLD_BARS},
+        "benchmark": {"type": "BUY_AND_HOLD", "risk_matched_exposure_pct": BENCHMARK_EXPOSURE * 100},
+        "base_cost_summaries": summaries,
+        "cost_sensitivity": cost_sensitivity,
+        "qualification": qualification,
+        "entries_enabled": False,
+        "paper_orders": False,
+        "real_trading": False,
+        "withdrawals": False,
+        "risk_lock": True,
+        "note": "Final 30 percent is chronological holdout. Parameters are fixed ex ante. Regime labels are retrospective descriptions of completed OOS windows, not predictive signals. Per-market simulations are not a combined live portfolio. If the exchange limits historical bars, actual coverage is reported and markets below 3000 candles are excluded."
+    }
+    tmp = REPORT_FILE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(REPORT_FILE)
+    print("QUALIFICATION:", json.dumps(qualification, sort_keys=True))
+    print("PAPER ORDERS: DISABLED")
+    print("REAL TRADING: DISABLED")
+    print("RISK LOCK: TRUE")
+    print("V13 REPORT SAVED")
+
+
+if __name__ == "__main__":
+    main()
