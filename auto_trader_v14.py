@@ -444,10 +444,11 @@ def run_self_tests():
                  "max_hold_bars": 20}
     result = simulate(bars, 60, 90, trail_cfg, 0.0, 0.0, test_signals)
     expected_trail = 104.0 * (1 - 0.025)
+    expected_trail_qty = (START_EQUITY * RISK_FRACTION) / (100.0 - 97.0)
     if result["trade_log"][0]["reason"] != "TRAIL_STOP":
         raise AssertionError(f"Trailing-stop reason failed: {result['trade_log'][0]}")
-    if abs(result["trade_log"][0]["pnl"] - (expected_trail - 100.0) * 1000.0) > 1e-8:
-        raise AssertionError("Trailing-stop fill or sizing failed")
+    if abs(result["trade_log"][0]["pnl"] - (expected_trail - 100.0) * expected_trail_qty) > 1e-8:
+        raise AssertionError("Trailing-stop fill or risk-based sizing failed")
 
     # With no stop/target touch, the trade exits at the final available close.
     bars = fixture()
