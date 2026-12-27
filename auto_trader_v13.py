@@ -310,16 +310,66 @@ def run_self_tests():
     )
     if abs(dd - 10.0) > 1e-9:
         raise AssertionError("Intrabar drawdown ordering test failed")
-    print("SELF-TESTS: PASS (signal equivalence, stop-exit marking, intrabar drawdown)", flush=True)
+
+    # Simulator fixtures: one signal at bar 60 must enter at the next bar's open.
+    cfg = {"name": "SELF_TEST", "kind": "ema", "fast": 8, "slow": 21,
+           "rsi_low": 0, "rsi_high": 100, "trend": False}
+    def fixture():
+        return [{"t": i * 3600, "o": 100.0, "h": 101.0, "l": 99.0, "c": 100.0}
+                for i in range(100)]
+    test_signals = [False] * 100
+    test_signals[60] = True
+    fee, slip = 0.003, 0.002
+
+    # Target execution and exact round-trip fee/slippage accounting.
+    bars = fixture()
+    bars[61].update({"h": 105.0, "l": 99.0, "c": 103.0})
+    result = simulate(bars, 60, 90, cfg, fee, slip, test_signals)
+    if result["trades"] != 1 or result["trade_log"][0]["reason"] != "TARGET":
+        raise AssertionError("Target exit test failed")
+    if result["trade_log"][0]["entry_time"] != bars[61]["t"]:
+        raise AssertionError("Lookahead/entry timing test failed")
+    entry_fill = 100.0 * (1 + slip) * (1 + fee)
+    exit_fill = 104.0 * (1 - slip) * (1 - fee)
+    expected_qty = min(START_EQUITY * RISK_FRACTION /
+                       (entry_fill - 98.0 * (1 - slip) * (1 - fee)),
+                       START_EQUITY / entry_fill)
+    expected_pnl = expected_qty * (exit_fill - entry_fill)
+    if abs(result["trade_log"][0]["pnl"] - expected_pnl) > 1e-8:
+        raise AssertionError("Round-trip fee/slippage accounting test failed")
+
+    # If stop and target are both touched in one candle, conservative stop-first wins.
+    bars = fixture()
+    bars[61].update({"h": 105.0, "l": 97.0, "c": 101.0})
+    result = simulate(bars, 60, 90, cfg, 0.0, 0.0, test_signals)
+    if result["trade_log"][0]["reason"] != "STOP":
+        raise AssertionError("Stop-first same-candle test failed")
+
+    # A gap below stop must fill at the opening price, not the stop trigger.
+    bars = fixture()
+    bars[61].update({"o": 95.0, "h": 96.0, "l": 94.0, "c": 95.0})
+    result = simulate(bars, 60, 90, cfg, 0.0, 0.0, test_signals)
+    if abs(result["trade_log"][0]["pnl"] - expected_qty * (95.0 - 100.0)) > 1e-8:
+        raise AssertionError("Gap-stop fill test failed")
+
+    # With no stop/target touch, the trade exits at the final available close.
+    bars = fixture()
+    bars[97]["c"] = 102.0
+    result = simulate(bars, 60, 90, cfg, 0.0, 0.0, test_signals)
+    if result["trade_log"][0]["reason"] != "TIME_EXIT" or result["trade_log"][0]["exit_time"] != bars[89]["t"]:
+        raise AssertionError("Time-exit boundary test failed")
+    print("SELF-TESTS: PASS (signal parity, next-bar entry, target, stop-first, gap-stop, time-exit, costs, drawdown)", flush=True)
 
 
-def simulate(candles, start, end, cfg, fee, slippage):
+def simulate(candles, start, end, cfg, fee, slippage, signals_override=None):
     equity = START_EQUITY
     peak = equity
     max_dd = 0.0
     trades = []
     i = max(start, 60)
-    signals = get_signal_series(candles, cfg)
+    signals = signals_override if signals_override is not None else get_signal_series(candles, cfg)
+    if len(signals) != len(candles):
+        raise ValueError("signals_override length must match candles")
     while i < end - 1:
         if not signals[i]:
             i += 1
