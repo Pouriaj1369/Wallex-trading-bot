@@ -57,6 +57,8 @@ CANDIDATES = [
     {"name": "PULLBACK_EMA_20_50_RSI_38_68_ADX20", "kind": "pullback", "fast": 20, "slow": 50, "rsi_low": 38, "rsi_high": 68, "trend": True, "rising_trend": True, "adx_min": 20, "stop_loss": 0.025, "take_profit": 0.06, "max_hold_bars": 96},
     {"name": "MOMENTUM_EMA_20_50_BREAK_20_ADX18", "kind": "momentum", "fast": 20, "slow": 50, "window": 20, "rsi_low": 48, "rsi_high": 75, "trend": True, "rising_trend": True, "adx_min": 18, "stop_loss": 0.025, "take_profit": 0.06, "max_hold_bars": 96},
     {"name": "DONCHIAN_20_TREND_ADX18", "kind": "donchian", "window": 20, "rsi_low": 45, "rsi_high": 72, "trend": True, "rising_trend": True, "adx_min": 18, "stop_loss": 0.025, "take_profit": 0.055, "max_hold_bars": 72},
+    # Avoid chasing a breakout after a large opening gap.
+    {"name": "MOMENTUM_EMA_20_50_BREAK_30_ADX25_GAP_FILTER_1P0", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 75, "trend": True, "rising_trend": True, "adx_min": 25, "stop_loss": 0.03, "take_profit": 0.075, "max_hold_bars": 96, "max_entry_gap_pct": 0.01},
 ]
 
 
@@ -412,6 +414,14 @@ def run_self_tests():
     if abs(result["trade_log"][0]["pnl"] - expected_pnl) > 1e-8:
         raise AssertionError("Round-trip fee/slippage accounting test failed")
 
+    # Reject a breakout entry when the next-bar open gaps too far above signal close.
+    bars = fixture()
+    bars[61]["o"] = 102.0
+    gap_cfg = {**cfg, "max_entry_gap_pct": 0.01}
+    result = simulate(bars, 60, 90, gap_cfg, 0.0, 0.0, test_signals)
+    if result["trades"] != 0:
+        raise AssertionError("Maximum entry-gap filter failed to reject a chased entry")
+
     # If stop and target are both touched in one candle, conservative stop-first wins.
     bars = fixture()
     bars[61].update({"h": 105.0, "l": 97.0, "c": 101.0})
@@ -479,6 +489,12 @@ def simulate(candles, start, end, cfg, fee, slippage, signals_override=None):
             continue
         entry_bar = i + 1
         entry_raw = candles[entry_bar]["o"]
+        max_entry_gap = cfg.get("max_entry_gap_pct")
+        if max_entry_gap is not None:
+            signal_close = candles[i]["c"]
+            if signal_close <= 0 or entry_raw > signal_close * (1 + max_entry_gap):
+                i += 1
+                continue
         entry_fill = entry_raw * (1 + slippage) * (1 + fee)
         stop_pct = cfg.get("stop_loss", STOP_LOSS)
         target_pct = cfg.get("take_profit", TAKE_PROFIT)
