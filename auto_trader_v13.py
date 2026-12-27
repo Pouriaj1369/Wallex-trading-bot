@@ -349,7 +349,8 @@ def run_self_tests():
     bars = fixture()
     bars[61].update({"o": 95.0, "h": 96.0, "l": 94.0, "c": 95.0})
     result = simulate(bars, 60, 90, cfg, 0.0, 0.0, test_signals)
-    if abs(result["trade_log"][0]["pnl"] - expected_qty * (95.0 - 100.0)) > 1e-8:
+    gap_qty = min(START_EQUITY * RISK_FRACTION / (100.0 - 98.0), START_EQUITY / 100.0)
+    if abs(result["trade_log"][0]["pnl"] - gap_qty * (95.0 - 100.0)) > 1e-8:
         raise AssertionError("Gap-stop fill test failed")
 
     # With no stop/target touch, the trade exits at the final available close.
