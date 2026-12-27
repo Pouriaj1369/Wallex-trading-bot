@@ -52,6 +52,11 @@ CANDIDATES = [
     {"name": "MOMENTUM_EMA_20_50_BREAK_30_ADX25", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 75, "trend": True, "rising_trend": True, "adx_min": 25, "stop_loss": 0.03, "take_profit": 0.075, "max_hold_bars": 96},
     # Trend-following exit experiment: no fixed target; trail only after +2% favorable excursion.
     {"name": "MOMENTUM_EMA_20_50_BREAK_30_ADX25_TRAIL25", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 75, "trend": True, "rising_trend": True, "adx_min": 25, "stop_loss": 0.03, "take_profit": None, "trailing_activation": 0.02, "trailing_distance": 0.025, "max_hold_bars": 120},
+    # Broader, pre-registered variants test whether the original RSI/ADX gates were too restrictive.
+    {"name": "PULLBACK_EMA_12_36_RSI_35_68_ADX18", "kind": "pullback", "fast": 12, "slow": 36, "rsi_low": 35, "rsi_high": 68, "trend": True, "rising_trend": True, "adx_min": 18, "stop_loss": 0.02, "take_profit": 0.05, "max_hold_bars": 72},
+    {"name": "PULLBACK_EMA_20_50_RSI_38_68_ADX20", "kind": "pullback", "fast": 20, "slow": 50, "rsi_low": 38, "rsi_high": 68, "trend": True, "rising_trend": True, "adx_min": 20, "stop_loss": 0.025, "take_profit": 0.06, "max_hold_bars": 96},
+    {"name": "MOMENTUM_EMA_20_50_BREAK_20_ADX18", "kind": "momentum", "fast": 20, "slow": 50, "window": 20, "rsi_low": 48, "rsi_high": 75, "trend": True, "rising_trend": True, "adx_min": 18, "stop_loss": 0.025, "take_profit": 0.06, "max_hold_bars": 96},
+    {"name": "DONCHIAN_20_TREND_ADX18", "kind": "donchian", "window": 20, "rsi_low": 45, "rsi_high": 72, "trend": True, "rising_trend": True, "adx_min": 18, "stop_loss": 0.025, "take_profit": 0.055, "max_hold_bars": 72},
 ]
 
 
@@ -629,6 +634,7 @@ def main():
     print("TRAIN / FINAL OOS:", int(TRAIN_FRACTION * 100), "/", int((1 - TRAIN_FRACTION) * 100))
     print("CANDIDATE FAMILIES: TREND PULLBACK / MOMENTUM BREAKOUT / DONCHIAN")
     print("CANDIDATES:", len(CANDIDATES))
+    print("EXPERIMENTAL VARIANTS: broader RSI gates and lower ADX thresholds; qualification rules unchanged")
     print("COST SCENARIOS:", len(COST_SCENARIOS))
     status_counts = {}
     valid = []
