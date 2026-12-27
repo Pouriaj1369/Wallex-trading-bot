@@ -1,6 +1,6 @@
 {
   "version": 14,
-  "generated_utc": "2026-12-27T17:23:02.044047+00:00",
+  "generated_utc": "2026-12-27T17:33:49.071371+00:00",
   "lookback_days_requested": 365,
   "train_fraction": 0.7,
   "markets_selected": 20,
@@ -33,17 +33,17 @@
       "hourly_density_pct": 99.97,
       "max_gap_hours": 3.0
     },
-    "XAUTTMN": {
-      "candles": 8756,
-      "coverage_days": 364.92,
-      "hourly_density_pct": 99.97,
-      "max_gap_hours": 3.0
-    },
     "ETHTMN": {
       "candles": 8755,
       "coverage_days": 364.92,
       "hourly_density_pct": 99.95,
       "max_gap_hours": 4.0
+    },
+    "XAUTTMN": {
+      "candles": 8756,
+      "coverage_days": 364.92,
+      "hourly_density_pct": 99.97,
+      "max_gap_hours": 3.0
     },
     "TRXTMN": {
       "candles": 8755,
@@ -135,8 +135,8 @@
     "BTCTMN": 364.92,
     "PEPETMN": 364.92,
     "PUMPTMN": 364.92,
-    "XAUTTMN": 364.92,
     "ETHTMN": 364.92,
+    "XAUTTMN": 364.92,
     "TRXTMN": 364.92,
     "BNBTMN": 364.92,
     "XRPTMN": 364.92,
@@ -782,6 +782,36 @@
           "net_pnl_tmn": 1206.72
         }
       },
+      "entry_regime_diagnostics_lookback_30d": {
+        "BULL": {
+          "trades": 286,
+          "win_rate_pct": 35.31,
+          "profit_factor": 0.689,
+          "net_pnl_tmn": -53908.41,
+          "average_pnl_tmn": -188.49
+        },
+        "BEAR": {
+          "trades": 225,
+          "win_rate_pct": 24.0,
+          "profit_factor": 0.365,
+          "net_pnl_tmn": -97313.64,
+          "average_pnl_tmn": -432.51
+        },
+        "SIDEWAYS": {
+          "trades": 60,
+          "win_rate_pct": 26.67,
+          "profit_factor": 0.355,
+          "net_pnl_tmn": -24665.59,
+          "average_pnl_tmn": -411.09
+        },
+        "UNKNOWN": {
+          "trades": 0,
+          "win_rate_pct": 0.0,
+          "profit_factor": null,
+          "net_pnl_tmn": 0,
+          "average_pnl_tmn": 0.0
+        }
+      },
       "average_win_tmn": 1105.87,
       "average_loss_tmn": -912.48,
       "average_holding_hours": 20.44,
@@ -808,18 +838,18 @@
           "net_pnl_tmn": -15950.22
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -8.986,
-          "max_drawdown_pct": 9.124,
-          "trades": 27,
-          "net_pnl_tmn": -8986.34
-        },
-        {
           "symbol": "ETHTMN",
           "return_pct": -8.689,
           "max_drawdown_pct": 12.177,
           "trades": 37,
           "net_pnl_tmn": -8689.35
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -8.986,
+          "max_drawdown_pct": 9.124,
+          "trades": 27,
+          "net_pnl_tmn": -8986.34
         },
         {
           "symbol": "TRXTMN",
@@ -908,6 +938,36 @@
           "net_pnl_tmn": -120.09
         }
       },
+      "entry_regime_diagnostics_lookback_30d": {
+        "BULL": {
+          "trades": 212,
+          "win_rate_pct": 33.49,
+          "profit_factor": 0.668,
+          "net_pnl_tmn": -42867.95,
+          "average_pnl_tmn": -202.21
+        },
+        "BEAR": {
+          "trades": 155,
+          "win_rate_pct": 29.03,
+          "profit_factor": 0.508,
+          "net_pnl_tmn": -46707.72,
+          "average_pnl_tmn": -301.34
+        },
+        "SIDEWAYS": {
+          "trades": 49,
+          "win_rate_pct": 30.61,
+          "profit_factor": 0.411,
+          "net_pnl_tmn": -17760.96,
+          "average_pnl_tmn": -362.47
+        },
+        "UNKNOWN": {
+          "trades": 0,
+          "win_rate_pct": 0.0,
+          "profit_factor": null,
+          "net_pnl_tmn": 0,
+          "average_pnl_tmn": 0.0
+        }
+      },
       "average_win_tmn": 1119.88,
       "average_loss_tmn": -891.37,
       "average_holding_hours": 27.26,
@@ -934,18 +994,18 @@
           "net_pnl_tmn": -10192.82
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -7.454,
-          "max_drawdown_pct": 8.107,
-          "trades": 22,
-          "net_pnl_tmn": -7453.82
-        },
-        {
           "symbol": "ETHTMN",
           "return_pct": -5.542,
           "max_drawdown_pct": 9.482,
           "trades": 26,
           "net_pnl_tmn": -5542.49
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -7.454,
+          "max_drawdown_pct": 8.107,
+          "trades": 22,
+          "net_pnl_tmn": -7453.82
         },
         {
           "symbol": "TRXTMN",
@@ -1034,6 +1094,36 @@
           "net_pnl_tmn": 123009.64
         }
       },
+      "entry_regime_diagnostics_lookback_30d": {
+        "BULL": {
+          "trades": 198,
+          "win_rate_pct": 31.82,
+          "profit_factor": 0.659,
+          "net_pnl_tmn": -40687.44,
+          "average_pnl_tmn": -205.49
+        },
+        "BEAR": {
+          "trades": 157,
+          "win_rate_pct": 27.39,
+          "profit_factor": 0.507,
+          "net_pnl_tmn": -48662.14,
+          "average_pnl_tmn": -309.95
+        },
+        "SIDEWAYS": {
+          "trades": 44,
+          "win_rate_pct": 18.18,
+          "profit_factor": 0.234,
+          "net_pnl_tmn": -24413.43,
+          "average_pnl_tmn": -554.85
+        },
+        "UNKNOWN": {
+          "trades": 0,
+          "win_rate_pct": 0.0,
+          "profit_factor": null,
+          "net_pnl_tmn": 0,
+          "average_pnl_tmn": 0.0
+        }
+      },
       "average_win_tmn": 1194.37,
       "average_loss_tmn": -876.92,
       "average_holding_hours": 27.47,
@@ -1060,18 +1150,18 @@
           "net_pnl_tmn": 1520.93
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -4.077,
-          "max_drawdown_pct": 5.168,
-          "trades": 23,
-          "net_pnl_tmn": -4077.26
-        },
-        {
           "symbol": "ETHTMN",
           "return_pct": -12.0,
           "max_drawdown_pct": 14.608,
           "trades": 30,
           "net_pnl_tmn": -12000.44
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -4.077,
+          "max_drawdown_pct": 5.168,
+          "trades": 23,
+          "net_pnl_tmn": -4077.26
         },
         {
           "symbol": "TRXTMN",
@@ -1160,6 +1250,36 @@
           "net_pnl_tmn": 101878.82
         }
       },
+      "entry_regime_diagnostics_lookback_30d": {
+        "BULL": {
+          "trades": 160,
+          "win_rate_pct": 33.75,
+          "profit_factor": 0.747,
+          "net_pnl_tmn": -25064.28,
+          "average_pnl_tmn": -156.65
+        },
+        "BEAR": {
+          "trades": 116,
+          "win_rate_pct": 26.72,
+          "profit_factor": 0.482,
+          "net_pnl_tmn": -39603.9,
+          "average_pnl_tmn": -341.41
+        },
+        "SIDEWAYS": {
+          "trades": 38,
+          "win_rate_pct": 21.05,
+          "profit_factor": 0.195,
+          "net_pnl_tmn": -22524.69,
+          "average_pnl_tmn": -592.75
+        },
+        "UNKNOWN": {
+          "trades": 0,
+          "win_rate_pct": 0.0,
+          "profit_factor": null,
+          "net_pnl_tmn": 0,
+          "average_pnl_tmn": 0.0
+        }
+      },
       "average_win_tmn": 1251.08,
       "average_loss_tmn": -921.01,
       "average_holding_hours": 38.71,
@@ -1186,18 +1306,18 @@
           "net_pnl_tmn": 7717.34
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -3.659,
-          "max_drawdown_pct": 5.777,
-          "trades": 17,
-          "net_pnl_tmn": -3658.82
-        },
-        {
           "symbol": "ETHTMN",
           "return_pct": -4.278,
           "max_drawdown_pct": 10.158,
           "trades": 22,
           "net_pnl_tmn": -4278.09
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -3.659,
+          "max_drawdown_pct": 5.777,
+          "trades": 17,
+          "net_pnl_tmn": -3658.82
         },
         {
           "symbol": "TRXTMN",
@@ -1286,6 +1406,36 @@
           "net_pnl_tmn": 96171.5
         }
       },
+      "entry_regime_diagnostics_lookback_30d": {
+        "BULL": {
+          "trades": 157,
+          "win_rate_pct": 30.57,
+          "profit_factor": 0.637,
+          "net_pnl_tmn": -34591.32,
+          "average_pnl_tmn": -220.33
+        },
+        "BEAR": {
+          "trades": 126,
+          "win_rate_pct": 27.78,
+          "profit_factor": 0.478,
+          "net_pnl_tmn": -41566.43,
+          "average_pnl_tmn": -329.89
+        },
+        "SIDEWAYS": {
+          "trades": 37,
+          "win_rate_pct": 24.32,
+          "profit_factor": 0.381,
+          "net_pnl_tmn": -15693.37,
+          "average_pnl_tmn": -424.15
+        },
+        "UNKNOWN": {
+          "trades": 0,
+          "win_rate_pct": 0.0,
+          "profit_factor": null,
+          "net_pnl_tmn": 0,
+          "average_pnl_tmn": 0.0
+        }
+      },
       "average_win_tmn": 1178.84,
       "average_loss_tmn": -878.53,
       "average_holding_hours": 28.28,
@@ -1312,18 +1462,18 @@
           "net_pnl_tmn": 4393.38
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -4.307,
-          "max_drawdown_pct": 5.307,
-          "trades": 20,
-          "net_pnl_tmn": -4307.16
-        },
-        {
           "symbol": "ETHTMN",
           "return_pct": -8.068,
           "max_drawdown_pct": 11.417,
           "trades": 22,
           "net_pnl_tmn": -8068.11
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -4.307,
+          "max_drawdown_pct": 5.307,
+          "trades": 20,
+          "net_pnl_tmn": -4307.16
         },
         {
           "symbol": "TRXTMN",
@@ -1412,6 +1562,36 @@
           "net_pnl_tmn": 88706.73
         }
       },
+      "entry_regime_diagnostics_lookback_30d": {
+        "BULL": {
+          "trades": 143,
+          "win_rate_pct": 29.37,
+          "profit_factor": 0.609,
+          "net_pnl_tmn": -36355.76,
+          "average_pnl_tmn": -254.24
+        },
+        "BEAR": {
+          "trades": 113,
+          "win_rate_pct": 25.66,
+          "profit_factor": 0.481,
+          "net_pnl_tmn": -39387.43,
+          "average_pnl_tmn": -348.56
+        },
+        "SIDEWAYS": {
+          "trades": 33,
+          "win_rate_pct": 24.24,
+          "profit_factor": 0.312,
+          "net_pnl_tmn": -15982.54,
+          "average_pnl_tmn": -484.32
+        },
+        "UNKNOWN": {
+          "trades": 0,
+          "win_rate_pct": 0.0,
+          "profit_factor": null,
+          "net_pnl_tmn": 0,
+          "average_pnl_tmn": 0.0
+        }
+      },
       "average_win_tmn": 1269.83,
       "average_loss_tmn": -914.49,
       "average_holding_hours": 38.13,
@@ -1438,18 +1618,18 @@
           "net_pnl_tmn": 5784.82
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -1.935,
-          "max_drawdown_pct": 4.154,
-          "trades": 17,
-          "net_pnl_tmn": -1935.42
-        },
-        {
           "symbol": "ETHTMN",
           "return_pct": -7.274,
           "max_drawdown_pct": 10.687,
           "trades": 22,
           "net_pnl_tmn": -7274.08
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -1.935,
+          "max_drawdown_pct": 4.154,
+          "trades": 17,
+          "net_pnl_tmn": -1935.42
         },
         {
           "symbol": "TRXTMN",
@@ -1538,6 +1718,36 @@
           "net_pnl_tmn": 1322.72
         }
       },
+      "entry_regime_diagnostics_lookback_30d": {
+        "BULL": {
+          "trades": 93,
+          "win_rate_pct": 30.11,
+          "profit_factor": 0.652,
+          "net_pnl_tmn": -21572.74,
+          "average_pnl_tmn": -231.96
+        },
+        "BEAR": {
+          "trades": 54,
+          "win_rate_pct": 33.33,
+          "profit_factor": 0.648,
+          "net_pnl_tmn": -11164.54,
+          "average_pnl_tmn": -206.75
+        },
+        "SIDEWAYS": {
+          "trades": 16,
+          "win_rate_pct": 25.0,
+          "profit_factor": 0.353,
+          "net_pnl_tmn": -6556.62,
+          "average_pnl_tmn": -409.79
+        },
+        "UNKNOWN": {
+          "trades": 0,
+          "win_rate_pct": 0.0,
+          "profit_factor": null,
+          "net_pnl_tmn": 0,
+          "average_pnl_tmn": 0.0
+        }
+      },
       "average_win_tmn": 1290.78,
       "average_loss_tmn": -918.88,
       "average_holding_hours": 37.21,
@@ -1564,18 +1774,18 @@
           "net_pnl_tmn": -2379.43
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": 0.186,
-          "max_drawdown_pct": 2.999,
-          "trades": 7,
-          "net_pnl_tmn": 186.16
-        },
-        {
           "symbol": "ETHTMN",
           "return_pct": -1.155,
           "max_drawdown_pct": 4.277,
           "trades": 10,
           "net_pnl_tmn": -1154.65
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": 0.186,
+          "max_drawdown_pct": 2.999,
+          "trades": 7,
+          "net_pnl_tmn": 186.16
         },
         {
           "symbol": "TRXTMN",
@@ -1664,6 +1874,36 @@
           "net_pnl_tmn": -286.17
         }
       },
+      "entry_regime_diagnostics_lookback_30d": {
+        "BULL": {
+          "trades": 105,
+          "win_rate_pct": 27.62,
+          "profit_factor": 0.389,
+          "net_pnl_tmn": -33432.94,
+          "average_pnl_tmn": -318.41
+        },
+        "BEAR": {
+          "trades": 68,
+          "win_rate_pct": 20.59,
+          "profit_factor": 0.212,
+          "net_pnl_tmn": -26798.34,
+          "average_pnl_tmn": -394.09
+        },
+        "SIDEWAYS": {
+          "trades": 16,
+          "win_rate_pct": 25.0,
+          "profit_factor": 0.294,
+          "net_pnl_tmn": -4932.75,
+          "average_pnl_tmn": -308.3
+        },
+        "UNKNOWN": {
+          "trades": 0,
+          "win_rate_pct": 0.0,
+          "profit_factor": null,
+          "net_pnl_tmn": 0,
+          "average_pnl_tmn": 0.0
+        }
+      },
       "average_win_tmn": 650.15,
       "average_loss_tmn": -674.09,
       "average_holding_hours": 19.46,
@@ -1690,18 +1930,18 @@
           "net_pnl_tmn": -10562.51
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -1.443,
-          "max_drawdown_pct": 3.811,
-          "trades": 6,
-          "net_pnl_tmn": -1442.69
-        },
-        {
           "symbol": "ETHTMN",
           "return_pct": -3.402,
           "max_drawdown_pct": 4.662,
           "trades": 11,
           "net_pnl_tmn": -3402.35
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -1.443,
+          "max_drawdown_pct": 3.811,
+          "trades": 6,
+          "net_pnl_tmn": -1442.69
         },
         {
           "symbol": "TRXTMN",
@@ -1790,6 +2030,36 @@
           "net_pnl_tmn": 4274.73
         }
       },
+      "entry_regime_diagnostics_lookback_30d": {
+        "BULL": {
+          "trades": 216,
+          "win_rate_pct": 38.43,
+          "profit_factor": 0.732,
+          "net_pnl_tmn": -34567.58,
+          "average_pnl_tmn": -160.04
+        },
+        "BEAR": {
+          "trades": 174,
+          "win_rate_pct": 24.14,
+          "profit_factor": 0.388,
+          "net_pnl_tmn": -72888.64,
+          "average_pnl_tmn": -418.9
+        },
+        "SIDEWAYS": {
+          "trades": 50,
+          "win_rate_pct": 30.0,
+          "profit_factor": 0.383,
+          "net_pnl_tmn": -18993.33,
+          "average_pnl_tmn": -379.87
+        },
+        "UNKNOWN": {
+          "trades": 0,
+          "win_rate_pct": 0.0,
+          "profit_factor": null,
+          "net_pnl_tmn": 0,
+          "average_pnl_tmn": 0.0
+        }
+      },
       "average_win_tmn": 1087.23,
       "average_loss_tmn": -928.87,
       "average_holding_hours": 21.17,
@@ -1816,18 +2086,18 @@
           "net_pnl_tmn": -11897.18
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -1.68,
-          "max_drawdown_pct": 3.095,
-          "trades": 17,
-          "net_pnl_tmn": -1679.98
-        },
-        {
           "symbol": "ETHTMN",
           "return_pct": -11.543,
           "max_drawdown_pct": 14.099,
           "trades": 33,
           "net_pnl_tmn": -11542.94
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -1.68,
+          "max_drawdown_pct": 3.095,
+          "trades": 17,
+          "net_pnl_tmn": -1679.98
         },
         {
           "symbol": "TRXTMN",
@@ -1916,6 +2186,36 @@
           "net_pnl_tmn": 990.5
         }
       },
+      "entry_regime_diagnostics_lookback_30d": {
+        "BULL": {
+          "trades": 122,
+          "win_rate_pct": 35.25,
+          "profit_factor": 0.757,
+          "net_pnl_tmn": -18398.36,
+          "average_pnl_tmn": -150.81
+        },
+        "BEAR": {
+          "trades": 108,
+          "win_rate_pct": 27.78,
+          "profit_factor": 0.529,
+          "net_pnl_tmn": -33840.79,
+          "average_pnl_tmn": -313.34
+        },
+        "SIDEWAYS": {
+          "trades": 28,
+          "win_rate_pct": 35.71,
+          "profit_factor": 0.463,
+          "net_pnl_tmn": -8542.34,
+          "average_pnl_tmn": -305.08
+        },
+        "UNKNOWN": {
+          "trades": 0,
+          "win_rate_pct": 0.0,
+          "profit_factor": null,
+          "net_pnl_tmn": 0,
+          "average_pnl_tmn": 0.0
+        }
+      },
       "average_win_tmn": 1239.26,
       "average_loss_tmn": -935.09,
       "average_holding_hours": 31.58,
@@ -1942,18 +2242,18 @@
           "net_pnl_tmn": -6718.98
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -2.875,
-          "max_drawdown_pct": 4.691,
-          "trades": 13,
-          "net_pnl_tmn": -2874.88
-        },
-        {
           "symbol": "ETHTMN",
           "return_pct": -5.971,
           "max_drawdown_pct": 7.718,
           "trades": 17,
           "net_pnl_tmn": -5971.46
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -2.875,
+          "max_drawdown_pct": 4.691,
+          "trades": 13,
+          "net_pnl_tmn": -2874.88
         },
         {
           "symbol": "TRXTMN",
@@ -2042,6 +2342,36 @@
           "net_pnl_tmn": 3619.05
         }
       },
+      "entry_regime_diagnostics_lookback_30d": {
+        "BULL": {
+          "trades": 165,
+          "win_rate_pct": 31.52,
+          "profit_factor": 0.602,
+          "net_pnl_tmn": -42504.07,
+          "average_pnl_tmn": -257.6
+        },
+        "BEAR": {
+          "trades": 114,
+          "win_rate_pct": 29.82,
+          "profit_factor": 0.518,
+          "net_pnl_tmn": -35465.71,
+          "average_pnl_tmn": -311.1
+        },
+        "SIDEWAYS": {
+          "trades": 39,
+          "win_rate_pct": 20.51,
+          "profit_factor": 0.244,
+          "net_pnl_tmn": -21312.79,
+          "average_pnl_tmn": -546.48
+        },
+        "UNKNOWN": {
+          "trades": 0,
+          "win_rate_pct": 0.0,
+          "profit_factor": null,
+          "net_pnl_tmn": 0,
+          "average_pnl_tmn": 0.0
+        }
+      },
       "average_win_tmn": 1164.16,
       "average_loss_tmn": -931.76,
       "average_holding_hours": 28.46,
@@ -2068,18 +2398,18 @@
           "net_pnl_tmn": 4834.95
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -2.97,
-          "max_drawdown_pct": 5.325,
-          "trades": 16,
-          "net_pnl_tmn": -2969.86
-        },
-        {
           "symbol": "ETHTMN",
           "return_pct": -10.375,
           "max_drawdown_pct": 11.634,
           "trades": 23,
           "net_pnl_tmn": -10374.73
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -2.97,
+          "max_drawdown_pct": 5.325,
+          "trades": 16,
+          "net_pnl_tmn": -2969.86
         },
         {
           "symbol": "TRXTMN",
@@ -2168,6 +2498,36 @@
           "net_pnl_tmn": 91966.7
         }
       },
+      "entry_regime_diagnostics_lookback_30d": {
+        "BULL": {
+          "trades": 150,
+          "win_rate_pct": 28.67,
+          "profit_factor": 0.542,
+          "net_pnl_tmn": -42795.09,
+          "average_pnl_tmn": -285.3
+        },
+        "BEAR": {
+          "trades": 135,
+          "win_rate_pct": 27.41,
+          "profit_factor": 0.481,
+          "net_pnl_tmn": -45448.03,
+          "average_pnl_tmn": -336.65
+        },
+        "SIDEWAYS": {
+          "trades": 35,
+          "win_rate_pct": 25.71,
+          "profit_factor": 0.285,
+          "net_pnl_tmn": -17040.77,
+          "average_pnl_tmn": -486.88
+        },
+        "UNKNOWN": {
+          "trades": 0,
+          "win_rate_pct": 0.0,
+          "profit_factor": null,
+          "net_pnl_tmn": 0,
+          "average_pnl_tmn": 0.0
+        }
+      },
       "average_win_tmn": 1117.95,
       "average_loss_tmn": -886.5,
       "average_holding_hours": 24.83,
@@ -2194,18 +2554,18 @@
           "net_pnl_tmn": 1215.02
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -2.798,
-          "max_drawdown_pct": 3.987,
-          "trades": 18,
-          "net_pnl_tmn": -2798.34
-        },
-        {
           "symbol": "ETHTMN",
           "return_pct": -12.252,
           "max_drawdown_pct": 12.252,
           "trades": 23,
           "net_pnl_tmn": -12252.35
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -2.798,
+          "max_drawdown_pct": 3.987,
+          "trades": 18,
+          "net_pnl_tmn": -2798.34
         },
         {
           "symbol": "TRXTMN",
