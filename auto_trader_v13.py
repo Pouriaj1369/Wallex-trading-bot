@@ -15,10 +15,10 @@ HISTORY_URL = "https://api.wallex.ir/v1/udf/history"
 REPORT_FILE = Path("auto_trader_v13_report.json")
 LOOKBACK_DAYS = 365
 RESOLUTION = "60"
-TIMEOUT = 35
+TIMEOUT = 12
 PAUSE = 0.12
 MIN_QUOTE_VOLUME_TMN = 1_000_000_000
-MAX_MARKETS = 40
+MAX_MARKETS = 20
 MIN_CANDLES = 3000
 TRAIN_FRACTION = 0.70
 BASE_FEE = 0.003
@@ -100,6 +100,8 @@ def fetch_ohlc(symbol):
     candles_by_time = {}
     errors = []
     cursor = start_time
+    chunk_total = (LOOKBACK_DAYS * 86400 + chunk_seconds - 1) // chunk_seconds
+    chunk_index = 0
     while cursor < end_time:
         chunk_end = min(cursor + chunk_seconds, end_time)
         params = urllib.parse.urlencode({
@@ -108,6 +110,8 @@ def fetch_ohlc(symbol):
             "from": cursor,
             "to": chunk_end
         })
+        chunk_index += 1
+        print(f"HISTORY PROGRESS {symbol}: chunk {chunk_index}/{chunk_total}", flush=True)
         try:
             data = request_json(HISTORY_URL + "?" + params)
             if data.get("s") == "ok":
@@ -128,6 +132,7 @@ def fetch_ohlc(symbol):
         except Exception as exc:
             errors.append(str(exc)[:100])
         cursor = chunk_end
+        print(f"HISTORY CHUNK DONE {symbol}: {chunk_index}/{chunk_total}; candles={len(candles_by_time)}; errors={len(errors)}", flush=True)
         if cursor < end_time:
             time.sleep(0.04)
 
