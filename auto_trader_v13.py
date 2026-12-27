@@ -347,7 +347,8 @@ def run_self_tests():
 
     # A gap below stop must fill at the opening price, not the stop trigger.
     bars = fixture()
-    bars[61].update({"o": 95.0, "h": 96.0, "l": 94.0, "c": 95.0})
+    # Enter normally at bar 61 open=100, then gap below the 98 stop at bar 62.
+    bars[62].update({"o": 95.0, "h": 96.0, "l": 94.0, "c": 95.0})
     result = simulate(bars, 60, 90, cfg, 0.0, 0.0, test_signals)
     gap_entry_fill = 100.0 * (1 + 0.0) * (1 + 0.0)
     gap_stop = 100.0 * (1 - STOP_LOSS)
