@@ -1,0 +1,38 @@
+name: Wallex Auto Trader V12 Parameter Robustness Research
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wallex-v12-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile V12
+        run: python -m py_compile auto_trader_v12.py
+      - name: Run V12 parameter robustness research
+        run: python auto_trader_v12.py
+      - name: Save V12 report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auto_trader_v12_report.json
+          git diff --cached --quiet || git commit -m "Update V12 parameter robustness report"
+          git push
