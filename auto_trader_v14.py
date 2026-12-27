@@ -579,20 +579,48 @@ def summarize(rows):
     }
 
 
-def trade_diagnostics(rows):
+def trade_diagnostics(rows, candles_by_symbol):
     trades = [t for row in rows for t in row["oos"]["trade_log"]]
     reasons = {}
-    for trade in trades:
-        item = reasons.setdefault(trade["reason"], {"count": 0, "net_pnl_tmn": 0.0})
-        item["count"] += 1
-        item["net_pnl_tmn"] += trade["pnl"]
+    entry_regimes = {"BULL": [], "BEAR": [], "SIDEWAYS": [], "UNKNOWN": []}
+    for row in rows:
+        candles = candles_by_symbol[row["symbol"]]
+        times = [bar["t"] for bar in candles]
+        for trade in row["oos"]["trade_log"]:
+            item = reasons.setdefault(trade["reason"], {"count": 0, "net_pnl_tmn": 0.0})
+            item["count"] += 1
+            item["net_pnl_tmn"] += trade["pnl"]
+            # Classify using only the 30 days ending immediately before entry.
+            import bisect
+            entry_idx = bisect.bisect_left(times, trade["entry_time"])
+            prior_idx = entry_idx - 24 * 30
+            if prior_idx >= 0 and entry_idx < len(candles):
+                prior_price = candles[prior_idx]["c"]
+                entry_price = candles[entry_idx]["o"]
+                move = (entry_price / prior_price - 1) * 100 if prior_price > 0 else None
+                regime = "BULL" if move is not None and move >= 5 else "BEAR" if move is not None and move <= -5 else "SIDEWAYS"
+            else:
+                regime = "UNKNOWN"
+            entry_regimes[regime].append(trade)
     for item in reasons.values():
         item["net_pnl_tmn"] = round(item["net_pnl_tmn"], 2)
+    regime_summary = {}
+    for regime, group in entry_regimes.items():
+        gp = sum(t["pnl"] for t in group if t["pnl"] > 0)
+        gl = abs(sum(t["pnl"] for t in group if t["pnl"] < 0))
+        regime_summary[regime] = {
+            "trades": len(group),
+            "win_rate_pct": round(sum(t["pnl"] > 0 for t in group) / len(group) * 100, 2) if group else 0.0,
+            "profit_factor": round(gp / gl, 3) if gl else None,
+            "net_pnl_tmn": round(sum(t["pnl"] for t in group), 2),
+            "average_pnl_tmn": round(sum(t["pnl"] for t in group) / len(group), 2) if group else 0.0
+        }
     wins = [t["pnl"] for t in trades if t["pnl"] > 0]
     losses = [t["pnl"] for t in trades if t["pnl"] < 0]
     holding_hours = [(t["exit_time"] - t["entry_time"]) / 3600 for t in trades]
     return {
         "exit_reasons": reasons,
+        "entry_regime_diagnostics_lookback_30d": regime_summary,
         "average_win_tmn": round(sum(wins) / len(wins), 2) if wins else 0.0,
         "average_loss_tmn": round(sum(losses) / len(losses), 2) if losses else 0.0,
         "average_holding_hours": round(sum(holding_hours) / len(holding_hours), 2) if holding_hours else 0.0,
@@ -607,7 +635,6 @@ def trade_diagnostics(rows):
             for row in rows
         ]
     }
-
 
 def regime_name(price_return_pct):
     # Ex-post descriptive label for a completed window, not a predictive signal.
@@ -790,7 +817,7 @@ def main():
         "benchmark": {"type": "BUY_AND_HOLD_FIXED_EXPOSURE", "fixed_exposure_pct": BENCHMARK_EXPOSURE * 100},
         "base_cost_summaries": summaries,
         "base_cost_trade_diagnostics": {
-            name: trade_diagnostics(rows) for name, rows in base_results.items()
+            name: trade_diagnostics(rows, dict(valid)) for name, rows in base_results.items()
         },
         "evaluation_scope": "Independent per-market simulations with equal starting equity; not a synchronized multi-market portfolio.",
         "cost_sensitivity": cost_sensitivity,
