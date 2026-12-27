@@ -50,6 +50,8 @@ CANDIDATES = [
     {"name": "DONCHIAN_40_TREND", "kind": "donchian", "window": 40, "rsi_low": 48, "rsi_high": 72, "trend": True, "rising_trend": True, "stop_loss": 0.03, "take_profit": 0.075, "max_hold_bars": 96},
     # Experimental anti-chop variant: require a strong directional market before breakout entry.
     {"name": "MOMENTUM_EMA_20_50_BREAK_30_ADX25", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 75, "trend": True, "rising_trend": True, "adx_min": 25, "stop_loss": 0.03, "take_profit": 0.075, "max_hold_bars": 96},
+    # Trend-following exit experiment: no fixed target; trail only after +2% favorable excursion.
+    {"name": "MOMENTUM_EMA_20_50_BREAK_30_ADX25_TRAIL25", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 75, "trend": True, "rising_trend": True, "adx_min": 25, "stop_loss": 0.03, "take_profit": None, "trailing_activation": 0.02, "trailing_distance": 0.025, "max_hold_bars": 120},
 ]
 
 
@@ -431,6 +433,22 @@ def run_self_tests():
             f"expected={gap_expected_pnl}, qty={gap_qty}"
         )
 
+    # Trailing stop is armed by a completed candle and evaluated from the next candle.
+    bars = fixture()
+    bars[62].update({"h": 104.0, "l": 102.0, "c": 103.0})
+    bars[63].update({"o": 103.0, "h": 105.0, "l": 101.0, "c": 102.0})
+    trail_cfg = {"name": "TRAIL_TEST", "kind": "ema", "fast": 8, "slow": 21,
+                 "rsi_low": 0, "rsi_high": 100, "trend": False,
+                 "stop_loss": 0.03, "take_profit": None,
+                 "trailing_activation": 0.02, "trailing_distance": 0.025,
+                 "max_hold_bars": 20}
+    result = simulate(bars, 60, 90, trail_cfg, 0.0, 0.0, test_signals)
+    expected_trail = 104.0 * (1 - 0.025)
+    if result["trade_log"][0]["reason"] != "TRAIL_STOP":
+        raise AssertionError(f"Trailing-stop reason failed: {result['trade_log'][0]}")
+    if abs(result["trade_log"][0]["pnl"] - (expected_trail - 100.0) * 1000.0) > 1e-8:
+        raise AssertionError("Trailing-stop fill or sizing failed")
+
     # With no stop/target touch, the trade exits at the final available close.
     bars = fixture()
     bars[97]["c"] = 102.0
@@ -460,7 +478,10 @@ def simulate(candles, start, end, cfg, fee, slippage, signals_override=None):
         target_pct = cfg.get("take_profit", TAKE_PROFIT)
         max_hold_bars = cfg.get("max_hold_bars", MAX_HOLD_BARS)
         stop = entry_raw * (1 - stop_pct)
-        target = entry_raw * (1 + target_pct)
+        target = entry_raw * (1 + target_pct) if target_pct is not None else None
+        trailing_activation = cfg.get("trailing_activation")
+        trailing_distance = cfg.get("trailing_distance")
+        highest_high = entry_raw
         risk_cash = equity * RISK_FRACTION
         per_unit_risk = max(entry_fill - stop * (1 - slippage) * (1 - fee), entry_fill * 0.0001)
         qty = min(risk_cash / per_unit_risk, equity / entry_fill)
@@ -468,13 +489,20 @@ def simulate(candles, start, end, cfg, fee, slippage, signals_override=None):
         exit_bar, exit_raw, reason = last_bar, candles[last_bar]["c"], "TIME_EXIT"
         for j in range(entry_bar, last_bar + 1):
             bar = candles[j]
-            # Conservative stop-first rule; a stop gap is filled at the worse opening price.
-            if bar["l"] <= stop:
-                exit_bar, exit_raw, reason = j, min(stop, bar["o"]), "STOP"
+            # Apply the trail from the prior completed candle only; OHLC cannot reveal
+            # whether the current candle made its high before or after its low.
+            active_stop = stop
+            if (trailing_activation is not None and trailing_distance is not None
+                    and highest_high >= entry_raw * (1 + trailing_activation)):
+                active_stop = max(stop, highest_high * (1 - trailing_distance))
+            if bar["l"] <= active_stop:
+                exit_reason = "TRAIL_STOP" if active_stop > stop else "STOP"
+                exit_bar, exit_raw, reason = j, min(active_stop, bar["o"]), exit_reason
                 break
-            if bar["h"] >= target:
+            if target is not None and bar["h"] >= target:
                 exit_bar, exit_raw, reason = j, target, "TARGET"
                 break
+            highest_high = max(highest_high, bar["h"])
 
         # Mark only while the position is open. The exit candle is handled separately
         # so a stop-out is not charged for a low that may have occurred after the exit.
