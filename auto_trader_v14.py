@@ -475,7 +475,7 @@ def median(values):
 
 
 def summarize(rows):
-    all_trades = [t for row in rows for t in row["oos"]["trade_log"]]
+    all_trades = [t for row in rows for t in row["result"]["trade_log"]]
     wins = sum(t["pnl"] > 0 for t in all_trades)
     gp = sum(t["pnl"] for t in all_trades if t["pnl"] > 0)
     gl = abs(sum(t["pnl"] for t in all_trades if t["pnl"] < 0))
@@ -499,7 +499,7 @@ def summarize(rows):
 
 
 def trade_diagnostics(rows):
-    trades = [t for row in rows for t in row["result"]["trade_log"]]
+    trades = [t for row in rows for t in row["oos"]["trade_log"]]
     reasons = {}
     for trade in trades:
         item = reasons.setdefault(trade["reason"], {"count": 0, "net_pnl_tmn": 0.0})
