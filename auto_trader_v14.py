@@ -182,7 +182,7 @@ def make_signal(candles, i, cfg):
         if trend50 is None or closes[-1] <= trend50:
             return False
         if cfg.get("rising_trend"):
-            prior_trend = ema(closes[:-12], 50) if len(closes) > 62 else None
+            prior_trend = ema(closes[:-12], 50) if len(closes) >= 62 else None
             if prior_trend is None or trend50 <= prior_trend:
                 return False
     if cfg["kind"] in ("ema", "pullback", "momentum"):
