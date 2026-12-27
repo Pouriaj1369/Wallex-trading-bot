@@ -1,0 +1,42 @@
+name: Wallex Auto Trader V14 Trend Pullback and Momentum Research
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "auto_trader_v14.py"
+      - ".github/workflows/WallexAutoTraderV14.yml"
+  schedule:
+    - cron: "47 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wallex-v14-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile V14
+        run: python -m py_compile auto_trader_v14.py
+      - name: Run V14 long-history research
+        run: python -u auto_trader_v14.py
+      - name: Save V14 report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auto_trader_v14_report.json
+          git diff --cached --quiet || git commit -m "Update V14 long-history research report"
+          git push
