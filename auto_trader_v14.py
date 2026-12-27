@@ -57,6 +57,8 @@ CANDIDATES = [
     {"name": "PULLBACK_EMA_20_50_RSI_38_68_ADX20", "kind": "pullback", "fast": 20, "slow": 50, "rsi_low": 38, "rsi_high": 68, "trend": True, "rising_trend": True, "adx_min": 20, "stop_loss": 0.025, "take_profit": 0.06, "max_hold_bars": 96},
     {"name": "MOMENTUM_EMA_20_50_BREAK_20_ADX18", "kind": "momentum", "fast": 20, "slow": 50, "window": 20, "rsi_low": 48, "rsi_high": 75, "trend": True, "rising_trend": True, "adx_min": 18, "stop_loss": 0.025, "take_profit": 0.06, "max_hold_bars": 96},
     {"name": "DONCHIAN_20_TREND_ADX18", "kind": "donchian", "window": 20, "rsi_low": 45, "rsi_high": 72, "trend": True, "rising_trend": True, "adx_min": 18, "stop_loss": 0.025, "take_profit": 0.055, "max_hold_bars": 72},
+    # Long-term regime confirmation experiment: require price and EMA200 to trend upward.
+    {"name": "MOMENTUM_EMA_20_50_BREAK_30_ADX25_EMA200", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 75, "trend": True, "rising_trend": True, "long_trend": True, "adx_min": 25, "stop_loss": 0.03, "take_profit": 0.075, "max_hold_bars": 96},
     # Avoid chasing a breakout after a large opening gap.
     {"name": "MOMENTUM_EMA_20_50_BREAK_30_ADX25_GAP_FILTER_1P0", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 75, "trend": True, "rising_trend": True, "adx_min": 25, "stop_loss": 0.03, "take_profit": 0.075, "max_hold_bars": 96, "max_entry_gap_pct": 0.01},
 ]
@@ -238,6 +240,11 @@ def make_signal(candles, i, cfg):
             prior_trend = ema(closes[:-12], 50) if len(closes) >= 62 else None
             if prior_trend is None or trend50 <= prior_trend:
                 return False
+    if cfg.get("long_trend"):
+        current_long = ema(closes, 200)
+        prior_long = ema(closes[:-24], 200) if len(closes) >= 224 else None
+        if current_long is None or prior_long is None or closes[-1] <= current_long or current_long <= prior_long:
+            return False
     if cfg["kind"] in ("ema", "pullback", "momentum"):
         fast, slow = ema(closes, cfg["fast"]), ema(closes, cfg["slow"])
         prev_fast, prev_slow = ema(closes[:-1], cfg["fast"]), ema(closes[:-1], cfg["slow"])
@@ -291,6 +298,7 @@ def build_signal_series(candles, cfg):
     highs = [x["h"] for x in candles]
     strength = rsi_series(closes, 14)
     trend = ema_series(closes, 50) if cfg.get("trend") else None
+    long_trend = ema_series(closes, 200) if cfg.get("long_trend") else None
     adx = adx_series(candles, 14) if cfg.get("adx_min") is not None else None
     if cfg["kind"] in ("ema", "pullback", "momentum"):
         fast, slow = ema_series(closes, cfg["fast"]), ema_series(closes, cfg["slow"])
@@ -307,6 +315,11 @@ def build_signal_series(candles, cfg):
             if trend[i] is None or closes[i] <= trend[i]:
                 continue
             if cfg.get("rising_trend") and (i < 12 or trend[i - 12] is None or trend[i] <= trend[i - 12]):
+                continue
+        if long_trend is not None:
+            if i < 224 or long_trend[i] is None or long_trend[i - 24] is None:
+                continue
+            if closes[i] <= long_trend[i] or long_trend[i] <= long_trend[i - 24]:
                 continue
         if cfg["kind"] == "ema":
             if fast[i] is not None and slow[i] is not None and fast[i - 1] is not None and slow[i - 1] is not None:
