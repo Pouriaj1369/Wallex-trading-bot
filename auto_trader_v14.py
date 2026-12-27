@@ -521,6 +521,7 @@ def main():
     print("LIQUID MARKETS SELECTED:", len(markets))
     print("LOOKBACK DAYS:", LOOKBACK_DAYS)
     print("TRAIN / FINAL OOS:", int(TRAIN_FRACTION * 100), "/", int((1 - TRAIN_FRACTION) * 100))
+    print("CANDIDATE FAMILIES: TREND PULLBACK / MOMENTUM BREAKOUT / DONCHIAN")
     print("CANDIDATES:", len(CANDIDATES))
     print("COST SCENARIOS:", len(COST_SCENARIOS))
     status_counts = {}
