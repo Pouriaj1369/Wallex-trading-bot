@@ -48,6 +48,8 @@ CANDIDATES = [
     {"name": "MOMENTUM_EMA_20_50_BREAK_30", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 75, "trend": True, "rising_trend": True, "stop_loss": 0.03, "take_profit": 0.075, "max_hold_bars": 96},
     {"name": "DONCHIAN_30_TREND", "kind": "donchian", "window": 30, "rsi_low": 48, "rsi_high": 70, "trend": True, "rising_trend": True, "stop_loss": 0.025, "take_profit": 0.06, "max_hold_bars": 72},
     {"name": "DONCHIAN_40_TREND", "kind": "donchian", "window": 40, "rsi_low": 48, "rsi_high": 72, "trend": True, "rising_trend": True, "stop_loss": 0.03, "take_profit": 0.075, "max_hold_bars": 96},
+    # Experimental anti-chop variant: require a strong directional market before breakout entry.
+    {"name": "MOMENTUM_EMA_20_50_BREAK_30_ADX25", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 75, "trend": True, "rising_trend": True, "adx_min": 25, "stop_loss": 0.03, "take_profit": 0.075, "max_hold_bars": 96},
 ]
 
 
@@ -170,6 +172,44 @@ def rsi(values, period=14):
     return 100 - 100 / (1 + avg_g / avg_l)
 
 
+def adx_series(candles, period=14):
+    """Wilder ADX; values are unavailable until a full initial ADX window exists."""
+    n = len(candles)
+    out = [None] * n
+    if n <= period * 2:
+        return out
+    tr, plus_dm, minus_dm = [0.0] * n, [0.0] * n, [0.0] * n
+    for i in range(1, n):
+        up = candles[i]["h"] - candles[i - 1]["h"]
+        down = candles[i - 1]["l"] - candles[i]["l"]
+        plus_dm[i] = up if up > down and up > 0 else 0.0
+        minus_dm[i] = down if down > up and down > 0 else 0.0
+        tr[i] = max(
+            candles[i]["h"] - candles[i]["l"],
+            abs(candles[i]["h"] - candles[i - 1]["c"]),
+            abs(candles[i]["l"] - candles[i - 1]["c"])
+        )
+    sm_tr = sum(tr[1:period + 1])
+    sm_plus = sum(plus_dm[1:period + 1])
+    sm_minus = sum(minus_dm[1:period + 1])
+    dx_values = []
+    for i in range(period, n):
+        if i > period:
+            sm_tr = sm_tr - sm_tr / period + tr[i]
+            sm_plus = sm_plus - sm_plus / period + plus_dm[i]
+            sm_minus = sm_minus - sm_minus / period + minus_dm[i]
+        pdi = 100.0 * sm_plus / sm_tr if sm_tr else 0.0
+        mdi = 100.0 * sm_minus / sm_tr if sm_tr else 0.0
+        denom = pdi + mdi
+        dx = 100.0 * abs(pdi - mdi) / denom if denom else 0.0
+        dx_values.append(dx)
+        if len(dx_values) == period:
+            out[i] = sum(dx_values) / period
+        elif len(dx_values) > period and out[i - 1] is not None:
+            out[i] = (out[i - 1] * (period - 1) + dx) / period
+    return out
+
+
 def make_signal(candles, i, cfg):
     closes = [x["c"] for x in candles[:i + 1]]
     if len(closes) < max(60, cfg.get("window", 0) + 2):
@@ -177,6 +217,10 @@ def make_signal(candles, i, cfg):
     strength = rsi(closes, 14)
     if strength is None or not cfg["rsi_low"] <= strength <= cfg["rsi_high"]:
         return False
+    if cfg.get("adx_min") is not None:
+        adx = adx_series(candles[:i + 1], 14)[-1]
+        if adx is None or adx < cfg["adx_min"]:
+            return False
     if cfg.get("trend"):
         trend50 = ema(closes, 50)
         if trend50 is None or closes[-1] <= trend50:
@@ -238,6 +282,7 @@ def build_signal_series(candles, cfg):
     highs = [x["h"] for x in candles]
     strength = rsi_series(closes, 14)
     trend = ema_series(closes, 50) if cfg.get("trend") else None
+    adx = adx_series(candles, 14) if cfg.get("adx_min") is not None else None
     if cfg["kind"] in ("ema", "pullback", "momentum"):
         fast, slow = ema_series(closes, cfg["fast"]), ema_series(closes, cfg["slow"])
     else:
@@ -246,6 +291,8 @@ def build_signal_series(candles, cfg):
     for i in range(60, len(candles)):
         r = strength[i]
         if r is None or not cfg["rsi_low"] <= r <= cfg["rsi_high"]:
+            continue
+        if adx is not None and (adx[i] is None or adx[i] < cfg["adx_min"]):
             continue
         if trend is not None:
             if trend[i] is None or closes[i] <= trend[i]:
