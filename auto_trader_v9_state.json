@@ -1,0 +1,49 @@
+{
+  "version": 9,
+  "time": "2026-12-27T08:26:03.763218+00:00",
+  "lookback_days": 14,
+  "markets_selected": 20,
+  "valid_markets": 20,
+  "history_status_counts": {
+    "OK": 20
+  },
+  "strategy_summaries": {
+    "EMA_CROSS_RSI": {
+      "markets_tested": 20,
+      "markets_with_trades": 20,
+      "total_simulated_trades": 134,
+      "wins": 42,
+      "losses": 92,
+      "aggregate_win_rate_pct": 31.34,
+      "profitable_markets": 6,
+      "average_market_compound_return_pct": -2.477,
+      "median_market_compound_return_pct": -2.328,
+      "profit_factor_average": 0.826
+    },
+    "MOMENTUM_PULLBACK": {
+      "markets_tested": 20,
+      "markets_with_trades": 20,
+      "total_simulated_trades": 165,
+      "wins": 36,
+      "losses": 129,
+      "aggregate_win_rate_pct": 21.82,
+      "profitable_markets": 1,
+      "average_market_compound_return_pct": -7.376,
+      "median_market_compound_return_pct": -6.959,
+      "profit_factor_average": 0.443
+    }
+  },
+  "strategy_qualification": {
+    "EMA_CROSS_RSI": false,
+    "MOMENTUM_PULLBACK": false
+  },
+  "entries_enabled": false,
+  "real_trading": false,
+  "withdrawals": false,
+  "risk_lock": true,
+  "previous_v8_context": {
+    "capital_tmn": 1435821.8601241214,
+    "risk_lock": true,
+    "source_version": 8
+  }
+}
