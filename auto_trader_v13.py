@@ -187,14 +187,76 @@ def make_signal(candles, i, cfg):
     return closes[-1] > prior_high
 
 
+SIGNAL_CACHE = {}
+
+def ema_series(values, period):
+    out = [None] * len(values)
+    if len(values) < period:
+        return out
+    value = sum(values[:period]) / period
+    out[period - 1] = value
+    alpha = 2.0 / (period + 1)
+    for i in range(period, len(values)):
+        value = alpha * values[i] + (1 - alpha) * value
+        out[i] = value
+    return out
+
+def rsi_series(values, period=14):
+    out = [None] * len(values)
+    if len(values) <= period:
+        return out
+    gains = [max(values[i] - values[i - 1], 0.0) for i in range(1, period + 1)]
+    losses = [max(values[i - 1] - values[i], 0.0) for i in range(1, period + 1)]
+    avg_g, avg_l = sum(gains) / period, sum(losses) / period
+    def calc(g, loss):
+        return 100.0 if loss == 0 else 100 - 100 / (1 + g / loss)
+    out[period] = calc(avg_g, avg_l)
+    for i in range(period + 1, len(values)):
+        change = values[i] - values[i - 1]
+        avg_g = (avg_g * (period - 1) + max(change, 0.0)) / period
+        avg_l = (avg_l * (period - 1) + max(-change, 0.0)) / period
+        out[i] = calc(avg_g, avg_l)
+    return out
+
+def build_signal_series(candles, cfg):
+    closes = [x["c"] for x in candles]
+    highs = [x["h"] for x in candles]
+    strength = rsi_series(closes, 14)
+    trend = ema_series(closes, 50) if cfg.get("trend") else None
+    if cfg["kind"] == "ema":
+        fast, slow = ema_series(closes, cfg["fast"]), ema_series(closes, cfg["slow"])
+    else:
+        fast = slow = None
+    signals = [False] * len(candles)
+    for i in range(60, len(candles)):
+        r = strength[i]
+        if r is None or not cfg["rsi_low"] <= r <= cfg["rsi_high"]:
+            continue
+        if trend is not None and (trend[i] is None or closes[i] <= trend[i]):
+            continue
+        if cfg["kind"] == "ema":
+            if fast[i] is not None and slow[i] is not None and fast[i - 1] is not None and slow[i - 1] is not None:
+                signals[i] = fast[i - 1] <= slow[i - 1] and fast[i] > slow[i]
+        else:
+            window = cfg["window"]
+            signals[i] = closes[i] > max(highs[i - window:i])
+    return signals
+
+def get_signal_series(candles, cfg):
+    key = (id(candles), cfg["name"])
+    if key not in SIGNAL_CACHE:
+        SIGNAL_CACHE[key] = build_signal_series(candles, cfg)
+    return SIGNAL_CACHE[key]
+
 def simulate(candles, start, end, cfg, fee, slippage):
     equity = START_EQUITY
     peak = equity
     max_dd = 0.0
     trades = []
     i = max(start, 60)
+    signals = get_signal_series(candles, cfg)
     while i < end - 1:
-        if not make_signal(candles, i, cfg):
+        if not signals[i]:
             i += 1
             continue
         entry_bar = i + 1
