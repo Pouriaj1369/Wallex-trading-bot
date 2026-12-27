@@ -2,6 +2,10 @@ name: Wallex Auto Trader V13 Long History Robustness Research
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "auto_trader_v13.py"
+      - ".github/workflows/WallexAutoTraderV13.yml"
   schedule:
     - cron: "29 3 * * *"
 
