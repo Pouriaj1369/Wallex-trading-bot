@@ -290,8 +290,11 @@ def simulate(candles, start, end, cfg, fee, slippage):
             close_liquidation = bar["c"] * (1 - slippage) * (1 - fee)
             low_equity = equity + qty * (low_liquidation - entry_fill)
             close_equity = equity + qty * (close_liquidation - entry_fill)
-            peak = max(peak, close_equity)
+            # Measure the intrabar adverse excursion against the peak known
+            # before this bar closes; never let the current close retroactively
+            # raise the peak used to measure the same bar's low.
             max_dd = max(max_dd, (peak - low_equity) / peak * 100 if peak > 0 else 0.0)
+            peak = max(peak, close_equity)
 
         exit_fill = exit_raw * (1 - slippage) * (1 - fee)
         pnl = qty * (exit_fill - entry_fill)
