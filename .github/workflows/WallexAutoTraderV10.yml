@@ -1,0 +1,38 @@
+name: Wallex Auto Trader V10 OOS Research
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wallex-v10-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile V10
+        run: python -m py_compile auto_trader_v10.py
+      - name: Run V10 OHLC out-of-sample research
+        run: python auto_trader_v10.py
+      - name: Save V10 report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auto_trader_v10_report.json
+          git diff --cached --quiet || git commit -m "Update V10 out-of-sample research report"
+          git push
