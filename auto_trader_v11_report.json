@@ -1,0 +1,77 @@
+{
+  "version": 11,
+  "generated_utc": "2026-12-27T08:34:33.488084+00:00",
+  "lookback_days": 90,
+  "markets_selected": 22,
+  "valid_markets": 22,
+  "history_status_counts": {
+    "OK": 22
+  },
+  "folds": 3,
+  "costs": {
+    "fee_per_side": 0.003,
+    "slippage_per_side": 0.002
+  },
+  "risk_model": {
+    "risk_per_trade_pct": 1.0,
+    "stop_loss_pct": 2.0,
+    "take_profit_pct": 4.0,
+    "max_hold_bars": 36
+  },
+  "benchmark": {
+    "type": "BUY_AND_HOLD",
+    "risk_matched_exposure_pct": 50.0
+  },
+  "summaries": {
+    "EMA_CROSS_RSI": {
+      "markets_tested": 22,
+      "markets_with_trades": 22,
+      "oos_trades": 152,
+      "oos_win_rate_pct": 38.82,
+      "pooled_profit_factor": 0.677,
+      "gross_profit_tmn_per_market_simulation": 52065.38,
+      "gross_loss_tmn_per_market_simulation": 76904.03,
+      "profitable_markets": 8,
+      "average_market_oos_return_pct": -0.387,
+      "average_risk_matched_buy_hold_pct": 0.127,
+      "excess_vs_risk_matched_buy_hold_pct": -0.514,
+      "average_market_max_drawdown_pct": 1.097,
+      "fold_average_returns_pct": [
+        -1.516,
+        0.272,
+        0.12
+      ],
+      "positive_folds": 2
+    },
+    "DONCHIAN_BREAKOUT": {
+      "markets_tested": 22,
+      "markets_with_trades": 22,
+      "oos_trades": 130,
+      "oos_win_rate_pct": 35.38,
+      "pooled_profit_factor": 0.523,
+      "gross_profit_tmn_per_market_simulation": 38427.36,
+      "gross_loss_tmn_per_market_simulation": 73466.11,
+      "profitable_markets": 7,
+      "average_market_oos_return_pct": -0.534,
+      "average_risk_matched_buy_hold_pct": 0.127,
+      "excess_vs_risk_matched_buy_hold_pct": -0.66,
+      "average_market_max_drawdown_pct": 1.095,
+      "fold_average_returns_pct": [
+        -1.359,
+        -0.299,
+        -0.075
+      ],
+      "positive_folds": 0
+    }
+  },
+  "qualification": {
+    "EMA_CROSS_RSI": false,
+    "DONCHIAN_BREAKOUT": false
+  },
+  "entries_enabled": false,
+  "paper_orders": false,
+  "real_trading": false,
+  "withdrawals": false,
+  "risk_lock": true,
+  "note": "Research only; no automatic unlock. PF is pooled across all OOS trades; null means no losing trades, not infinite evidence."
+}
