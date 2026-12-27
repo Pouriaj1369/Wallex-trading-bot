@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 
 MARKETS_URL = "https://api.wallex.ir/v1/markets"
 HISTORY_URL = "https://api.wallex.ir/v1/udf/history"
-REPORT_FILE = Path("auto_trader_v13_report.json")
+REPORT_FILE = Path("auto_trader_v14_report.json")
 LOOKBACK_DAYS = 365
 RESOLUTION = "60"
 TIMEOUT = 12
@@ -510,7 +510,7 @@ def regime_name(price_return_pct):
 def main():
     run_self_tests()
     print("=" * 64)
-    print("WALLEX AUTO TRADER V13")
+    print("WALLEX AUTO TRADER V14")
     print("365-DAY WALK-FORWARD / TREND-PULLBACK / MOMENTUM RESEARCH ONLY")
     print("=" * 64)
     raw = fetch_markets()
