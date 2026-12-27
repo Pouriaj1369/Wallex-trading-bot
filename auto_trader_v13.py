@@ -92,29 +92,49 @@ def select_markets(raw):
 
 
 def fetch_ohlc(symbol):
-    end = int(time.time())
-    params = urllib.parse.urlencode({"symbol": symbol, "resolution": RESOLUTION, "from": end - LOOKBACK_DAYS * 86400, "to": end})
-    try:
-        data = request_json(HISTORY_URL + "?" + params)
-        if data.get("s") != "ok":
-            return "NO_DATA", [], str(data.get("errmsg", ""))[:120]
-        fields = [data.get(k) or [] for k in ("t", "o", "h", "l", "c")]
-        candles = []
-        for values in zip(*fields):
-            stamp, opn, high, low, close = values
-            stamp = int(stamp)
-            opn, high, low, close = map(float, (opn, high, low, close))
-            if stamp + 3600 > end or min(opn, high, low, close) <= 0:
-                continue
-            if high < max(opn, close, low) or low > min(opn, close, high):
-                continue
-            candles.append({"t": stamp, "o": opn, "h": high, "l": low, "c": close})
-        unique = {x["t"]: x for x in candles}
-        return "OK", [unique[t] for t in sorted(unique)], ""
-    except urllib.error.HTTPError as exc:
-        return "HTTP_ERROR", [], str(exc.code)
-    except Exception as exc:
-        return "FETCH_ERROR", [], str(exc)[:120]
+    # Wallex UDF may cap each response to roughly 695 hourly bars.
+    # Request overlapping chunks and merge by timestamp to build the full history.
+    end_time = int(time.time())
+    start_time = end_time - LOOKBACK_DAYS * 86400
+    chunk_seconds = 600 * 3600
+    candles_by_time = {}
+    errors = []
+    cursor = start_time
+    while cursor < end_time:
+        chunk_end = min(cursor + chunk_seconds, end_time)
+        params = urllib.parse.urlencode({
+            "symbol": symbol,
+            "resolution": RESOLUTION,
+            "from": cursor,
+            "to": chunk_end
+        })
+        try:
+            data = request_json(HISTORY_URL + "?" + params)
+            if data.get("s") == "ok":
+                fields = [data.get(k) or [] for k in ("t", "o", "h", "l", "c")]
+                for values in zip(*fields):
+                    stamp, opn, high, low, close = values
+                    stamp = int(stamp)
+                    opn, high, low, close = map(float, (opn, high, low, close))
+                    if stamp + 3600 > end_time or min(opn, high, low, close) <= 0:
+                        continue
+                    if high < max(opn, close, low) or low > min(opn, close, high):
+                        continue
+                    candles_by_time[stamp] = {"t": stamp, "o": opn, "h": high, "l": low, "c": close}
+            elif data.get("s") not in (None, "no_data"):
+                errors.append(str(data.get("errmsg", data.get("s", "unknown")))[:100])
+        except urllib.error.HTTPError as exc:
+            errors.append(f"HTTP {exc.code}")
+        except Exception as exc:
+            errors.append(str(exc)[:100])
+        cursor = chunk_end
+        if cursor < end_time:
+            time.sleep(0.04)
+
+    candles = [candles_by_time[t] for t in sorted(candles_by_time)]
+    if not candles:
+        return "FETCH_ERROR", [], "; ".join(errors[:3])
+    return "OK", candles, ("; ".join(errors[:3]) if errors else "")
 
 
 def ema(values, period):
