@@ -274,19 +274,31 @@ def simulate(candles, start, end, cfg, fee, slippage):
         exit_bar, exit_raw, reason = last_bar, candles[last_bar]["c"], "TIME_EXIT"
         for j in range(entry_bar, last_bar + 1):
             bar = candles[j]
-            # Conservative stop-first rule if both levels trade within one candle.
+            # Conservative stop-first rule; a stop gap is filled at the worse opening price.
             if bar["l"] <= stop:
-                exit_bar, exit_raw, reason = j, stop, "STOP"
+                exit_bar, exit_raw, reason = j, min(stop, bar["o"]), "STOP"
                 break
             if bar["h"] >= target:
                 exit_bar, exit_raw, reason = j, target, "TARGET"
                 break
+
+        # Mark the open position to liquidation value on every bar.
+        # Use each bar's low for adverse excursion and close for the equity curve.
+        for j in range(entry_bar, exit_bar + 1):
+            bar = candles[j]
+            low_liquidation = bar["l"] * (1 - slippage) * (1 - fee)
+            close_liquidation = bar["c"] * (1 - slippage) * (1 - fee)
+            low_equity = equity + qty * (low_liquidation - entry_fill)
+            close_equity = equity + qty * (close_liquidation - entry_fill)
+            peak = max(peak, close_equity)
+            max_dd = max(max_dd, (peak - low_equity) / peak * 100 if peak > 0 else 0.0)
+
         exit_fill = exit_raw * (1 - slippage) * (1 - fee)
         pnl = qty * (exit_fill - entry_fill)
         equity += pnl
-        trades.append({"entry_time": candles[entry_bar]["t"], "exit_time": candles[exit_bar]["t"], "pnl": pnl, "reason": reason})
         peak = max(peak, equity)
-        max_dd = max(max_dd, (peak - equity) / peak * 100)
+        max_dd = max(max_dd, (peak - equity) / peak * 100 if peak > 0 else 0.0)
+        trades.append({"entry_time": candles[entry_bar]["t"], "exit_time": candles[exit_bar]["t"], "pnl": pnl, "reason": reason})
         i = exit_bar + 1
     wins = [t for t in trades if t["pnl"] > 0]
     losses = [t for t in trades if t["pnl"] < 0]
@@ -333,8 +345,8 @@ def summarize(rows):
         "profitable_markets": sum(x > 0 for x in returns),
         "average_oos_market_return_pct": round(sum(returns) / len(returns), 3) if returns else 0,
         "median_oos_market_return_pct": round(median(returns), 3),
-        "average_risk_matched_buy_hold_pct": round(sum(benchmarks) / len(benchmarks), 3) if benchmarks else 0,
-        "excess_vs_buy_hold_pct": round(sum(returns) / len(returns) - sum(benchmarks) / len(benchmarks), 3) if returns else 0,
+        "average_fixed_exposure_buy_hold_pct": round(sum(benchmarks) / len(benchmarks), 3) if benchmarks else 0,
+        "excess_vs_fixed_exposure_buy_hold_pct": round(sum(returns) / len(returns) - sum(benchmarks) / len(benchmarks), 3) if returns else 0,
         "average_oos_max_drawdown_pct": round(sum(dds) / len(dds), 3) if dds else 0
     }
 
@@ -481,12 +493,12 @@ def main():
             and s["pooled_profit_factor"] is not None
             and s["pooled_profit_factor"] >= 1.2
             and s["profitable_markets"] >= max(8, int(len(valid) * 0.50))
-            and s["excess_vs_buy_hold_pct"] > 0
+            and s["excess_vs_fixed_exposure_buy_hold_pct"] > 0
             and s["average_oos_max_drawdown_pct"] <= 8
             and s["average_train_market_return_pct"] > 0
             and cost_sensitivity["STRESS"][name]["pooled_profit_factor"] is not None
             and cost_sensitivity["STRESS"][name]["pooled_profit_factor"] >= 1.0
-            and cost_sensitivity["STRESS"][name]["excess_vs_buy_hold_pct"] > 0
+            and cost_sensitivity["STRESS"][name]["excess_vs_fixed_exposure_buy_hold_pct"] > 0
         )
 
     report = {
@@ -513,7 +525,7 @@ def main():
         "cost_scenarios": COST_SCENARIOS,
         "risk_model": {"risk_per_trade_pct": RISK_FRACTION * 100, "stop_loss_pct": STOP_LOSS * 100,
                        "take_profit_pct": TAKE_PROFIT * 100, "max_hold_bars": MAX_HOLD_BARS},
-        "benchmark": {"type": "BUY_AND_HOLD", "risk_matched_exposure_pct": BENCHMARK_EXPOSURE * 100},
+        "benchmark": {"type": "BUY_AND_HOLD_FIXED_EXPOSURE", "fixed_exposure_pct": BENCHMARK_EXPOSURE * 100},
         "base_cost_summaries": summaries,
         "cost_sensitivity": cost_sensitivity,
         "qualification": qualification,
@@ -522,7 +534,7 @@ def main():
         "real_trading": False,
         "withdrawals": False,
         "risk_lock": True,
-        "note": "Final 30 percent is chronological holdout. Parameters are fixed ex ante. Regime labels are retrospective descriptions of completed OOS windows, not predictive signals. Per-market simulations are not a combined live portfolio. Markets are excluded unless they meet minimum coverage, candle count, hourly density, and maximum-gap thresholds; actual quality and rejection reasons are reported."
+        "note": "Final 30 percent is chronological holdout. Parameters are fixed ex ante. Regime labels are retrospective descriptions of completed OOS windows, not predictive signals. Per-market simulations are not a combined live portfolio. Drawdown includes adverse intrabar low marks on open positions and estimated liquidation costs. The buy-and-hold comparator uses fixed 50% exposure and is not risk-matched to the strategy. Markets are excluded unless they meet minimum coverage, candle count, hourly density, and maximum-gap thresholds; actual quality and rejection reasons are reported."
     }
     tmp = REPORT_FILE.with_suffix(".tmp")
     tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
