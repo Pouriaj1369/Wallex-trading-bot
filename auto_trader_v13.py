@@ -19,7 +19,10 @@ TIMEOUT = 12
 PAUSE = 0.12
 MIN_QUOTE_VOLUME_TMN = 1_000_000_000
 MAX_MARKETS = 20
-MIN_CANDLES = 3000
+MIN_CANDLES = 8000
+MIN_COVERAGE_DAYS = 350
+MIN_CANDLE_DENSITY = 0.95
+MAX_GAP_HOURS = 6
 TRAIN_FRACTION = 0.70
 BASE_FEE = 0.003
 BASE_SLIPPAGE = 0.002
@@ -362,20 +365,51 @@ def main():
     print("COST SCENARIOS:", len(COST_SCENARIOS))
     status_counts = {}
     valid = []
+    rejected_markets = {}
+    history_quality = {}
     for idx, symbol in enumerate(markets, 1):
         status, candles, error = fetch_ohlc(symbol)
         status_counts[status] = status_counts.get(status, 0) + 1
         if status != "OK" or len(candles) < MIN_CANDLES:
-            print(f"SKIP {symbol}: {status}; candles={len(candles)}; {error}")
+            reason = f"{status}; candles={len(candles)}; {error}"
+            rejected_markets[symbol] = reason
+            print(f"SKIP {symbol}: {reason}")
         else:
-            valid.append((symbol, candles))
-            coverage_days = (candles[-1]["t"] - candles[0]["t"]) / 86400
-            print("HISTORY", symbol, "candles=", len(candles), "coverage_days=", round(coverage_days, 1))
+            span_seconds = candles[-1]["t"] - candles[0]["t"]
+            coverage_days = span_seconds / 86400
+            expected_bars = max(1, int(span_seconds // 3600) + 1)
+            density = len(candles) / expected_bars
+            max_gap_hours = max(
+                ((candles[i]["t"] - candles[i - 1]["t"]) / 3600 for i in range(1, len(candles))),
+                default=0.0
+            )
+            quality = {
+                "candles": len(candles),
+                "coverage_days": round(coverage_days, 2),
+                "hourly_density_pct": round(density * 100, 2),
+                "max_gap_hours": round(max_gap_hours, 2)
+            }
+            history_quality[symbol] = quality
+            failures = []
+            if coverage_days < MIN_COVERAGE_DAYS:
+                failures.append(f"coverage<{MIN_COVERAGE_DAYS}d")
+            if density < MIN_CANDLE_DENSITY:
+                failures.append(f"density<{MIN_CANDLE_DENSITY:.0%}")
+            if max_gap_hours > MAX_GAP_HOURS:
+                failures.append(f"gap>{MAX_GAP_HOURS}h")
+            if failures:
+                reason = ", ".join(failures)
+                rejected_markets[symbol] = reason
+                print(f"SKIP {symbol}: {reason}; quality={json.dumps(quality, sort_keys=True)}")
+            else:
+                valid.append((symbol, candles))
+                print("HISTORY", symbol, "quality=", json.dumps(quality, sort_keys=True))
         if idx < len(markets):
             time.sleep(PAUSE)
 
     print("HISTORY STATUS:", json.dumps(status_counts, sort_keys=True))
     print("VALID MARKETS:", len(valid), "/", len(markets))
+    print("REJECTED MARKETS:", json.dumps(rejected_markets, sort_keys=True))
     if not valid:
         raise RuntimeError("No markets met the 365-day history requirement")
 
@@ -463,6 +497,14 @@ def main():
         "markets_selected": len(markets),
         "valid_markets": len(valid),
         "history_status_counts": status_counts,
+        "history_quality_thresholds": {
+            "minimum_coverage_days": MIN_COVERAGE_DAYS,
+            "minimum_candles": MIN_CANDLES,
+            "minimum_hourly_density_pct": MIN_CANDLE_DENSITY * 100,
+            "maximum_gap_hours": MAX_GAP_HOURS
+        },
+        "history_quality": history_quality,
+        "rejected_markets": rejected_markets,
         "actual_history_coverage_days": {
             symbol: round((candles[-1]["t"] - candles[0]["t"]) / 86400, 2)
             for symbol, candles in valid
@@ -480,7 +522,7 @@ def main():
         "real_trading": False,
         "withdrawals": False,
         "risk_lock": True,
-        "note": "Final 30 percent is chronological holdout. Parameters are fixed ex ante. Regime labels are retrospective descriptions of completed OOS windows, not predictive signals. Per-market simulations are not a combined live portfolio. If the exchange limits historical bars, actual coverage is reported and markets below 3000 candles are excluded."
+        "note": "Final 30 percent is chronological holdout. Parameters are fixed ex ante. Regime labels are retrospective descriptions of completed OOS windows, not predictive signals. Per-market simulations are not a combined live portfolio. Markets are excluded unless they meet minimum coverage, candle count, hourly density, and maximum-gap thresholds; actual quality and rejection reasons are reported."
     }
     tmp = REPORT_FILE.with_suffix(".tmp")
     tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
