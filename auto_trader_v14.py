@@ -52,7 +52,7 @@ CANDIDATES = [
 
 
 def request_json(url, timeout=TIMEOUT):
-    req = urllib.request.Request(url, headers={"User-Agent": "Wallex-AutoTrader-V13-Research", "Accept": "application/json", "Connection": "close"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Wallex-AutoTrader-V14-Research", "Accept": "application/json", "Connection": "close"})
     with urllib.request.urlopen(req, timeout=timeout) as response:
         return json.loads(response.read().decode("utf-8"))
 
@@ -498,6 +498,36 @@ def summarize(rows):
     }
 
 
+def trade_diagnostics(rows):
+    trades = [t for row in rows for t in row["result"]["trade_log"]]
+    reasons = {}
+    for trade in trades:
+        item = reasons.setdefault(trade["reason"], {"count": 0, "net_pnl_tmn": 0.0})
+        item["count"] += 1
+        item["net_pnl_tmn"] += trade["pnl"]
+    for item in reasons.values():
+        item["net_pnl_tmn"] = round(item["net_pnl_tmn"], 2)
+    wins = [t["pnl"] for t in trades if t["pnl"] > 0]
+    losses = [t["pnl"] for t in trades if t["pnl"] < 0]
+    holding_hours = [(t["exit_time"] - t["entry_time"]) / 3600 for t in trades]
+    return {
+        "exit_reasons": reasons,
+        "average_win_tmn": round(sum(wins) / len(wins), 2) if wins else 0.0,
+        "average_loss_tmn": round(sum(losses) / len(losses), 2) if losses else 0.0,
+        "average_holding_hours": round(sum(holding_hours) / len(holding_hours), 2) if holding_hours else 0.0,
+        "market_results": [
+            {
+                "symbol": row["symbol"],
+                "return_pct": round(row["oos"]["return_pct"], 3),
+                "max_drawdown_pct": round(row["oos"]["max_drawdown_pct"], 3),
+                "trades": row["oos"]["trades"],
+                "net_pnl_tmn": round(row["oos"]["net_pnl"], 2)
+            }
+            for row in rows
+        ]
+    }
+
+
 def regime_name(price_return_pct):
     # Ex-post descriptive label for a completed window, not a predictive signal.
     if price_return_pct >= 5:
@@ -677,6 +707,10 @@ def main():
                        "candidate_specific_exits": True},
         "benchmark": {"type": "BUY_AND_HOLD_FIXED_EXPOSURE", "fixed_exposure_pct": BENCHMARK_EXPOSURE * 100},
         "base_cost_summaries": summaries,
+        "base_cost_trade_diagnostics": {
+            name: trade_diagnostics(rows) for name, rows in base_results.items()
+        },
+        "evaluation_scope": "Independent per-market simulations with equal starting equity; not a synchronized multi-market portfolio.",
         "cost_sensitivity": cost_sensitivity,
         "qualification": qualification,
         "entries_enabled": False,
