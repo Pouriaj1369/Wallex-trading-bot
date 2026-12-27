@@ -28,7 +28,7 @@ jobs:
       - name: Compile V13
         run: python -m py_compile auto_trader_v13.py
       - name: Run V13 long-history research
-        run: python auto_trader_v13.py
+        run: python -u auto_trader_v13.py
       - name: Save V13 report
         run: |
           git config user.name "github-actions[bot]"
