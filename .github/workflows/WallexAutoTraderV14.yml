@@ -7,7 +7,7 @@ on:
       - "auto_trader_v14.py"
       - ".github/workflows/WallexAutoTraderV14.yml"
   schedule:
-    - cron: "47 3 * * *"
+    - cron: "48 3 * * *"
 
 permissions:
   contents: write
