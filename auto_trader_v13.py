@@ -1,4 +1,5 @@
 import json
+import math
 import time
 import urllib.request
 import urllib.error
@@ -251,6 +252,67 @@ def get_signal_series(candles, cfg):
         SIGNAL_CACHE[key] = build_signal_series(candles, cfg)
     return SIGNAL_CACHE[key]
 
+def update_position_drawdown(peak, max_dd, equity, qty, entry_fill, bar, fee, slippage,
+                              is_exit=False, exit_reason=None, exit_raw=None):
+    """Update conservative liquidation-value drawdown without marking after an exit."""
+    if is_exit:
+        exit_fill = exit_raw * (1 - slippage) * (1 - fee)
+        exit_equity = equity + qty * (exit_fill - entry_fill)
+        if exit_reason == "STOP":
+            # Once stopped, do not use the candle's later/extreme low to mark a closed position.
+            adverse_equity = exit_equity
+        else:
+            # For TARGET/TIME_EXIT, OHLC cannot reveal intrabar order; use the low conservatively.
+            low_liquidation = bar["l"] * (1 - slippage) * (1 - fee)
+            adverse_equity = equity + qty * (low_liquidation - entry_fill)
+        if peak > 0:
+            max_dd = max(max_dd, (peak - adverse_equity) / peak * 100)
+        return max(peak, exit_equity), max_dd
+
+    low_liquidation = bar["l"] * (1 - slippage) * (1 - fee)
+    close_liquidation = bar["c"] * (1 - slippage) * (1 - fee)
+    low_equity = equity + qty * (low_liquidation - entry_fill)
+    close_equity = equity + qty * (close_liquidation - entry_fill)
+    if peak > 0:
+        max_dd = max(max_dd, (peak - low_equity) / peak * 100)
+    return max(peak, close_equity), max_dd
+
+
+def run_self_tests():
+    # Deterministic equivalence test: optimized cached signals must match the reference logic.
+    candles = []
+    for i in range(240):
+        close = 100.0 + i * 0.05 + 3.0 * math.sin(i / 8.0) + 0.8 * math.sin(i / 2.0)
+        candles.append({"t": i * 3600, "o": close, "h": close * 1.002,
+                        "l": close * 0.998, "c": close})
+    for cfg in CANDIDATES:
+        cached = build_signal_series(candles, cfg)
+        for i in range(60, len(candles)):
+            if cached[i] != bool(make_signal(candles, i, cfg)):
+                raise AssertionError(f"Signal cache mismatch: {cfg['name']} at index {i}")
+
+    # A stop exit must not count a later extreme candle low after the position is closed.
+    peak, dd = update_position_drawdown(
+        100_000.0, 0.0, 100_000.0, 1000.0, 100.0,
+        {"o": 100.0, "h": 105.0, "l": 80.0, "c": 102.0},
+        0.0, 0.0, True, "STOP", 98.0
+    )
+    expected_exit_equity = 98_000.0
+    expected_dd = (100_000.0 - expected_exit_equity) / 100_000.0 * 100
+    if abs(dd - expected_dd) > 1e-9:
+        raise AssertionError("Stop-exit drawdown incorrectly used post-exit candle low")
+
+    # An open position must register the intrabar low against the prior peak before a new close peak.
+    _, dd = update_position_drawdown(
+        100_000.0, 0.0, 100_000.0, 1000.0, 100.0,
+        {"o": 100.0, "h": 112.0, "l": 90.0, "c": 110.0},
+        0.0, 0.0
+    )
+    if abs(dd - 10.0) > 1e-9:
+        raise AssertionError("Intrabar drawdown ordering test failed")
+    print("SELF-TESTS: PASS (signal equivalence, stop-exit marking, intrabar drawdown)", flush=True)
+
+
 def simulate(candles, start, end, cfg, fee, slippage):
     equity = START_EQUITY
     peak = equity
@@ -282,19 +344,16 @@ def simulate(candles, start, end, cfg, fee, slippage):
                 exit_bar, exit_raw, reason = j, target, "TARGET"
                 break
 
-        # Mark the open position to liquidation value on every bar.
-        # Use each bar's low for adverse excursion and close for the equity curve.
-        for j in range(entry_bar, exit_bar + 1):
-            bar = candles[j]
-            low_liquidation = bar["l"] * (1 - slippage) * (1 - fee)
-            close_liquidation = bar["c"] * (1 - slippage) * (1 - fee)
-            low_equity = equity + qty * (low_liquidation - entry_fill)
-            close_equity = equity + qty * (close_liquidation - entry_fill)
-            # Measure the intrabar adverse excursion against the peak known
-            # before this bar closes; never let the current close retroactively
-            # raise the peak used to measure the same bar's low.
-            max_dd = max(max_dd, (peak - low_equity) / peak * 100 if peak > 0 else 0.0)
-            peak = max(peak, close_equity)
+        # Mark only while the position is open. The exit candle is handled separately
+        # so a stop-out is not charged for a low that may have occurred after the exit.
+        for j in range(entry_bar, exit_bar):
+            peak, max_dd = update_position_drawdown(
+                peak, max_dd, equity, qty, entry_fill, candles[j], fee, slippage
+            )
+        peak, max_dd = update_position_drawdown(
+            peak, max_dd, equity, qty, entry_fill, candles[exit_bar], fee, slippage,
+            is_exit=True, exit_reason=reason, exit_raw=exit_raw
+        )
 
         exit_fill = exit_raw * (1 - slippage) * (1 - fee)
         pnl = qty * (exit_fill - entry_fill)
@@ -364,6 +423,7 @@ def regime_name(price_return_pct):
 
 
 def main():
+    run_self_tests()
     print("=" * 64)
     print("WALLEX AUTO TRADER V13")
     print("365-DAY HISTORY / REGIME / COST ROBUSTNESS RESEARCH ONLY")
