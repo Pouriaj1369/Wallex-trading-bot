@@ -2,10 +2,6 @@ name: Wallex V26 Regime Diagnostics
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/v26-trigger-once.txt'
 
 permissions:
   contents: read
