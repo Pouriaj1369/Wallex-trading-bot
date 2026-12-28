@@ -1,0 +1,42 @@
+name: Wallex Auto Trader V21 Breakout Retest Research
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "auto_trader_v21.py"
+      - ".github/workflows/WallexAutoTraderV21.yml"
+  schedule:
+    - cron: "38 4 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: wallex-v21-research
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile V21
+        run: python -m py_compile auto_trader_v21.py
+      - name: Run V21 research only
+        run: python -u auto_trader_v21.py
+      - name: Save V21 report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auto_trader_v21_report.json
+          git diff --cached --quiet || git commit -m "Update V21 research report"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
