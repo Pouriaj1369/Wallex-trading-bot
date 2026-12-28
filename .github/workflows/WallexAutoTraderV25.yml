@@ -4,8 +4,6 @@ on:
   push:
     paths:
       - "auto_trader_v24_report.json"
-      - "auto_trader_v25_gate.py"
-      - ".github/workflows/WallexAutoTraderV25.yml"
   schedule:
     - cron: "45 5 * * *"
 permissions:
