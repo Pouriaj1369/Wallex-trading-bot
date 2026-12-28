@@ -15,9 +15,12 @@ STATE_FILE = Path("auto_trader_v4_state.json")
 INITIAL_TMN = 1_500_000.0
 INITIAL_USDT = 0.00425
 
-MAX_ORDER_TMN = 250_000.0
-MAX_POSITIONS = 2
-MAX_DAILY_LOSS_TMN = 50_000.0
+# Keep V4 paper risk limits aligned with risk_config.json.
+MAX_ORDER_TMN = 100_000.0
+MAX_POSITIONS = 1
+MAX_DAILY_LOSS_TMN = 20_000.0
+TOTAL_DRAWDOWN_ENTRY_PAUSE_TMN = 45_000.0
+MAX_TOTAL_DRAWDOWN_TMN = 75_000.0
 
 STOP_LOSS = 0.015
 TAKE_PROFIT = 0.02
@@ -55,7 +58,8 @@ def new_state():
         "previous_prices": {},
         "scan_number": 0,
         "daily_date": today(),
-        "daily_start_tmn": INITIAL_TMN
+        "daily_start_tmn": INITIAL_TMN,
+        "risk_lock": False
     }
 
 
@@ -76,6 +80,7 @@ def load_state():
     state.setdefault("cooldowns", {})
     state.setdefault("previous_prices", {})
     state.setdefault("scan_number", 0)
+    state.setdefault("risk_lock", False)
 
     return state
 
@@ -280,6 +285,14 @@ def main():
 
     equity = equity_tmn(state, prices)
 
+    # Portfolio-level drawdown guard, independent of the daily loss limit.
+    total_drawdown = max(
+        0,
+        state["initial_tmn"] - equity
+    )
+    if total_drawdown >= MAX_TOTAL_DRAWDOWN_TMN:
+        state["risk_lock"] = True
+
     daily_loss = (
         state["daily_start_tmn"] - equity
     )
@@ -290,6 +303,8 @@ def main():
     print("POSITIONS:", len(state["positions"]))
     print("EQUITY:", round(equity, 2))
     print("DAILY LOSS:", round(daily_loss, 2))
+    print("TOTAL DRAWDOWN:", round(total_drawdown, 2))
+    print("RISK LOCK:", state["risk_lock"])
     print("COOLDOWNS:", state["cooldowns"])
 
     # فقط بازارهای تومانی با روند مثبت
@@ -339,7 +354,13 @@ def main():
         )
 
     # توقف خرید در صورت رسیدن به سقف زیان
-    if daily_loss >= MAX_DAILY_LOSS_TMN:
+    if state["risk_lock"]:
+        print("MAX TOTAL DRAWDOWN - RISK LOCKED; NO NEW ENTRIES")
+
+    elif total_drawdown >= TOTAL_DRAWDOWN_ENTRY_PAUSE_TMN:
+        print("TOTAL DRAWDOWN PAUSE - NO NEW ENTRIES")
+
+    elif daily_loss >= MAX_DAILY_LOSS_TMN:
         print("DAILY LOSS LIMIT - BUYING STOPPED")
 
     else:
@@ -369,6 +390,15 @@ def main():
                 0,
                 state["daily_start_tmn"] - current_equity
             )
+
+            current_total_drawdown = max(
+                0,
+                state["initial_tmn"] - current_equity
+            )
+
+            if current_total_drawdown >= TOTAL_DRAWDOWN_ENTRY_PAUSE_TMN:
+                print("TOTAL DRAWDOWN PAUSE - NO NEW ENTRIES")
+                break
 
             if current_loss >= MAX_DAILY_LOSS_TMN:
                 print("DAILY LOSS LIMIT - BUYING STOPPED")
