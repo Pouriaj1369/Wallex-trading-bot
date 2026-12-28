@@ -1,0 +1,52 @@
+name: Wallex V27 Regime Audit Research
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'auto_trader_v24.py'
+      - 'auto_trader_v26_diagnostics.py'
+      - 'auto_trader_v27_regime_audit.py'
+      - 'tests/**'
+      - '.github/workflows/AutoTraderV27RegimeAudit.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wallex-v27-regime-audit
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate syntax
+        run: python -m py_compile auto_trader_v24.py auto_trader_v26_diagnostics.py auto_trader_v27_regime_audit.py
+      - name: Run safety and research tests
+        run: python -m unittest discover -s tests -v
+      - name: Run V24 public-market research
+        run: python -u auto_trader_v24.py
+      - name: Run V26 diagnostics
+        run: python -u auto_trader_v26_diagnostics.py
+      - name: Run V27 regime audit
+        run: python -u auto_trader_v27_regime_audit.py
+      - name: Upload research reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wallex-v27-research-reports
+          path: |
+            auto_trader_v24_report.json
+            auto_trader_v26_diagnostics_report.json
+            auto_trader_v27_regime_audit_report.json
+          if-no-files-found: warn
+          retention-days: 30
