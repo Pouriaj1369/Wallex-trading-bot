@@ -1,0 +1,39 @@
+name: Wallex V23 Fail-Closed Strategy Qualification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "auto_trader_v23_gate.py"
+      - ".github/workflows/WallexAutoTraderV23.yml"
+  schedule:
+    - cron: "05 5 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: wallex-v23-qualification
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile V23 gate
+        run: python -m py_compile auto_trader_v23_gate.py
+      - name: Run fail-closed qualification
+        run: python -u auto_trader_v23_gate.py
+      - name: Save V23 report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auto_trader_v23_gate.py auto_trader_v23_gate_report.json
+          git diff --cached --quiet || git commit -m "Add V23 fail-closed qualification gate"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
