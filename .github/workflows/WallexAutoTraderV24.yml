@@ -1,0 +1,47 @@
+name: Wallex Auto Trader V24 Four Hour Research
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "auto_trader_v24.py"
+      - ".github/workflows/WallexAutoTraderV24.yml"
+  schedule:
+    - cron: "15 5 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: wallex-v24-four-hour-research
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile V24
+        run: python -m py_compile auto_trader_v24.py
+      - name: Run four-hour research only
+        run: python -u auto_trader_v24.py
+      - name: Save V24 report
+        if: always()
+        run: |
+          if [ ! -f auto_trader_v24_report.json ]; then
+            echo "No V24 report was produced; inspect research step logs."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auto_trader_v24_report.json
+          git diff --cached --quiet || git commit -m "Update V24 four-hour research report"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
