@@ -1,0 +1,51 @@
+name: Wallex Auto Trader V19 Expanded Universe and Regime Research
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "auto_trader_v19.py"
+      - ".github/workflows/WallexAutoTraderV19.yml"
+  schedule:
+    - cron: "18 4 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wallex-v19-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile V19
+        run: python -m py_compile auto_trader_v19.py
+      - name: Run V19 research only
+        run: python -u auto_trader_v19.py
+      - name: Save V19 report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auto_trader_v19_report.json
+          git diff --cached --quiet || git commit -m "Update V19 research report"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Failed to push V19 report after 3 attempts" >&2
+          exit 1
