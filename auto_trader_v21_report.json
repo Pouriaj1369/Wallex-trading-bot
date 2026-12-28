@@ -1,12 +1,12 @@
 {
   "version": 21,
-  "generated_utc": "2026-12-28T10:17:31.093388+00:00",
+  "generated_utc": "2026-12-28T10:30:41.730378+00:00",
   "lookback_days_requested": 365,
   "train_fraction": 0.7,
-  "markets_selected": 39,
+  "markets_selected": 40,
   "valid_markets": 26,
   "history_status_counts": {
-    "OK": 39
+    "OK": 40
   },
   "history_quality_thresholds": {
     "minimum_coverage_days": 350,
@@ -45,17 +45,17 @@
       "hourly_density_pct": 99.97,
       "max_gap_hours": 3.0
     },
-    "XAUTTMN": {
-      "candles": 8756,
-      "coverage_days": 364.92,
-      "hourly_density_pct": 99.97,
-      "max_gap_hours": 3.0
-    },
     "TRXTMN": {
       "candles": 8755,
       "coverage_days": 364.92,
       "hourly_density_pct": 99.95,
       "max_gap_hours": 4.0
+    },
+    "XAUTTMN": {
+      "candles": 8756,
+      "coverage_days": 364.92,
+      "hourly_density_pct": 99.97,
+      "max_gap_hours": 3.0
     },
     "BNBTMN": {
       "candles": 8755,
@@ -63,17 +63,17 @@
       "hourly_density_pct": 99.95,
       "max_gap_hours": 3.0
     },
-    "SOLTMN": {
-      "candles": 8755,
-      "coverage_days": 364.92,
-      "hourly_density_pct": 99.95,
-      "max_gap_hours": 4.0
-    },
     "ARBTMN": {
       "candles": 8754,
       "coverage_days": 364.92,
       "hourly_density_pct": 99.94,
       "max_gap_hours": 5.0
+    },
+    "SOLTMN": {
+      "candles": 8755,
+      "coverage_days": 364.92,
+      "hourly_density_pct": 99.95,
+      "max_gap_hours": 4.0
     },
     "ZECTMN": {
       "candles": 8755,
@@ -81,17 +81,17 @@
       "hourly_density_pct": 99.95,
       "max_gap_hours": 3.0
     },
-    "DOGETMN": {
-      "candles": 8755,
-      "coverage_days": 364.92,
-      "hourly_density_pct": 99.95,
-      "max_gap_hours": 4.0
-    },
     "BANKTMN": {
       "candles": 8741,
       "coverage_days": 364.92,
       "hourly_density_pct": 99.79,
       "max_gap_hours": 13.0
+    },
+    "DOGETMN": {
+      "candles": 8755,
+      "coverage_days": 364.92,
+      "hourly_density_pct": 99.95,
+      "max_gap_hours": 4.0
     },
     "SHIBTMN": {
       "candles": 8756,
@@ -123,13 +123,13 @@
       "hourly_density_pct": 99.92,
       "max_gap_hours": 6.0
     },
-    "ADATMN": {
+    "STMN": {
       "candles": 8755,
       "coverage_days": 364.92,
       "hourly_density_pct": 99.95,
       "max_gap_hours": 4.0
     },
-    "STMN": {
+    "ADATMN": {
       "candles": 8755,
       "coverage_days": 364.92,
       "hourly_density_pct": 99.95,
@@ -165,12 +165,6 @@
       "hourly_density_pct": 99.52,
       "max_gap_hours": 14.0
     },
-    "PAXGTMN": {
-      "candles": 8751,
-      "coverage_days": 364.92,
-      "hourly_density_pct": 99.91,
-      "max_gap_hours": 3.0
-    },
     "MOGTMN": {
       "candles": 8748,
       "coverage_days": 364.92,
@@ -182,6 +176,12 @@
       "coverage_days": 364.92,
       "hourly_density_pct": 99.93,
       "max_gap_hours": 4.0
+    },
+    "PAXGTMN": {
+      "candles": 8751,
+      "coverage_days": 364.92,
+      "hourly_density_pct": 99.91,
+      "max_gap_hours": 3.0
     },
     "UNITMN": {
       "candles": 8754,
@@ -207,17 +207,23 @@
       "hourly_density_pct": 99.93,
       "max_gap_hours": 6.0
     },
+    "MMTTMN": {
+      "candles": 8662,
+      "coverage_days": 364.92,
+      "hourly_density_pct": 98.89,
+      "max_gap_hours": 29.0
+    },
     "BCHTMN": {
       "candles": 8756,
       "coverage_days": 364.92,
       "hourly_density_pct": 99.97,
       "max_gap_hours": 3.0
     },
-    "MMTTMN": {
-      "candles": 8662,
+    "FLOKITMN": {
+      "candles": 8741,
       "coverage_days": 364.92,
-      "hourly_density_pct": 98.89,
-      "max_gap_hours": 29.0
+      "hourly_density_pct": 99.79,
+      "max_gap_hours": 8.0
     },
     "XTZTMN": {
       "candles": 8544,
@@ -244,6 +250,7 @@
     "CATITMN": "gap>6h",
     "SLVONTMN": "OK; candles=7866; ",
     "MMTTMN": "gap>6h",
+    "FLOKITMN": "gap>6h",
     "XTZTMN": "gap>6h",
     "AAVETMN": "gap>6h"
   },
@@ -253,23 +260,23 @@
     "ETHTMN": 364.92,
     "PEPETMN": 364.92,
     "XRPTMN": 364.92,
-    "XAUTTMN": 364.92,
     "TRXTMN": 364.92,
+    "XAUTTMN": 364.92,
     "BNBTMN": 364.92,
-    "SOLTMN": 364.92,
     "ARBTMN": 364.92,
+    "SOLTMN": 364.92,
     "ZECTMN": 364.92,
     "DOGETMN": 364.92,
     "SHIBTMN": 364.92,
     "DASHTMN": 364.92,
     "CAKETMN": 364.92,
-    "ADATMN": 364.92,
     "STMN": 364.92,
+    "ADATMN": 364.92,
     "NOTTMN": 364.92,
     "DOTTMN": 364.92,
-    "PAXGTMN": 364.92,
     "MOGTMN": 364.92,
     "HMSTRTMN": 364.92,
+    "PAXGTMN": 364.92,
     "UNITMN": 364.92,
     "LINKTMN": 364.92,
     "LTCTMN": 364.92,
@@ -2383,18 +2390,18 @@
           "net_pnl_tmn": -3011.63
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -4.864,
-          "max_drawdown_pct": 4.864,
-          "trades": 27,
-          "net_pnl_tmn": -4864.0
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -4.217,
           "max_drawdown_pct": 4.608,
           "trades": 26,
           "net_pnl_tmn": -4217.44
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -4.864,
+          "max_drawdown_pct": 4.864,
+          "trades": 27,
+          "net_pnl_tmn": -4864.0
         },
         {
           "symbol": "BNBTMN",
@@ -2404,18 +2411,18 @@
           "net_pnl_tmn": -2647.51
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -8.071,
-          "max_drawdown_pct": 9.165,
-          "trades": 35,
-          "net_pnl_tmn": -8071.29
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -7.473,
           "max_drawdown_pct": 9.235,
           "trades": 48,
           "net_pnl_tmn": -7473.38
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -8.071,
+          "max_drawdown_pct": 9.165,
+          "trades": 35,
+          "net_pnl_tmn": -8071.29
         },
         {
           "symbol": "ZECTMN",
@@ -2453,18 +2460,18 @@
           "net_pnl_tmn": -8648.14
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -6.7,
-          "max_drawdown_pct": 9.724,
-          "trades": 37,
-          "net_pnl_tmn": -6699.89
-        },
-        {
           "symbol": "STMN",
           "return_pct": -4.6,
           "max_drawdown_pct": 7.929,
           "trades": 44,
           "net_pnl_tmn": -4600.41
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -6.7,
+          "max_drawdown_pct": 9.724,
+          "trades": 37,
+          "net_pnl_tmn": -6699.89
         },
         {
           "symbol": "NOTTMN",
@@ -2481,13 +2488,6 @@
           "net_pnl_tmn": -12628.67
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -7.726,
-          "max_drawdown_pct": 7.894,
-          "trades": 28,
-          "net_pnl_tmn": -7726.27
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -12.12,
           "max_drawdown_pct": 13.188,
@@ -2500,6 +2500,13 @@
           "max_drawdown_pct": 6.171,
           "trades": 35,
           "net_pnl_tmn": -5039.32
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -7.726,
+          "max_drawdown_pct": 7.894,
+          "trades": 28,
+          "net_pnl_tmn": -7726.27
         },
         {
           "symbol": "UNITMN",
@@ -2616,18 +2623,18 @@
           "net_pnl_tmn": -2484.26
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -3.799,
-          "max_drawdown_pct": 4.314,
-          "trades": 22,
-          "net_pnl_tmn": -3799.27
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -3.219,
           "max_drawdown_pct": 3.62,
           "trades": 22,
           "net_pnl_tmn": -3219.03
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -3.799,
+          "max_drawdown_pct": 4.314,
+          "trades": 22,
+          "net_pnl_tmn": -3799.27
         },
         {
           "symbol": "BNBTMN",
@@ -2637,18 +2644,18 @@
           "net_pnl_tmn": -3910.54
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -3.253,
-          "max_drawdown_pct": 4.672,
-          "trades": 22,
-          "net_pnl_tmn": -3253.47
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -8.284,
           "max_drawdown_pct": 10.304,
           "trades": 39,
           "net_pnl_tmn": -8284.1
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -3.253,
+          "max_drawdown_pct": 4.672,
+          "trades": 22,
+          "net_pnl_tmn": -3253.47
         },
         {
           "symbol": "ZECTMN",
@@ -2686,18 +2693,18 @@
           "net_pnl_tmn": -4045.81
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -7.32,
-          "max_drawdown_pct": 8.198,
-          "trades": 27,
-          "net_pnl_tmn": -7320.04
-        },
-        {
           "symbol": "STMN",
           "return_pct": -5.97,
           "max_drawdown_pct": 7.467,
           "trades": 33,
           "net_pnl_tmn": -5969.68
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -7.32,
+          "max_drawdown_pct": 8.198,
+          "trades": 27,
+          "net_pnl_tmn": -7320.04
         },
         {
           "symbol": "NOTTMN",
@@ -2714,13 +2721,6 @@
           "net_pnl_tmn": -9342.12
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -7.377,
-          "max_drawdown_pct": 7.521,
-          "trades": 24,
-          "net_pnl_tmn": -7377.07
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -6.91,
           "max_drawdown_pct": 9.657,
@@ -2733,6 +2733,13 @@
           "max_drawdown_pct": 5.8,
           "trades": 25,
           "net_pnl_tmn": -4259.38
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -7.377,
+          "max_drawdown_pct": 7.521,
+          "trades": 24,
+          "net_pnl_tmn": -7377.07
         },
         {
           "symbol": "UNITMN",
@@ -2849,18 +2856,18 @@
           "net_pnl_tmn": 320.97
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -2.658,
-          "max_drawdown_pct": 2.909,
-          "trades": 23,
-          "net_pnl_tmn": -2658.26
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -3.421,
           "max_drawdown_pct": 3.667,
           "trades": 19,
           "net_pnl_tmn": -3420.82
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -2.658,
+          "max_drawdown_pct": 2.909,
+          "trades": 23,
+          "net_pnl_tmn": -2658.26
         },
         {
           "symbol": "BNBTMN",
@@ -2870,18 +2877,18 @@
           "net_pnl_tmn": -2682.65
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -1.323,
-          "max_drawdown_pct": 3.349,
-          "trades": 23,
-          "net_pnl_tmn": -1322.71
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -7.55,
           "max_drawdown_pct": 8.395,
           "trades": 28,
           "net_pnl_tmn": -7549.62
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -1.323,
+          "max_drawdown_pct": 3.349,
+          "trades": 23,
+          "net_pnl_tmn": -1322.71
         },
         {
           "symbol": "ZECTMN",
@@ -2919,18 +2926,18 @@
           "net_pnl_tmn": -6738.04
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -2.79,
-          "max_drawdown_pct": 4.946,
-          "trades": 27,
-          "net_pnl_tmn": -2789.91
-        },
-        {
           "symbol": "STMN",
           "return_pct": -0.085,
           "max_drawdown_pct": 5.17,
           "trades": 28,
           "net_pnl_tmn": -84.95
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -2.79,
+          "max_drawdown_pct": 4.946,
+          "trades": 27,
+          "net_pnl_tmn": -2789.91
         },
         {
           "symbol": "NOTTMN",
@@ -2947,13 +2954,6 @@
           "net_pnl_tmn": -8105.08
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -7.132,
-          "max_drawdown_pct": 7.322,
-          "trades": 25,
-          "net_pnl_tmn": -7132.3
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -1.703,
           "max_drawdown_pct": 3.08,
@@ -2966,6 +2966,13 @@
           "max_drawdown_pct": 3.338,
           "trades": 18,
           "net_pnl_tmn": -849.07
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -7.132,
+          "max_drawdown_pct": 7.322,
+          "trades": 25,
+          "net_pnl_tmn": -7132.3
         },
         {
           "symbol": "UNITMN",
@@ -3082,18 +3089,18 @@
           "net_pnl_tmn": -3192.48
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -1.841,
-          "max_drawdown_pct": 2.925,
-          "trades": 16,
-          "net_pnl_tmn": -1840.92
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -0.167,
           "max_drawdown_pct": 1.347,
           "trades": 14,
           "net_pnl_tmn": -167.09
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -1.841,
+          "max_drawdown_pct": 2.925,
+          "trades": 16,
+          "net_pnl_tmn": -1840.92
         },
         {
           "symbol": "BNBTMN",
@@ -3103,18 +3110,18 @@
           "net_pnl_tmn": -1043.92
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -0.929,
-          "max_drawdown_pct": 3.555,
-          "trades": 17,
-          "net_pnl_tmn": -929.14
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -7.784,
           "max_drawdown_pct": 8.15,
           "trades": 24,
           "net_pnl_tmn": -7783.93
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -0.929,
+          "max_drawdown_pct": 3.555,
+          "trades": 17,
+          "net_pnl_tmn": -929.14
         },
         {
           "symbol": "ZECTMN",
@@ -3152,18 +3159,18 @@
           "net_pnl_tmn": -5440.95
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -0.442,
-          "max_drawdown_pct": 2.275,
-          "trades": 18,
-          "net_pnl_tmn": -441.99
-        },
-        {
           "symbol": "STMN",
           "return_pct": -0.234,
           "max_drawdown_pct": 4.681,
           "trades": 23,
           "net_pnl_tmn": -234.46
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -0.442,
+          "max_drawdown_pct": 2.275,
+          "trades": 18,
+          "net_pnl_tmn": -441.99
         },
         {
           "symbol": "NOTTMN",
@@ -3180,13 +3187,6 @@
           "net_pnl_tmn": -8505.52
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -5.674,
-          "max_drawdown_pct": 5.801,
-          "trades": 20,
-          "net_pnl_tmn": -5673.76
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -1.77,
           "max_drawdown_pct": 2.92,
@@ -3199,6 +3199,13 @@
           "max_drawdown_pct": 4.163,
           "trades": 18,
           "net_pnl_tmn": -2429.79
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -5.674,
+          "max_drawdown_pct": 5.801,
+          "trades": 20,
+          "net_pnl_tmn": -5673.76
         },
         {
           "symbol": "UNITMN",
@@ -3315,18 +3322,18 @@
           "net_pnl_tmn": 265.49
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -2.289,
-          "max_drawdown_pct": 2.913,
-          "trades": 19,
-          "net_pnl_tmn": -2289.08
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -1.8,
           "max_drawdown_pct": 2.169,
           "trades": 14,
           "net_pnl_tmn": -1799.65
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -2.289,
+          "max_drawdown_pct": 2.913,
+          "trades": 19,
+          "net_pnl_tmn": -2289.08
         },
         {
           "symbol": "BNBTMN",
@@ -3336,18 +3343,18 @@
           "net_pnl_tmn": -1799.02
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -0.511,
-          "max_drawdown_pct": 3.091,
-          "trades": 18,
-          "net_pnl_tmn": -511.09
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -7.205,
           "max_drawdown_pct": 8.053,
           "trades": 27,
           "net_pnl_tmn": -7204.77
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -0.511,
+          "max_drawdown_pct": 3.091,
+          "trades": 18,
+          "net_pnl_tmn": -511.09
         },
         {
           "symbol": "ZECTMN",
@@ -3385,18 +3392,18 @@
           "net_pnl_tmn": -4155.78
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -2.324,
-          "max_drawdown_pct": 3.701,
-          "trades": 20,
-          "net_pnl_tmn": -2323.73
-        },
-        {
           "symbol": "STMN",
           "return_pct": 1.477,
           "max_drawdown_pct": 2.265,
           "trades": 21,
           "net_pnl_tmn": 1477.45
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -2.324,
+          "max_drawdown_pct": 3.701,
+          "trades": 20,
+          "net_pnl_tmn": -2323.73
         },
         {
           "symbol": "NOTTMN",
@@ -3413,13 +3420,6 @@
           "net_pnl_tmn": -9181.26
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -6.195,
-          "max_drawdown_pct": 6.341,
-          "trades": 21,
-          "net_pnl_tmn": -6195.44
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -0.261,
           "max_drawdown_pct": 2.527,
@@ -3432,6 +3432,13 @@
           "max_drawdown_pct": 3.343,
           "trades": 17,
           "net_pnl_tmn": -814.51
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -6.195,
+          "max_drawdown_pct": 6.341,
+          "trades": 21,
+          "net_pnl_tmn": -6195.44
         },
         {
           "symbol": "UNITMN",
@@ -3548,18 +3555,18 @@
           "net_pnl_tmn": -3361.99
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -0.851,
-          "max_drawdown_pct": 2.094,
-          "trades": 16,
-          "net_pnl_tmn": -850.89
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -0.673,
           "max_drawdown_pct": 1.462,
           "trades": 12,
           "net_pnl_tmn": -673.15
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -0.851,
+          "max_drawdown_pct": 2.094,
+          "trades": 16,
+          "net_pnl_tmn": -850.89
         },
         {
           "symbol": "BNBTMN",
@@ -3569,18 +3576,18 @@
           "net_pnl_tmn": -1538.7
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -4.548,
-          "max_drawdown_pct": 6.093,
-          "trades": 22,
-          "net_pnl_tmn": -4548.08
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -6.673,
           "max_drawdown_pct": 6.759,
           "trades": 19,
           "net_pnl_tmn": -6673.07
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -4.548,
+          "max_drawdown_pct": 6.093,
+          "trades": 22,
+          "net_pnl_tmn": -4548.08
         },
         {
           "symbol": "ZECTMN",
@@ -3618,18 +3625,18 @@
           "net_pnl_tmn": -5235.79
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": 0.429,
-          "max_drawdown_pct": 1.656,
-          "trades": 15,
-          "net_pnl_tmn": 428.97
-        },
-        {
           "symbol": "STMN",
           "return_pct": -0.844,
           "max_drawdown_pct": 4.068,
           "trades": 19,
           "net_pnl_tmn": -843.82
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": 0.429,
+          "max_drawdown_pct": 1.656,
+          "trades": 15,
+          "net_pnl_tmn": 428.97
         },
         {
           "symbol": "NOTTMN",
@@ -3646,13 +3653,6 @@
           "net_pnl_tmn": -5522.9
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -4.394,
-          "max_drawdown_pct": 4.912,
-          "trades": 17,
-          "net_pnl_tmn": -4394.36
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -1.882,
           "max_drawdown_pct": 2.953,
@@ -3665,6 +3665,13 @@
           "max_drawdown_pct": 3.645,
           "trades": 15,
           "net_pnl_tmn": -2115.57
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -4.394,
+          "max_drawdown_pct": 4.912,
+          "trades": 17,
+          "net_pnl_tmn": -4394.36
         },
         {
           "symbol": "UNITMN",
@@ -3781,18 +3788,18 @@
           "net_pnl_tmn": -1666.61
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": 0.101,
-          "max_drawdown_pct": 1.507,
-          "trades": 7,
-          "net_pnl_tmn": 101.38
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": 0.547,
           "max_drawdown_pct": 1.245,
           "trades": 10,
           "net_pnl_tmn": 546.52
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": 0.101,
+          "max_drawdown_pct": 1.507,
+          "trades": 7,
+          "net_pnl_tmn": 101.38
         },
         {
           "symbol": "BNBTMN",
@@ -3802,18 +3809,18 @@
           "net_pnl_tmn": 505.24
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -1.832,
-          "max_drawdown_pct": 2.92,
-          "trades": 10,
-          "net_pnl_tmn": -1832.38
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -3.824,
           "max_drawdown_pct": 4.168,
           "trades": 13,
           "net_pnl_tmn": -3823.61
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -1.832,
+          "max_drawdown_pct": 2.92,
+          "trades": 10,
+          "net_pnl_tmn": -1832.38
         },
         {
           "symbol": "ZECTMN",
@@ -3851,18 +3858,18 @@
           "net_pnl_tmn": -2095.53
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": 0.923,
-          "max_drawdown_pct": 1.534,
-          "trades": 6,
-          "net_pnl_tmn": 923.23
-        },
-        {
           "symbol": "STMN",
           "return_pct": -1.283,
           "max_drawdown_pct": 3.753,
           "trades": 15,
           "net_pnl_tmn": -1282.68
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": 0.923,
+          "max_drawdown_pct": 1.534,
+          "trades": 6,
+          "net_pnl_tmn": 923.23
         },
         {
           "symbol": "NOTTMN",
@@ -3879,13 +3886,6 @@
           "net_pnl_tmn": -5110.02
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -0.951,
-          "max_drawdown_pct": 1.462,
-          "trades": 5,
-          "net_pnl_tmn": -950.86
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -1.722,
           "max_drawdown_pct": 2.933,
@@ -3898,6 +3898,13 @@
           "max_drawdown_pct": 1.922,
           "trades": 10,
           "net_pnl_tmn": -860.33
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -0.951,
+          "max_drawdown_pct": 1.462,
+          "trades": 5,
+          "net_pnl_tmn": -950.86
         },
         {
           "symbol": "UNITMN",
@@ -4014,18 +4021,18 @@
           "net_pnl_tmn": -1971.68
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -0.719,
-          "max_drawdown_pct": 1.92,
-          "trades": 6,
-          "net_pnl_tmn": -719.3
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": 0.065,
           "max_drawdown_pct": 1.302,
           "trades": 10,
           "net_pnl_tmn": 64.94
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -0.719,
+          "max_drawdown_pct": 1.92,
+          "trades": 6,
+          "net_pnl_tmn": -719.3
         },
         {
           "symbol": "BNBTMN",
@@ -4035,18 +4042,18 @@
           "net_pnl_tmn": -1689.62
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -2.226,
-          "max_drawdown_pct": 3.043,
-          "trades": 10,
-          "net_pnl_tmn": -2226.3
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -3.364,
           "max_drawdown_pct": 4.568,
           "trades": 15,
           "net_pnl_tmn": -3363.97
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -2.226,
+          "max_drawdown_pct": 3.043,
+          "trades": 10,
+          "net_pnl_tmn": -2226.3
         },
         {
           "symbol": "ZECTMN",
@@ -4084,18 +4091,18 @@
           "net_pnl_tmn": -1042.14
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -0.108,
-          "max_drawdown_pct": 1.323,
-          "trades": 8,
-          "net_pnl_tmn": -107.9
-        },
-        {
           "symbol": "STMN",
           "return_pct": 2.86,
           "max_drawdown_pct": 2.392,
           "trades": 16,
           "net_pnl_tmn": 2860.36
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -0.108,
+          "max_drawdown_pct": 1.323,
+          "trades": 8,
+          "net_pnl_tmn": -107.9
         },
         {
           "symbol": "NOTTMN",
@@ -4112,13 +4119,6 @@
           "net_pnl_tmn": -5015.96
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -0.637,
-          "max_drawdown_pct": 1.097,
-          "trades": 5,
-          "net_pnl_tmn": -637.33
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -2.721,
           "max_drawdown_pct": 2.721,
@@ -4131,6 +4131,13 @@
           "max_drawdown_pct": 1.455,
           "trades": 10,
           "net_pnl_tmn": -212.9
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -0.637,
+          "max_drawdown_pct": 1.097,
+          "trades": 5,
+          "net_pnl_tmn": -637.33
         },
         {
           "symbol": "UNITMN",
@@ -4247,18 +4254,18 @@
           "net_pnl_tmn": -710.37
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -0.806,
-          "max_drawdown_pct": 1.556,
-          "trades": 17,
-          "net_pnl_tmn": -806.26
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -3.303,
           "max_drawdown_pct": 4.005,
           "trades": 24,
           "net_pnl_tmn": -3302.95
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -0.806,
+          "max_drawdown_pct": 1.556,
+          "trades": 17,
+          "net_pnl_tmn": -806.26
         },
         {
           "symbol": "BNBTMN",
@@ -4268,18 +4275,18 @@
           "net_pnl_tmn": -2083.03
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -7.304,
-          "max_drawdown_pct": 8.87,
-          "trades": 29,
-          "net_pnl_tmn": -7303.93
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -5.414,
           "max_drawdown_pct": 7.215,
           "trades": 32,
           "net_pnl_tmn": -5414.1
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -7.304,
+          "max_drawdown_pct": 8.87,
+          "trades": 29,
+          "net_pnl_tmn": -7303.93
         },
         {
           "symbol": "ZECTMN",
@@ -4317,18 +4324,18 @@
           "net_pnl_tmn": -4463.99
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -4.946,
-          "max_drawdown_pct": 7.416,
-          "trades": 31,
-          "net_pnl_tmn": -4946.35
-        },
-        {
           "symbol": "STMN",
           "return_pct": -6.032,
           "max_drawdown_pct": 9.207,
           "trades": 39,
           "net_pnl_tmn": -6032.3
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -4.946,
+          "max_drawdown_pct": 7.416,
+          "trades": 31,
+          "net_pnl_tmn": -4946.35
         },
         {
           "symbol": "NOTTMN",
@@ -4345,13 +4352,6 @@
           "net_pnl_tmn": -10697.0
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -5.513,
-          "max_drawdown_pct": 5.656,
-          "trades": 24,
-          "net_pnl_tmn": -5513.34
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -8.151,
           "max_drawdown_pct": 9.497,
@@ -4364,6 +4364,13 @@
           "max_drawdown_pct": 6.132,
           "trades": 28,
           "net_pnl_tmn": -5129.0
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -5.513,
+          "max_drawdown_pct": 5.656,
+          "trades": 24,
+          "net_pnl_tmn": -5513.34
         },
         {
           "symbol": "UNITMN",
@@ -4480,18 +4487,18 @@
           "net_pnl_tmn": -942.28
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -1.456,
-          "max_drawdown_pct": 2.368,
-          "trades": 13,
-          "net_pnl_tmn": -1455.65
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -2.359,
           "max_drawdown_pct": 3.0,
           "trades": 16,
           "net_pnl_tmn": -2359.41
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -1.456,
+          "max_drawdown_pct": 2.368,
+          "trades": 13,
+          "net_pnl_tmn": -1455.65
         },
         {
           "symbol": "BNBTMN",
@@ -4501,18 +4508,18 @@
           "net_pnl_tmn": -388.51
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -1.692,
-          "max_drawdown_pct": 4.397,
-          "trades": 14,
-          "net_pnl_tmn": -1691.91
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -3.639,
           "max_drawdown_pct": 5.603,
           "trades": 17,
           "net_pnl_tmn": -3638.75
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -1.692,
+          "max_drawdown_pct": 4.397,
+          "trades": 14,
+          "net_pnl_tmn": -1691.91
         },
         {
           "symbol": "ZECTMN",
@@ -4550,18 +4557,18 @@
           "net_pnl_tmn": -3312.31
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -7.282,
-          "max_drawdown_pct": 7.288,
-          "trades": 17,
-          "net_pnl_tmn": -7281.88
-        },
-        {
           "symbol": "STMN",
           "return_pct": -5.646,
           "max_drawdown_pct": 7.493,
           "trades": 25,
           "net_pnl_tmn": -5646.31
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -7.282,
+          "max_drawdown_pct": 7.288,
+          "trades": 17,
+          "net_pnl_tmn": -7281.88
         },
         {
           "symbol": "NOTTMN",
@@ -4578,13 +4585,6 @@
           "net_pnl_tmn": -8376.91
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -4.644,
-          "max_drawdown_pct": 4.833,
-          "trades": 17,
-          "net_pnl_tmn": -4644.33
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -4.958,
           "max_drawdown_pct": 7.611,
@@ -4597,6 +4597,13 @@
           "max_drawdown_pct": 3.842,
           "trades": 14,
           "net_pnl_tmn": -2788.74
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -4.644,
+          "max_drawdown_pct": 4.833,
+          "trades": 17,
+          "net_pnl_tmn": -4644.33
         },
         {
           "symbol": "UNITMN",
@@ -4713,18 +4720,18 @@
           "net_pnl_tmn": -3551.85
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -1.741,
-          "max_drawdown_pct": 2.576,
-          "trades": 16,
-          "net_pnl_tmn": -1740.5
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -2.169,
           "max_drawdown_pct": 2.512,
           "trades": 18,
           "net_pnl_tmn": -2168.68
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -1.741,
+          "max_drawdown_pct": 2.576,
+          "trades": 16,
+          "net_pnl_tmn": -1740.5
         },
         {
           "symbol": "BNBTMN",
@@ -4734,18 +4741,18 @@
           "net_pnl_tmn": -204.16
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": 0.486,
-          "max_drawdown_pct": 2.203,
-          "trades": 15,
-          "net_pnl_tmn": 486.27
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -8.245,
           "max_drawdown_pct": 8.437,
           "trades": 22,
           "net_pnl_tmn": -8245.2
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": 0.486,
+          "max_drawdown_pct": 2.203,
+          "trades": 15,
+          "net_pnl_tmn": 486.27
         },
         {
           "symbol": "ZECTMN",
@@ -4783,18 +4790,18 @@
           "net_pnl_tmn": -2761.67
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -3.197,
-          "max_drawdown_pct": 4.347,
-          "trades": 16,
-          "net_pnl_tmn": -3197.33
-        },
-        {
           "symbol": "STMN",
           "return_pct": -1.581,
           "max_drawdown_pct": 3.438,
           "trades": 24,
           "net_pnl_tmn": -1581.38
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -3.197,
+          "max_drawdown_pct": 4.347,
+          "trades": 16,
+          "net_pnl_tmn": -3197.33
         },
         {
           "symbol": "NOTTMN",
@@ -4811,13 +4818,6 @@
           "net_pnl_tmn": -7132.96
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -3.083,
-          "max_drawdown_pct": 4.076,
-          "trades": 15,
-          "net_pnl_tmn": -3082.64
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": 0.417,
           "max_drawdown_pct": 2.054,
@@ -4830,6 +4830,13 @@
           "max_drawdown_pct": 2.997,
           "trades": 13,
           "net_pnl_tmn": -498.52
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -3.083,
+          "max_drawdown_pct": 4.076,
+          "trades": 15,
+          "net_pnl_tmn": -3082.64
         },
         {
           "symbol": "UNITMN",
@@ -4946,18 +4953,18 @@
           "net_pnl_tmn": -1849.84
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -1.393,
-          "max_drawdown_pct": 2.008,
-          "trades": 18,
-          "net_pnl_tmn": -1393.45
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -3.628,
           "max_drawdown_pct": 3.873,
           "trades": 17,
           "net_pnl_tmn": -3627.81
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -1.393,
+          "max_drawdown_pct": 2.008,
+          "trades": 18,
+          "net_pnl_tmn": -1393.45
         },
         {
           "symbol": "BNBTMN",
@@ -4967,18 +4974,18 @@
           "net_pnl_tmn": -3071.77
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": 0.699,
-          "max_drawdown_pct": 2.076,
-          "trades": 14,
-          "net_pnl_tmn": 698.97
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -6.05,
           "max_drawdown_pct": 6.106,
           "trades": 17,
           "net_pnl_tmn": -6049.74
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": 0.699,
+          "max_drawdown_pct": 2.076,
+          "trades": 14,
+          "net_pnl_tmn": 698.97
         },
         {
           "symbol": "ZECTMN",
@@ -5016,18 +5023,18 @@
           "net_pnl_tmn": -3543.08
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -3.338,
-          "max_drawdown_pct": 5.174,
-          "trades": 18,
-          "net_pnl_tmn": -3338.04
-        },
-        {
           "symbol": "STMN",
           "return_pct": -0.47,
           "max_drawdown_pct": 2.956,
           "trades": 25,
           "net_pnl_tmn": -470.48
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -3.338,
+          "max_drawdown_pct": 5.174,
+          "trades": 18,
+          "net_pnl_tmn": -3338.04
         },
         {
           "symbol": "NOTTMN",
@@ -5044,13 +5051,6 @@
           "net_pnl_tmn": -6533.03
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -3.17,
-          "max_drawdown_pct": 3.347,
-          "trades": 14,
-          "net_pnl_tmn": -3169.51
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -0.624,
           "max_drawdown_pct": 2.023,
@@ -5063,6 +5063,13 @@
           "max_drawdown_pct": 2.482,
           "trades": 13,
           "net_pnl_tmn": -253.47
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -3.17,
+          "max_drawdown_pct": 3.347,
+          "trades": 14,
+          "net_pnl_tmn": -3169.51
         },
         {
           "symbol": "UNITMN",
@@ -5179,18 +5186,18 @@
           "net_pnl_tmn": -1172.47
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": 0.207,
-          "max_drawdown_pct": 1.227,
-          "trades": 6,
-          "net_pnl_tmn": 206.85
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -0.325,
           "max_drawdown_pct": 1.245,
           "trades": 9,
           "net_pnl_tmn": -325.16
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": 0.207,
+          "max_drawdown_pct": 1.227,
+          "trades": 6,
+          "net_pnl_tmn": 206.85
         },
         {
           "symbol": "BNBTMN",
@@ -5200,18 +5207,18 @@
           "net_pnl_tmn": 767.51
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -0.843,
-          "max_drawdown_pct": 1.942,
-          "trades": 8,
-          "net_pnl_tmn": -843.29
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -1.383,
           "max_drawdown_pct": 1.735,
           "trades": 8,
           "net_pnl_tmn": -1382.71
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -0.843,
+          "max_drawdown_pct": 1.942,
+          "trades": 8,
+          "net_pnl_tmn": -843.29
         },
         {
           "symbol": "ZECTMN",
@@ -5249,18 +5256,18 @@
           "net_pnl_tmn": -1139.77
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": 0.615,
-          "max_drawdown_pct": 1.51,
-          "trades": 4,
-          "net_pnl_tmn": 614.54
-        },
-        {
           "symbol": "STMN",
           "return_pct": 0.223,
           "max_drawdown_pct": 1.564,
           "trades": 10,
           "net_pnl_tmn": 223.06
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": 0.615,
+          "max_drawdown_pct": 1.51,
+          "trades": 4,
+          "net_pnl_tmn": 614.54
         },
         {
           "symbol": "NOTTMN",
@@ -5277,13 +5284,6 @@
           "net_pnl_tmn": -4574.04
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -0.84,
-          "max_drawdown_pct": 1.352,
-          "trades": 4,
-          "net_pnl_tmn": -839.98
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -1.581,
           "max_drawdown_pct": 2.067,
@@ -5296,6 +5296,13 @@
           "max_drawdown_pct": 1.174,
           "trades": 5,
           "net_pnl_tmn": -7.79
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -0.84,
+          "max_drawdown_pct": 1.352,
+          "trades": 4,
+          "net_pnl_tmn": -839.98
         },
         {
           "symbol": "UNITMN",
@@ -5412,18 +5419,18 @@
           "net_pnl_tmn": -1666.61
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": 0.101,
-          "max_drawdown_pct": 1.507,
-          "trades": 7,
-          "net_pnl_tmn": 101.38
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": 0.547,
           "max_drawdown_pct": 1.245,
           "trades": 10,
           "net_pnl_tmn": 546.52
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": 0.101,
+          "max_drawdown_pct": 1.507,
+          "trades": 7,
+          "net_pnl_tmn": 101.38
         },
         {
           "symbol": "BNBTMN",
@@ -5433,18 +5440,18 @@
           "net_pnl_tmn": 505.24
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -1.832,
-          "max_drawdown_pct": 2.92,
-          "trades": 10,
-          "net_pnl_tmn": -1832.38
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -3.824,
           "max_drawdown_pct": 4.168,
           "trades": 13,
           "net_pnl_tmn": -3823.61
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -1.832,
+          "max_drawdown_pct": 2.92,
+          "trades": 10,
+          "net_pnl_tmn": -1832.38
         },
         {
           "symbol": "ZECTMN",
@@ -5482,18 +5489,18 @@
           "net_pnl_tmn": -2054.87
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": 0.923,
-          "max_drawdown_pct": 1.534,
-          "trades": 6,
-          "net_pnl_tmn": 923.23
-        },
-        {
           "symbol": "STMN",
           "return_pct": -1.283,
           "max_drawdown_pct": 3.753,
           "trades": 15,
           "net_pnl_tmn": -1282.68
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": 0.923,
+          "max_drawdown_pct": 1.534,
+          "trades": 6,
+          "net_pnl_tmn": 923.23
         },
         {
           "symbol": "NOTTMN",
@@ -5510,13 +5517,6 @@
           "net_pnl_tmn": -4633.19
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -0.951,
-          "max_drawdown_pct": 1.462,
-          "trades": 5,
-          "net_pnl_tmn": -950.86
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -2.512,
           "max_drawdown_pct": 2.933,
@@ -5529,6 +5529,13 @@
           "max_drawdown_pct": 1.922,
           "trades": 10,
           "net_pnl_tmn": -860.33
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -0.951,
+          "max_drawdown_pct": 1.462,
+          "trades": 5,
+          "net_pnl_tmn": -950.86
         },
         {
           "symbol": "UNITMN",
@@ -5645,18 +5652,18 @@
           "net_pnl_tmn": -1382.25
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": 1.055,
-          "max_drawdown_pct": 0.844,
-          "trades": 4,
-          "net_pnl_tmn": 1055.02
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": 0.839,
           "max_drawdown_pct": 1.318,
           "trades": 5,
           "net_pnl_tmn": 838.87
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": 1.055,
+          "max_drawdown_pct": 0.844,
+          "trades": 4,
+          "net_pnl_tmn": 1055.02
         },
         {
           "symbol": "BNBTMN",
@@ -5666,18 +5673,18 @@
           "net_pnl_tmn": 739.89
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": 0.493,
-          "max_drawdown_pct": 0.736,
-          "trades": 2,
-          "net_pnl_tmn": 492.86
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -0.997,
           "max_drawdown_pct": 1.056,
           "trades": 2,
           "net_pnl_tmn": -997.5
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": 0.493,
+          "max_drawdown_pct": 0.736,
+          "trades": 2,
+          "net_pnl_tmn": 492.86
         },
         {
           "symbol": "ZECTMN",
@@ -5715,18 +5722,18 @@
           "net_pnl_tmn": -812.63
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -1.007,
-          "max_drawdown_pct": 2.707,
-          "trades": 5,
-          "net_pnl_tmn": -1007.01
-        },
-        {
           "symbol": "STMN",
           "return_pct": -0.019,
           "max_drawdown_pct": 1.436,
           "trades": 6,
           "net_pnl_tmn": -19.2
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -1.007,
+          "max_drawdown_pct": 2.707,
+          "trades": 5,
+          "net_pnl_tmn": -1007.01
         },
         {
           "symbol": "NOTTMN",
@@ -5743,13 +5750,6 @@
           "net_pnl_tmn": -2475.12
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": 0.0,
-          "max_drawdown_pct": 0.0,
-          "trades": 0,
-          "net_pnl_tmn": 0
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -2.071,
           "max_drawdown_pct": 2.101,
@@ -5762,6 +5762,13 @@
           "max_drawdown_pct": 0.521,
           "trades": 1,
           "net_pnl_tmn": 997.85
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": 0.0,
+          "max_drawdown_pct": 0.0,
+          "trades": 0,
+          "net_pnl_tmn": 0
         },
         {
           "symbol": "UNITMN",
@@ -5878,18 +5885,18 @@
           "net_pnl_tmn": -249.64
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -1.836,
-          "max_drawdown_pct": 2.054,
-          "trades": 7,
-          "net_pnl_tmn": -1835.51
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -2.197,
           "max_drawdown_pct": 2.769,
           "trades": 13,
           "net_pnl_tmn": -2197.39
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -1.836,
+          "max_drawdown_pct": 2.054,
+          "trades": 7,
+          "net_pnl_tmn": -1835.51
         },
         {
           "symbol": "BNBTMN",
@@ -5899,18 +5906,18 @@
           "net_pnl_tmn": -195.11
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -2.963,
-          "max_drawdown_pct": 3.022,
-          "trades": 6,
-          "net_pnl_tmn": -2962.75
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -1.343,
           "max_drawdown_pct": 1.934,
           "trades": 8,
           "net_pnl_tmn": -1343.08
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -2.963,
+          "max_drawdown_pct": 3.022,
+          "trades": 6,
+          "net_pnl_tmn": -2962.75
         },
         {
           "symbol": "ZECTMN",
@@ -5948,18 +5955,18 @@
           "net_pnl_tmn": -1333.31
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -3.617,
-          "max_drawdown_pct": 4.067,
-          "trades": 10,
-          "net_pnl_tmn": -3616.6
-        },
-        {
           "symbol": "STMN",
           "return_pct": -2.327,
           "max_drawdown_pct": 3.931,
           "trades": 10,
           "net_pnl_tmn": -2327.18
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -3.617,
+          "max_drawdown_pct": 4.067,
+          "trades": 10,
+          "net_pnl_tmn": -3616.6
         },
         {
           "symbol": "NOTTMN",
@@ -5976,13 +5983,6 @@
           "net_pnl_tmn": -4662.31
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -1.72,
-          "max_drawdown_pct": 1.912,
-          "trades": 8,
-          "net_pnl_tmn": -1720.36
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -1.613,
           "max_drawdown_pct": 3.228,
@@ -5995,6 +5995,13 @@
           "max_drawdown_pct": 3.987,
           "trades": 8,
           "net_pnl_tmn": -3981.74
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -1.72,
+          "max_drawdown_pct": 1.912,
+          "trades": 8,
+          "net_pnl_tmn": -1720.36
         },
         {
           "symbol": "UNITMN",
@@ -6111,18 +6118,18 @@
           "net_pnl_tmn": -2476.03
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": 0.421,
-          "max_drawdown_pct": 1.22,
-          "trades": 6,
-          "net_pnl_tmn": 420.97
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": 0.051,
           "max_drawdown_pct": 1.812,
           "trades": 6,
           "net_pnl_tmn": 51.45
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": 0.421,
+          "max_drawdown_pct": 1.22,
+          "trades": 6,
+          "net_pnl_tmn": 420.97
         },
         {
           "symbol": "BNBTMN",
@@ -6132,18 +6139,18 @@
           "net_pnl_tmn": 597.6
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": 0.266,
-          "max_drawdown_pct": 1.409,
-          "trades": 4,
-          "net_pnl_tmn": 265.77
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -0.65,
           "max_drawdown_pct": 0.998,
           "trades": 4,
           "net_pnl_tmn": -650.08
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": 0.266,
+          "max_drawdown_pct": 1.409,
+          "trades": 4,
+          "net_pnl_tmn": 265.77
         },
         {
           "symbol": "ZECTMN",
@@ -6181,18 +6188,18 @@
           "net_pnl_tmn": -853.36
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -0.65,
-          "max_drawdown_pct": 1.362,
-          "trades": 4,
-          "net_pnl_tmn": -650.08
-        },
-        {
           "symbol": "STMN",
           "return_pct": -1.315,
           "max_drawdown_pct": 1.593,
           "trades": 8,
           "net_pnl_tmn": -1315.22
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -0.65,
+          "max_drawdown_pct": 1.362,
+          "trades": 4,
+          "net_pnl_tmn": -650.08
         },
         {
           "symbol": "NOTTMN",
@@ -6209,13 +6216,6 @@
           "net_pnl_tmn": -2997.9
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -0.901,
-          "max_drawdown_pct": 1.145,
-          "trades": 2,
-          "net_pnl_tmn": -900.79
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -0.081,
           "max_drawdown_pct": 1.717,
@@ -6228,6 +6228,13 @@
           "max_drawdown_pct": 1.301,
           "trades": 3,
           "net_pnl_tmn": -150.83
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -0.901,
+          "max_drawdown_pct": 1.145,
+          "trades": 2,
+          "net_pnl_tmn": -900.79
         },
         {
           "symbol": "UNITMN",
@@ -6344,18 +6351,18 @@
           "net_pnl_tmn": -1382.25
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": 1.055,
-          "max_drawdown_pct": 0.844,
-          "trades": 4,
-          "net_pnl_tmn": 1055.02
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": 0.839,
           "max_drawdown_pct": 1.318,
           "trades": 5,
           "net_pnl_tmn": 838.87
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": 1.055,
+          "max_drawdown_pct": 0.844,
+          "trades": 4,
+          "net_pnl_tmn": 1055.02
         },
         {
           "symbol": "BNBTMN",
@@ -6365,18 +6372,18 @@
           "net_pnl_tmn": 739.89
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": 0.493,
-          "max_drawdown_pct": 0.736,
-          "trades": 2,
-          "net_pnl_tmn": 492.86
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -0.997,
           "max_drawdown_pct": 1.056,
           "trades": 2,
           "net_pnl_tmn": -997.5
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": 0.493,
+          "max_drawdown_pct": 0.736,
+          "trades": 2,
+          "net_pnl_tmn": 492.86
         },
         {
           "symbol": "ZECTMN",
@@ -6414,18 +6421,18 @@
           "net_pnl_tmn": -812.63
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -1.007,
-          "max_drawdown_pct": 2.707,
-          "trades": 5,
-          "net_pnl_tmn": -1007.01
-        },
-        {
           "symbol": "STMN",
           "return_pct": -0.019,
           "max_drawdown_pct": 1.436,
           "trades": 6,
           "net_pnl_tmn": -19.2
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -1.007,
+          "max_drawdown_pct": 2.707,
+          "trades": 5,
+          "net_pnl_tmn": -1007.01
         },
         {
           "symbol": "NOTTMN",
@@ -6442,13 +6449,6 @@
           "net_pnl_tmn": -2475.12
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": 0.0,
-          "max_drawdown_pct": 0.0,
-          "trades": 0,
-          "net_pnl_tmn": 0
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -2.071,
           "max_drawdown_pct": 2.101,
@@ -6461,6 +6461,13 @@
           "max_drawdown_pct": 0.521,
           "trades": 1,
           "net_pnl_tmn": 997.85
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": 0.0,
+          "max_drawdown_pct": 0.0,
+          "trades": 0,
+          "net_pnl_tmn": 0
         },
         {
           "symbol": "UNITMN",
@@ -6577,18 +6584,18 @@
           "net_pnl_tmn": -2365.96
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": 0.366,
-          "max_drawdown_pct": 1.267,
-          "trades": 6,
-          "net_pnl_tmn": 365.64
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -0.666,
           "max_drawdown_pct": 2.791,
           "trades": 8,
           "net_pnl_tmn": -666.16
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": 0.366,
+          "max_drawdown_pct": 1.267,
+          "trades": 6,
+          "net_pnl_tmn": 365.64
         },
         {
           "symbol": "BNBTMN",
@@ -6598,18 +6605,18 @@
           "net_pnl_tmn": 739.89
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": 0.398,
-          "max_drawdown_pct": 1.902,
-          "trades": 7,
-          "net_pnl_tmn": 397.95
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -0.51,
           "max_drawdown_pct": 1.254,
           "trades": 4,
           "net_pnl_tmn": -509.55
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": 0.398,
+          "max_drawdown_pct": 1.902,
+          "trades": 7,
+          "net_pnl_tmn": 397.95
         },
         {
           "symbol": "ZECTMN",
@@ -6647,18 +6654,18 @@
           "net_pnl_tmn": -1802.03
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -1.007,
-          "max_drawdown_pct": 2.707,
-          "trades": 5,
-          "net_pnl_tmn": -1007.01
-        },
-        {
           "symbol": "STMN",
           "return_pct": -1.036,
           "max_drawdown_pct": 1.593,
           "trades": 8,
           "net_pnl_tmn": -1035.86
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -1.007,
+          "max_drawdown_pct": 2.707,
+          "trades": 5,
+          "net_pnl_tmn": -1007.01
         },
         {
           "symbol": "NOTTMN",
@@ -6675,13 +6682,6 @@
           "net_pnl_tmn": -4445.67
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -0.997,
-          "max_drawdown_pct": 1.228,
-          "trades": 2,
-          "net_pnl_tmn": -997.5
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -0.289,
           "max_drawdown_pct": 1.717,
@@ -6694,6 +6694,13 @@
           "max_drawdown_pct": 0.521,
           "trades": 2,
           "net_pnl_tmn": 492.86
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -0.997,
+          "max_drawdown_pct": 1.228,
+          "trades": 2,
+          "net_pnl_tmn": -997.5
         },
         {
           "symbol": "UNITMN",
@@ -6810,18 +6817,18 @@
           "net_pnl_tmn": -2475.12
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": 1.197,
-          "max_drawdown_pct": 0.808,
-          "trades": 4,
-          "net_pnl_tmn": 1196.86
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": 0.871,
           "max_drawdown_pct": 1.372,
           "trades": 5,
           "net_pnl_tmn": 871.4
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": 1.197,
+          "max_drawdown_pct": 0.808,
+          "trades": 4,
+          "net_pnl_tmn": 1196.86
         },
         {
           "symbol": "BNBTMN",
@@ -6831,18 +6838,18 @@
           "net_pnl_tmn": 192.68
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": 0.493,
-          "max_drawdown_pct": 0.5,
-          "trades": 2,
-          "net_pnl_tmn": 492.51
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -0.997,
           "max_drawdown_pct": 0.997,
           "trades": 2,
           "net_pnl_tmn": -997.5
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": 0.493,
+          "max_drawdown_pct": 0.5,
+          "trades": 2,
+          "net_pnl_tmn": 492.51
         },
         {
           "symbol": "ZECTMN",
@@ -6880,18 +6887,18 @@
           "net_pnl_tmn": -3470.62
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": 0.483,
-          "max_drawdown_pct": 1.423,
-          "trades": 5,
-          "net_pnl_tmn": 482.5
-        },
-        {
           "symbol": "STMN",
           "return_pct": -1.995,
           "max_drawdown_pct": 2.777,
           "trades": 7,
           "net_pnl_tmn": -1994.81
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": 0.483,
+          "max_drawdown_pct": 1.423,
+          "trades": 5,
+          "net_pnl_tmn": 482.5
         },
         {
           "symbol": "NOTTMN",
@@ -6908,13 +6915,6 @@
           "net_pnl_tmn": -2475.12
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": 0.0,
-          "max_drawdown_pct": 0.0,
-          "trades": 0,
-          "net_pnl_tmn": 0
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -2.126,
           "max_drawdown_pct": 2.161,
@@ -6927,6 +6927,13 @@
           "max_drawdown_pct": 0.607,
           "trades": 1,
           "net_pnl_tmn": 997.49
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": 0.0,
+          "max_drawdown_pct": 0.0,
+          "trades": 0,
+          "net_pnl_tmn": 0
         },
         {
           "symbol": "UNITMN",
@@ -7043,18 +7050,18 @@
           "net_pnl_tmn": -1382.25
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": 1.055,
-          "max_drawdown_pct": 0.844,
-          "trades": 4,
-          "net_pnl_tmn": 1055.02
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": 0.839,
           "max_drawdown_pct": 1.318,
           "trades": 5,
           "net_pnl_tmn": 838.87
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": 1.055,
+          "max_drawdown_pct": 0.844,
+          "trades": 4,
+          "net_pnl_tmn": 1055.02
         },
         {
           "symbol": "BNBTMN",
@@ -7064,18 +7071,18 @@
           "net_pnl_tmn": 739.89
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": 0.493,
-          "max_drawdown_pct": 0.736,
-          "trades": 2,
-          "net_pnl_tmn": 492.86
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -0.5,
           "max_drawdown_pct": 0.54,
           "trades": 1,
           "net_pnl_tmn": -500.0
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": 0.493,
+          "max_drawdown_pct": 0.736,
+          "trades": 2,
+          "net_pnl_tmn": 492.86
         },
         {
           "symbol": "ZECTMN",
@@ -7113,18 +7120,18 @@
           "net_pnl_tmn": -812.63
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -1.007,
-          "max_drawdown_pct": 2.707,
-          "trades": 5,
-          "net_pnl_tmn": -1007.01
-        },
-        {
           "symbol": "STMN",
           "return_pct": -0.019,
           "max_drawdown_pct": 1.436,
           "trades": 6,
           "net_pnl_tmn": -19.2
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -1.007,
+          "max_drawdown_pct": 2.707,
+          "trades": 5,
+          "net_pnl_tmn": -1007.01
         },
         {
           "symbol": "NOTTMN",
@@ -7141,13 +7148,6 @@
           "net_pnl_tmn": -2475.12
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": 0.0,
-          "max_drawdown_pct": 0.0,
-          "trades": 0,
-          "net_pnl_tmn": 0
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -2.071,
           "max_drawdown_pct": 2.101,
@@ -7160,6 +7160,13 @@
           "max_drawdown_pct": 0.521,
           "trades": 1,
           "net_pnl_tmn": 997.85
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": 0.0,
+          "max_drawdown_pct": 0.0,
+          "trades": 0,
+          "net_pnl_tmn": 0
         },
         {
           "symbol": "UNITMN",
@@ -7276,18 +7283,18 @@
           "net_pnl_tmn": -2476.4
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -0.003,
-          "max_drawdown_pct": 1.328,
-          "trades": 6,
-          "net_pnl_tmn": -2.79
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -0.945,
           "max_drawdown_pct": 1.54,
           "trades": 8,
           "net_pnl_tmn": -944.51
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -0.003,
+          "max_drawdown_pct": 1.328,
+          "trades": 6,
+          "net_pnl_tmn": -2.79
         },
         {
           "symbol": "BNBTMN",
@@ -7297,18 +7304,18 @@
           "net_pnl_tmn": -1822.07
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -0.643,
-          "max_drawdown_pct": 1.947,
-          "trades": 7,
-          "net_pnl_tmn": -642.64
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -1.027,
           "max_drawdown_pct": 1.087,
           "trades": 4,
           "net_pnl_tmn": -1027.43
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -0.643,
+          "max_drawdown_pct": 1.947,
+          "trades": 7,
+          "net_pnl_tmn": -642.64
         },
         {
           "symbol": "ZECTMN",
@@ -7346,18 +7353,18 @@
           "net_pnl_tmn": -2146.73
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -0.446,
-          "max_drawdown_pct": 1.407,
-          "trades": 5,
-          "net_pnl_tmn": -446.08
-        },
-        {
           "symbol": "STMN",
           "return_pct": -0.609,
           "max_drawdown_pct": 1.579,
           "trades": 6,
           "net_pnl_tmn": -608.93
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -0.446,
+          "max_drawdown_pct": 1.407,
+          "trades": 5,
+          "net_pnl_tmn": -446.08
         },
         {
           "symbol": "NOTTMN",
@@ -7374,13 +7381,6 @@
           "net_pnl_tmn": -3756.06
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -0.589,
-          "max_drawdown_pct": 1.138,
-          "trades": 3,
-          "net_pnl_tmn": -588.5
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -1.47,
           "max_drawdown_pct": 2.218,
@@ -7393,6 +7393,13 @@
           "max_drawdown_pct": 1.405,
           "trades": 3,
           "net_pnl_tmn": -676.58
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -0.589,
+          "max_drawdown_pct": 1.138,
+          "trades": 3,
+          "net_pnl_tmn": -588.5
         },
         {
           "symbol": "UNITMN",
@@ -7509,18 +7516,18 @@
           "net_pnl_tmn": -3160.52
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -0.475,
-          "max_drawdown_pct": 1.696,
-          "trades": 7,
-          "net_pnl_tmn": -475.3
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -1.926,
           "max_drawdown_pct": 2.403,
           "trades": 11,
           "net_pnl_tmn": -1926.13
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -0.475,
+          "max_drawdown_pct": 1.696,
+          "trades": 7,
+          "net_pnl_tmn": -475.3
         },
         {
           "symbol": "BNBTMN",
@@ -7530,18 +7537,18 @@
           "net_pnl_tmn": 490.37
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -0.997,
-          "max_drawdown_pct": 1.887,
-          "trades": 8,
-          "net_pnl_tmn": -997.0
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -0.786,
           "max_drawdown_pct": 1.509,
           "trades": 7,
           "net_pnl_tmn": -785.95
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -0.997,
+          "max_drawdown_pct": 1.887,
+          "trades": 8,
+          "net_pnl_tmn": -997.0
         },
         {
           "symbol": "ZECTMN",
@@ -7579,18 +7586,18 @@
           "net_pnl_tmn": -2287.2
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": 0.541,
-          "max_drawdown_pct": 1.398,
-          "trades": 4,
-          "net_pnl_tmn": 540.91
-        },
-        {
           "symbol": "STMN",
           "return_pct": 0.915,
           "max_drawdown_pct": 1.567,
           "trades": 7,
           "net_pnl_tmn": 915.31
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": 0.541,
+          "max_drawdown_pct": 1.398,
+          "trades": 4,
+          "net_pnl_tmn": 540.91
         },
         {
           "symbol": "NOTTMN",
@@ -7607,13 +7614,6 @@
           "net_pnl_tmn": -3437.24
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -2.098,
-          "max_drawdown_pct": 2.098,
-          "trades": 4,
-          "net_pnl_tmn": -2098.44
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -0.228,
           "max_drawdown_pct": 2.279,
@@ -7626,6 +7626,13 @@
           "max_drawdown_pct": 2.019,
           "trades": 6,
           "net_pnl_tmn": -1806.82
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -2.098,
+          "max_drawdown_pct": 2.098,
+          "trades": 4,
+          "net_pnl_tmn": -2098.44
         },
         {
           "symbol": "UNITMN",
@@ -7742,18 +7749,18 @@
           "net_pnl_tmn": -2761.62
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": 0.294,
-          "max_drawdown_pct": 1.232,
-          "trades": 6,
-          "net_pnl_tmn": 294.14
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -2.654,
           "max_drawdown_pct": 2.825,
           "trades": 9,
           "net_pnl_tmn": -2654.02
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": 0.294,
+          "max_drawdown_pct": 1.232,
+          "trades": 6,
+          "net_pnl_tmn": 294.14
         },
         {
           "symbol": "BNBTMN",
@@ -7763,18 +7770,18 @@
           "net_pnl_tmn": -1986.55
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -1.834,
-          "max_drawdown_pct": 2.662,
-          "trades": 8,
-          "net_pnl_tmn": -1834.22
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -1.707,
           "max_drawdown_pct": 1.76,
           "trades": 5,
           "net_pnl_tmn": -1707.11
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -1.834,
+          "max_drawdown_pct": 2.662,
+          "trades": 8,
+          "net_pnl_tmn": -1834.22
         },
         {
           "symbol": "ZECTMN",
@@ -7812,18 +7819,18 @@
           "net_pnl_tmn": -2305.71
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -0.548,
-          "max_drawdown_pct": 1.355,
-          "trades": 5,
-          "net_pnl_tmn": -547.82
-        },
-        {
           "symbol": "STMN",
           "return_pct": 0.079,
           "max_drawdown_pct": 1.242,
           "trades": 7,
           "net_pnl_tmn": 79.27
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -0.548,
+          "max_drawdown_pct": 1.355,
+          "trades": 5,
+          "net_pnl_tmn": -547.82
         },
         {
           "symbol": "NOTTMN",
@@ -7840,13 +7847,6 @@
           "net_pnl_tmn": -2656.38
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -1.267,
-          "max_drawdown_pct": 1.267,
-          "trades": 3,
-          "net_pnl_tmn": -1267.42
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -2.466,
           "max_drawdown_pct": 2.899,
@@ -7859,6 +7859,13 @@
           "max_drawdown_pct": 0.846,
           "trades": 3,
           "net_pnl_tmn": -618.74
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -1.267,
+          "max_drawdown_pct": 1.267,
+          "trades": 3,
+          "net_pnl_tmn": -1267.42
         },
         {
           "symbol": "UNITMN",
@@ -7971,18 +7978,18 @@
           "net_pnl_tmn": -2987.03
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -0.519,
-          "max_drawdown_pct": 1.633,
-          "trades": 8,
-          "net_pnl_tmn": -519.28
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -1.003,
           "max_drawdown_pct": 1.319,
           "trades": 11,
           "net_pnl_tmn": -1002.8
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -0.519,
+          "max_drawdown_pct": 1.633,
+          "trades": 8,
+          "net_pnl_tmn": -519.28
         },
         {
           "symbol": "BNBTMN",
@@ -7992,18 +7999,18 @@
           "net_pnl_tmn": -2818.95
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -2.388,
-          "max_drawdown_pct": 2.904,
-          "trades": 9,
-          "net_pnl_tmn": -2388.02
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -1.742,
           "max_drawdown_pct": 1.812,
           "trades": 7,
           "net_pnl_tmn": -1741.65
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -2.388,
+          "max_drawdown_pct": 2.904,
+          "trades": 9,
+          "net_pnl_tmn": -2388.02
         },
         {
           "symbol": "ZECTMN",
@@ -8041,18 +8048,18 @@
           "net_pnl_tmn": -4208.69
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -0.079,
-          "max_drawdown_pct": 1.006,
-          "trades": 6,
-          "net_pnl_tmn": -79.11
-        },
-        {
           "symbol": "STMN",
           "return_pct": -0.016,
           "max_drawdown_pct": 1.156,
           "trades": 9,
           "net_pnl_tmn": -15.87
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -0.079,
+          "max_drawdown_pct": 1.006,
+          "trades": 6,
+          "net_pnl_tmn": -79.11
         },
         {
           "symbol": "NOTTMN",
@@ -8069,13 +8076,6 @@
           "net_pnl_tmn": -2461.4
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -1.476,
-          "max_drawdown_pct": 1.638,
-          "trades": 4,
-          "net_pnl_tmn": -1476.45
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -2.685,
           "max_drawdown_pct": 2.775,
@@ -8088,6 +8088,13 @@
           "max_drawdown_pct": 1.358,
           "trades": 6,
           "net_pnl_tmn": -1007.12
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -1.476,
+          "max_drawdown_pct": 1.638,
+          "trades": 4,
+          "net_pnl_tmn": -1476.45
         },
         {
           "symbol": "UNITMN",
@@ -8125,13 +8132,13 @@
           "count": 1,
           "net_pnl_tmn": 997.85
         },
-        "STOP": {
-          "count": 4,
-          "net_pnl_tmn": -1992.51
-        },
         "TIME_EXIT": {
           "count": 1,
           "net_pnl_tmn": -104.65
+        },
+        "STOP": {
+          "count": 4,
+          "net_pnl_tmn": -1992.51
         }
       },
       "entry_regime_diagnostics_lookback_30d": {
@@ -8204,18 +8211,18 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -1.493,
-          "max_drawdown_pct": 1.493,
-          "trades": 3,
-          "net_pnl_tmn": -1492.51
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -0.105,
           "max_drawdown_pct": 0.278,
           "trades": 1,
           "net_pnl_tmn": -104.65
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -1.493,
+          "max_drawdown_pct": 1.493,
+          "trades": 3,
+          "net_pnl_tmn": -1492.51
         },
         {
           "symbol": "BNBTMN",
@@ -8225,14 +8232,14 @@
           "net_pnl_tmn": -500.0
         },
         {
-          "symbol": "SOLTMN",
+          "symbol": "ARBTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "ARBTMN",
+          "symbol": "SOLTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -8274,14 +8281,14 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "ADATMN",
+          "symbol": "STMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "STMN",
+          "symbol": "ADATMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -8302,13 +8309,6 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": 0.0,
-          "max_drawdown_pct": 0.0,
-          "trades": 0,
-          "net_pnl_tmn": 0
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
@@ -8317,6 +8317,13 @@
         },
         {
           "symbol": "HMSTRTMN",
+          "return_pct": 0.0,
+          "max_drawdown_pct": 0.0,
+          "trades": 0,
+          "net_pnl_tmn": 0
+        },
+        {
+          "symbol": "PAXGTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -8424,14 +8431,14 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "XAUTTMN",
+          "symbol": "TRXTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "TRXTMN",
+          "symbol": "XAUTTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -8445,14 +8452,14 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "SOLTMN",
+          "symbol": "ARBTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "ARBTMN",
+          "symbol": "SOLTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -8494,14 +8501,14 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "ADATMN",
+          "symbol": "STMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "STMN",
+          "symbol": "ADATMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -8522,13 +8529,6 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": 0.0,
-          "max_drawdown_pct": 0.0,
-          "trades": 0,
-          "net_pnl_tmn": 0
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
@@ -8537,6 +8537,13 @@
         },
         {
           "symbol": "HMSTRTMN",
+          "return_pct": 0.0,
+          "max_drawdown_pct": 0.0,
+          "trades": 0,
+          "net_pnl_tmn": 0
+        },
+        {
+          "symbol": "PAXGTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -8657,18 +8664,18 @@
           "net_pnl_tmn": -1382.25
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": 0.105,
-          "max_drawdown_pct": 1.329,
-          "trades": 6,
-          "net_pnl_tmn": 104.74
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": 0.335,
           "max_drawdown_pct": 1.812,
           "trades": 6,
           "net_pnl_tmn": 334.68
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": 0.105,
+          "max_drawdown_pct": 1.329,
+          "trades": 6,
+          "net_pnl_tmn": 104.74
         },
         {
           "symbol": "BNBTMN",
@@ -8678,18 +8685,18 @@
           "net_pnl_tmn": 579.85
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": 0.902,
-          "max_drawdown_pct": 1.409,
-          "trades": 6,
-          "net_pnl_tmn": 902.46
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": 0.493,
           "max_drawdown_pct": 0.752,
           "trades": 2,
           "net_pnl_tmn": 492.86
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": 0.902,
+          "max_drawdown_pct": 1.409,
+          "trades": 6,
+          "net_pnl_tmn": 902.46
         },
         {
           "symbol": "ZECTMN",
@@ -8727,18 +8734,18 @@
           "net_pnl_tmn": -1308.57
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -0.51,
-          "max_drawdown_pct": 2.218,
-          "trades": 4,
-          "net_pnl_tmn": -509.55
-        },
-        {
           "symbol": "STMN",
           "return_pct": -1.026,
           "max_drawdown_pct": 1.26,
           "trades": 5,
           "net_pnl_tmn": -1026.36
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -0.51,
+          "max_drawdown_pct": 2.218,
+          "trades": 4,
+          "net_pnl_tmn": -509.55
         },
         {
           "symbol": "NOTTMN",
@@ -8755,13 +8762,6 @@
           "net_pnl_tmn": -3013.7
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -0.997,
-          "max_drawdown_pct": 1.228,
-          "trades": 2,
-          "net_pnl_tmn": -997.5
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -1.098,
           "max_drawdown_pct": 1.99,
@@ -8774,6 +8774,13 @@
           "max_drawdown_pct": 0.521,
           "trades": 2,
           "net_pnl_tmn": 492.86
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -0.997,
+          "max_drawdown_pct": 1.228,
+          "trades": 2,
+          "net_pnl_tmn": -997.5
         },
         {
           "symbol": "UNITMN",
@@ -8890,18 +8897,18 @@
           "net_pnl_tmn": -1875.34
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": 0.047,
-          "max_drawdown_pct": 1.329,
-          "trades": 6,
-          "net_pnl_tmn": 47.0
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -0.167,
           "max_drawdown_pct": 2.303,
           "trades": 7,
           "net_pnl_tmn": -166.99
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": 0.047,
+          "max_drawdown_pct": 1.329,
+          "trades": 6,
+          "net_pnl_tmn": 47.0
         },
         {
           "symbol": "BNBTMN",
@@ -8911,18 +8918,18 @@
           "net_pnl_tmn": 579.85
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": 0.902,
-          "max_drawdown_pct": 1.409,
-          "trades": 6,
-          "net_pnl_tmn": 902.46
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": 0.493,
           "max_drawdown_pct": 0.752,
           "trades": 2,
           "net_pnl_tmn": 492.86
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": 0.902,
+          "max_drawdown_pct": 1.409,
+          "trades": 6,
+          "net_pnl_tmn": 902.46
         },
         {
           "symbol": "ZECTMN",
@@ -8960,18 +8967,18 @@
           "net_pnl_tmn": -1308.57
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -0.51,
-          "max_drawdown_pct": 2.218,
-          "trades": 4,
-          "net_pnl_tmn": -509.55
-        },
-        {
           "symbol": "STMN",
           "return_pct": -0.039,
           "max_drawdown_pct": 1.212,
           "trades": 6,
           "net_pnl_tmn": -38.75
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -0.51,
+          "max_drawdown_pct": 2.218,
+          "trades": 4,
+          "net_pnl_tmn": -509.55
         },
         {
           "symbol": "NOTTMN",
@@ -8988,13 +8995,6 @@
           "net_pnl_tmn": -3498.63
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -0.997,
-          "max_drawdown_pct": 1.228,
-          "trades": 2,
-          "net_pnl_tmn": -997.5
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -1.098,
           "max_drawdown_pct": 1.99,
@@ -9007,6 +9007,13 @@
           "max_drawdown_pct": 0.521,
           "trades": 2,
           "net_pnl_tmn": 492.86
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -0.997,
+          "max_drawdown_pct": 1.228,
+          "trades": 2,
+          "net_pnl_tmn": -997.5
         },
         {
           "symbol": "UNITMN",
@@ -9044,13 +9051,13 @@
           "count": 1,
           "net_pnl_tmn": 997.85
         },
-        "STOP": {
-          "count": 5,
-          "net_pnl_tmn": -2490.01
-        },
         "TIME_EXIT": {
           "count": 2,
           "net_pnl_tmn": 56.06
+        },
+        "STOP": {
+          "count": 5,
+          "net_pnl_tmn": -2490.01
         }
       },
       "entry_regime_diagnostics_lookback_30d": {
@@ -9123,18 +9130,18 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -1.332,
-          "max_drawdown_pct": 1.718,
-          "trades": 4,
-          "net_pnl_tmn": -1331.8
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -0.105,
           "max_drawdown_pct": 0.278,
           "trades": 1,
           "net_pnl_tmn": -104.65
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -1.332,
+          "max_drawdown_pct": 1.718,
+          "trades": 4,
+          "net_pnl_tmn": -1331.8
         },
         {
           "symbol": "BNBTMN",
@@ -9144,14 +9151,14 @@
           "net_pnl_tmn": -997.5
         },
         {
-          "symbol": "SOLTMN",
+          "symbol": "ARBTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "ARBTMN",
+          "symbol": "SOLTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -9193,14 +9200,14 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "ADATMN",
+          "symbol": "STMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "STMN",
+          "symbol": "ADATMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -9221,13 +9228,6 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": 0.0,
-          "max_drawdown_pct": 0.0,
-          "trades": 0,
-          "net_pnl_tmn": 0
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
@@ -9236,6 +9236,13 @@
         },
         {
           "symbol": "HMSTRTMN",
+          "return_pct": 0.0,
+          "max_drawdown_pct": 0.0,
+          "trades": 0,
+          "net_pnl_tmn": 0
+        },
+        {
+          "symbol": "PAXGTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -9343,14 +9350,14 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "XAUTTMN",
+          "symbol": "TRXTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "TRXTMN",
+          "symbol": "XAUTTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -9364,14 +9371,14 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "SOLTMN",
+          "symbol": "ARBTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "ARBTMN",
+          "symbol": "SOLTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -9413,14 +9420,14 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "ADATMN",
+          "symbol": "STMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "STMN",
+          "symbol": "ADATMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -9441,13 +9448,6 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": 0.0,
-          "max_drawdown_pct": 0.0,
-          "trades": 0,
-          "net_pnl_tmn": 0
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
@@ -9456,6 +9456,13 @@
         },
         {
           "symbol": "HMSTRTMN",
+          "return_pct": 0.0,
+          "max_drawdown_pct": 0.0,
+          "trades": 0,
+          "net_pnl_tmn": 0
+        },
+        {
+          "symbol": "PAXGTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -9576,18 +9583,18 @@
           "net_pnl_tmn": 647.14
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -1.368,
-          "max_drawdown_pct": 2.931,
-          "trades": 11,
-          "net_pnl_tmn": -1368.5
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -3.188,
           "max_drawdown_pct": 3.408,
           "trades": 13,
           "net_pnl_tmn": -3188.31
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -1.368,
+          "max_drawdown_pct": 2.931,
+          "trades": 11,
+          "net_pnl_tmn": -1368.5
         },
         {
           "symbol": "BNBTMN",
@@ -9597,18 +9604,18 @@
           "net_pnl_tmn": -1107.07
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -0.623,
-          "max_drawdown_pct": 1.279,
-          "trades": 7,
-          "net_pnl_tmn": -623.17
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -4.102,
           "max_drawdown_pct": 4.496,
           "trades": 13,
           "net_pnl_tmn": -4102.24
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -0.623,
+          "max_drawdown_pct": 1.279,
+          "trades": 7,
+          "net_pnl_tmn": -623.17
         },
         {
           "symbol": "ZECTMN",
@@ -9646,18 +9653,18 @@
           "net_pnl_tmn": -2766.85
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -1.727,
-          "max_drawdown_pct": 1.887,
-          "trades": 7,
-          "net_pnl_tmn": -1727.23
-        },
-        {
           "symbol": "STMN",
           "return_pct": -2.492,
           "max_drawdown_pct": 3.03,
           "trades": 12,
           "net_pnl_tmn": -2492.15
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -1.727,
+          "max_drawdown_pct": 1.887,
+          "trades": 7,
+          "net_pnl_tmn": -1727.23
         },
         {
           "symbol": "NOTTMN",
@@ -9674,13 +9681,6 @@
           "net_pnl_tmn": -5263.97
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -1.899,
-          "max_drawdown_pct": 1.899,
-          "trades": 5,
-          "net_pnl_tmn": -1899.4
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -1.178,
           "max_drawdown_pct": 1.886,
@@ -9693,6 +9693,13 @@
           "max_drawdown_pct": 1.85,
           "trades": 6,
           "net_pnl_tmn": -1850.31
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -1.899,
+          "max_drawdown_pct": 1.899,
+          "trades": 5,
+          "net_pnl_tmn": -1899.4
         },
         {
           "symbol": "UNITMN",
@@ -9809,18 +9816,18 @@
           "net_pnl_tmn": 305.53
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -1.368,
-          "max_drawdown_pct": 2.931,
-          "trades": 11,
-          "net_pnl_tmn": -1368.5
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -2.565,
           "max_drawdown_pct": 2.786,
           "trades": 14,
           "net_pnl_tmn": -2564.62
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -1.368,
+          "max_drawdown_pct": 2.931,
+          "trades": 11,
+          "net_pnl_tmn": -1368.5
         },
         {
           "symbol": "BNBTMN",
@@ -9830,18 +9837,18 @@
           "net_pnl_tmn": -1554.92
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": 0.54,
-          "max_drawdown_pct": 1.043,
-          "trades": 7,
-          "net_pnl_tmn": 540.11
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -4.102,
           "max_drawdown_pct": 4.496,
           "trades": 13,
           "net_pnl_tmn": -4102.24
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": 0.54,
+          "max_drawdown_pct": 1.043,
+          "trades": 7,
+          "net_pnl_tmn": 540.11
         },
         {
           "symbol": "ZECTMN",
@@ -9879,18 +9886,18 @@
           "net_pnl_tmn": -3253.02
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -2.219,
-          "max_drawdown_pct": 2.377,
-          "trades": 8,
-          "net_pnl_tmn": -2218.6
-        },
-        {
           "symbol": "STMN",
           "return_pct": -2.492,
           "max_drawdown_pct": 3.03,
           "trades": 12,
           "net_pnl_tmn": -2492.15
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -2.219,
+          "max_drawdown_pct": 2.377,
+          "trades": 8,
+          "net_pnl_tmn": -2218.6
         },
         {
           "symbol": "NOTTMN",
@@ -9907,13 +9914,6 @@
           "net_pnl_tmn": -5263.97
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -2.39,
-          "max_drawdown_pct": 2.39,
-          "trades": 6,
-          "net_pnl_tmn": -2389.9
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -1.178,
           "max_drawdown_pct": 1.886,
@@ -9926,6 +9926,13 @@
           "max_drawdown_pct": 2.829,
           "trades": 8,
           "net_pnl_tmn": -2829.36
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -2.39,
+          "max_drawdown_pct": 2.39,
+          "trades": 6,
+          "net_pnl_tmn": -2389.9
         },
         {
           "symbol": "UNITMN",
@@ -10042,18 +10049,18 @@
           "net_pnl_tmn": -2556.74
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": 0.43,
-          "max_drawdown_pct": 1.751,
-          "trades": 8,
-          "net_pnl_tmn": 430.16
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": 0.917,
           "max_drawdown_pct": 1.085,
           "trades": 10,
           "net_pnl_tmn": 916.65
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": 0.43,
+          "max_drawdown_pct": 1.751,
+          "trades": 8,
+          "net_pnl_tmn": 430.16
         },
         {
           "symbol": "BNBTMN",
@@ -10063,18 +10070,18 @@
           "net_pnl_tmn": -12.78
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -1.584,
-          "max_drawdown_pct": 1.8,
-          "trades": 8,
-          "net_pnl_tmn": -1583.75
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -4.969,
           "max_drawdown_pct": 5.356,
           "trades": 15,
           "net_pnl_tmn": -4968.58
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -1.584,
+          "max_drawdown_pct": 1.8,
+          "trades": 8,
+          "net_pnl_tmn": -1583.75
         },
         {
           "symbol": "ZECTMN",
@@ -10112,18 +10119,18 @@
           "net_pnl_tmn": -1607.17
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -1.08,
-          "max_drawdown_pct": 2.14,
-          "trades": 7,
-          "net_pnl_tmn": -1080.35
-        },
-        {
           "symbol": "STMN",
           "return_pct": -0.874,
           "max_drawdown_pct": 2.713,
           "trades": 9,
           "net_pnl_tmn": -873.63
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -1.08,
+          "max_drawdown_pct": 2.14,
+          "trades": 7,
+          "net_pnl_tmn": -1080.35
         },
         {
           "symbol": "NOTTMN",
@@ -10140,13 +10147,6 @@
           "net_pnl_tmn": -5248.87
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -1.493,
-          "max_drawdown_pct": 1.905,
-          "trades": 3,
-          "net_pnl_tmn": -1492.51
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -1.217,
           "max_drawdown_pct": 1.683,
@@ -10159,6 +10159,13 @@
           "max_drawdown_pct": 3.024,
           "trades": 7,
           "net_pnl_tmn": -2333.13
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -1.493,
+          "max_drawdown_pct": 1.905,
+          "trades": 3,
+          "net_pnl_tmn": -1492.51
         },
         {
           "symbol": "UNITMN",
@@ -10275,18 +10282,18 @@
           "net_pnl_tmn": -2841.33
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": 0.409,
-          "max_drawdown_pct": 1.814,
-          "trades": 8,
-          "net_pnl_tmn": 408.99
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": 0.374,
           "max_drawdown_pct": 1.16,
           "trades": 12,
           "net_pnl_tmn": 374.34
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": 0.409,
+          "max_drawdown_pct": 1.814,
+          "trades": 8,
+          "net_pnl_tmn": 408.99
         },
         {
           "symbol": "BNBTMN",
@@ -10296,18 +10303,18 @@
           "net_pnl_tmn": -12.78
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -1.378,
-          "max_drawdown_pct": 1.8,
-          "trades": 10,
-          "net_pnl_tmn": -1378.07
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -5.444,
           "max_drawdown_pct": 5.444,
           "trades": 16,
           "net_pnl_tmn": -5443.74
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -1.378,
+          "max_drawdown_pct": 1.8,
+          "trades": 10,
+          "net_pnl_tmn": -1378.07
         },
         {
           "symbol": "ZECTMN",
@@ -10345,18 +10352,18 @@
           "net_pnl_tmn": -1607.17
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -2.067,
-          "max_drawdown_pct": 3.116,
-          "trades": 9,
-          "net_pnl_tmn": -2067.08
-        },
-        {
           "symbol": "STMN",
           "return_pct": -0.874,
           "max_drawdown_pct": 2.713,
           "trades": 9,
           "net_pnl_tmn": -873.63
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -2.067,
+          "max_drawdown_pct": 3.116,
+          "trades": 9,
+          "net_pnl_tmn": -2067.08
         },
         {
           "symbol": "NOTTMN",
@@ -10373,13 +10380,6 @@
           "net_pnl_tmn": -5248.87
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -2.144,
-          "max_drawdown_pct": 2.454,
-          "trades": 5,
-          "net_pnl_tmn": -2144.25
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": 0.839,
           "max_drawdown_pct": 1.333,
@@ -10392,6 +10392,13 @@
           "max_drawdown_pct": 2.852,
           "trades": 8,
           "net_pnl_tmn": -1637.21
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -2.144,
+          "max_drawdown_pct": 2.454,
+          "trades": 5,
+          "net_pnl_tmn": -2144.25
         },
         {
           "symbol": "UNITMN",
@@ -10429,13 +10436,13 @@
           "count": 2,
           "net_pnl_tmn": 0.0
         },
-        "STOP": {
-          "count": 3,
-          "net_pnl_tmn": -1492.51
-        },
         "TIME_EXIT": {
           "count": 1,
           "net_pnl_tmn": -104.65
+        },
+        "STOP": {
+          "count": 3,
+          "net_pnl_tmn": -1492.51
         }
       },
       "entry_regime_diagnostics_lookback_30d": {
@@ -10508,18 +10515,18 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -1.493,
-          "max_drawdown_pct": 1.493,
-          "trades": 3,
-          "net_pnl_tmn": -1492.51
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -0.105,
           "max_drawdown_pct": 0.278,
           "trades": 1,
           "net_pnl_tmn": -104.65
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -1.493,
+          "max_drawdown_pct": 1.493,
+          "trades": 3,
+          "net_pnl_tmn": -1492.51
         },
         {
           "symbol": "BNBTMN",
@@ -10529,14 +10536,14 @@
           "net_pnl_tmn": 0.0
         },
         {
-          "symbol": "SOLTMN",
+          "symbol": "ARBTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "ARBTMN",
+          "symbol": "SOLTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -10578,14 +10585,14 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "ADATMN",
+          "symbol": "STMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "STMN",
+          "symbol": "ADATMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -10606,13 +10613,6 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": 0.0,
-          "max_drawdown_pct": 0.0,
-          "trades": 0,
-          "net_pnl_tmn": 0
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
@@ -10621,6 +10621,13 @@
         },
         {
           "symbol": "HMSTRTMN",
+          "return_pct": 0.0,
+          "max_drawdown_pct": 0.0,
+          "trades": 0,
+          "net_pnl_tmn": 0
+        },
+        {
+          "symbol": "PAXGTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -10662,13 +10669,13 @@
           "count": 1,
           "net_pnl_tmn": 997.85
         },
-        "STOP": {
-          "count": 4,
-          "net_pnl_tmn": -1992.51
-        },
         "TIME_EXIT": {
           "count": 1,
           "net_pnl_tmn": -104.65
+        },
+        "STOP": {
+          "count": 4,
+          "net_pnl_tmn": -1992.51
         }
       },
       "entry_regime_diagnostics_lookback_30d": {
@@ -10741,18 +10748,18 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -1.493,
-          "max_drawdown_pct": 1.493,
-          "trades": 3,
-          "net_pnl_tmn": -1492.51
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": -0.105,
           "max_drawdown_pct": 0.278,
           "trades": 1,
           "net_pnl_tmn": -104.65
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -1.493,
+          "max_drawdown_pct": 1.493,
+          "trades": 3,
+          "net_pnl_tmn": -1492.51
         },
         {
           "symbol": "BNBTMN",
@@ -10762,14 +10769,14 @@
           "net_pnl_tmn": -500.0
         },
         {
-          "symbol": "SOLTMN",
+          "symbol": "ARBTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "ARBTMN",
+          "symbol": "SOLTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -10811,14 +10818,14 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "ADATMN",
+          "symbol": "STMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "STMN",
+          "symbol": "ADATMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -10839,13 +10846,6 @@
           "net_pnl_tmn": 0
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": 0.0,
-          "max_drawdown_pct": 0.0,
-          "trades": 0,
-          "net_pnl_tmn": 0
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
@@ -10854,6 +10854,13 @@
         },
         {
           "symbol": "HMSTRTMN",
+          "return_pct": 0.0,
+          "max_drawdown_pct": 0.0,
+          "trades": 0,
+          "net_pnl_tmn": 0
+        },
+        {
+          "symbol": "PAXGTMN",
           "return_pct": 0.0,
           "max_drawdown_pct": 0.0,
           "trades": 0,
@@ -10978,18 +10985,18 @@
           "net_pnl_tmn": -1072.57
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -1.493,
-          "max_drawdown_pct": 1.86,
-          "trades": 6,
-          "net_pnl_tmn": -1492.51
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": 0.335,
           "max_drawdown_pct": 1.812,
           "trades": 7,
           "net_pnl_tmn": 334.68
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -1.493,
+          "max_drawdown_pct": 1.86,
+          "trades": 6,
+          "net_pnl_tmn": -1492.51
         },
         {
           "symbol": "BNBTMN",
@@ -10999,18 +11006,18 @@
           "net_pnl_tmn": 492.86
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -0.51,
-          "max_drawdown_pct": 1.493,
-          "trades": 6,
-          "net_pnl_tmn": -509.55
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -0.518,
           "max_drawdown_pct": 0.862,
           "trades": 3,
           "net_pnl_tmn": -518.45
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -0.51,
+          "max_drawdown_pct": 1.493,
+          "trades": 6,
+          "net_pnl_tmn": -509.55
         },
         {
           "symbol": "ZECTMN",
@@ -11048,18 +11055,18 @@
           "net_pnl_tmn": -2126.34
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -1.818,
-          "max_drawdown_pct": 2.67,
-          "trades": 6,
-          "net_pnl_tmn": -1818.45
-        },
-        {
           "symbol": "STMN",
           "return_pct": 0.446,
           "max_drawdown_pct": 0.984,
           "trades": 7,
           "net_pnl_tmn": 445.75
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -1.818,
+          "max_drawdown_pct": 2.67,
+          "trades": 6,
+          "net_pnl_tmn": -1818.45
         },
         {
           "symbol": "NOTTMN",
@@ -11076,13 +11083,6 @@
           "net_pnl_tmn": -2120.55
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": 0.0,
-          "max_drawdown_pct": 0.402,
-          "trades": 2,
-          "net_pnl_tmn": 0.0
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -0.194,
           "max_drawdown_pct": 0.952,
@@ -11095,6 +11095,13 @@
           "max_drawdown_pct": 0.654,
           "trades": 3,
           "net_pnl_tmn": -500.0
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": 0.0,
+          "max_drawdown_pct": 0.402,
+          "trades": 2,
+          "net_pnl_tmn": 0.0
         },
         {
           "symbol": "UNITMN",
@@ -11215,18 +11222,18 @@
           "net_pnl_tmn": -1492.51
         },
         {
-          "symbol": "XAUTTMN",
-          "return_pct": -0.903,
-          "max_drawdown_pct": 1.786,
-          "trades": 6,
-          "net_pnl_tmn": -903.37
-        },
-        {
           "symbol": "TRXTMN",
           "return_pct": 0.335,
           "max_drawdown_pct": 1.812,
           "trades": 7,
           "net_pnl_tmn": 334.68
+        },
+        {
+          "symbol": "XAUTTMN",
+          "return_pct": -0.903,
+          "max_drawdown_pct": 1.786,
+          "trades": 6,
+          "net_pnl_tmn": -903.37
         },
         {
           "symbol": "BNBTMN",
@@ -11236,18 +11243,18 @@
           "net_pnl_tmn": -9.6
         },
         {
-          "symbol": "SOLTMN",
-          "return_pct": -0.51,
-          "max_drawdown_pct": 1.63,
-          "trades": 6,
-          "net_pnl_tmn": -509.55
-        },
-        {
           "symbol": "ARBTMN",
           "return_pct": -0.518,
           "max_drawdown_pct": 0.862,
           "trades": 3,
           "net_pnl_tmn": -518.45
+        },
+        {
+          "symbol": "SOLTMN",
+          "return_pct": -0.51,
+          "max_drawdown_pct": 1.63,
+          "trades": 6,
+          "net_pnl_tmn": -509.55
         },
         {
           "symbol": "ZECTMN",
@@ -11285,18 +11292,18 @@
           "net_pnl_tmn": -2207.15
         },
         {
-          "symbol": "ADATMN",
-          "return_pct": -0.5,
-          "max_drawdown_pct": 1.792,
-          "trades": 4,
-          "net_pnl_tmn": -500.0
-        },
-        {
           "symbol": "STMN",
           "return_pct": 0.446,
           "max_drawdown_pct": 0.984,
           "trades": 7,
           "net_pnl_tmn": 445.75
+        },
+        {
+          "symbol": "ADATMN",
+          "return_pct": -0.5,
+          "max_drawdown_pct": 1.792,
+          "trades": 4,
+          "net_pnl_tmn": -500.0
         },
         {
           "symbol": "NOTTMN",
@@ -11313,13 +11320,6 @@
           "net_pnl_tmn": -2001.02
         },
         {
-          "symbol": "PAXGTMN",
-          "return_pct": -0.05,
-          "max_drawdown_pct": 0.402,
-          "trades": 2,
-          "net_pnl_tmn": -50.44
-        },
-        {
           "symbol": "MOGTMN",
           "return_pct": -0.601,
           "max_drawdown_pct": 1.498,
@@ -11332,6 +11332,13 @@
           "max_drawdown_pct": 0.805,
           "trades": 3,
           "net_pnl_tmn": -500.0
+        },
+        {
+          "symbol": "PAXGTMN",
+          "return_pct": -0.05,
+          "max_drawdown_pct": 0.402,
+          "trades": 2,
+          "net_pnl_tmn": -50.44
         },
         {
           "symbol": "UNITMN",
@@ -13057,5 +13064,5 @@
   "real_trading": false,
   "withdrawals": false,
   "risk_lock": true,
-  "note": "V21 retains all V19 candidates unchanged and adds four pre-registered cost-aware break-even variants. Break-even activation uses only prior completed candle highs and adjusts the raw stop for modeled fees and slippage. Final 30 percent is chronological holdout. Parameters are fixed ex ante. Regime labels are retrospective descriptions of completed OOS windows, not predictive signals. Per-market simulations are not a combined live portfolio. Drawdown includes adverse intrabar low marks on open positions and estimated liquidation costs. The buy-and-hold comparator uses fixed 50% exposure and is not risk-matched to the strategy. Markets are excluded unless they meet minimum coverage, candle count, hourly density, and maximum-gap thresholds; actual quality and rejection reasons are reported."
+  "note": "V21 retains prior candidate families and adds pre-registered breakout-retest, entry-quality, ATR, and cost-aware break-even experiments. Candidate schemas are validated before research; unknown signal kinds fail fast rather than silently falling back to Donchian. Break-even activation uses only prior completed candle highs and adjusts the raw stop for modeled fees and slippage. Final 30 percent is chronological holdout. Parameters are fixed ex ante. Regime labels are retrospective descriptions of completed OOS windows, not predictive signals. Per-market simulations are not a combined live portfolio. Drawdown includes adverse intrabar low marks on open positions and estimated liquidation costs. The buy-and-hold comparator uses fixed 50% exposure and is not risk-matched to the strategy. Markets are excluded unless they meet minimum coverage, candle count, hourly density, and maximum-gap thresholds; actual quality and rejection reasons are reported."
 }
