@@ -1,9 +1,9 @@
 {
   "version": 25,
-  "generated_utc": "2026-12-28T15:17:19.146749+00:00",
+  "generated_utc": "2026-12-28T16:21:09.030239+00:00",
   "source_report": "auto_trader_v24_report.json",
   "status": "BLOCKED",
-  "candidate_count": 39,
+  "candidate_count": 43,
   "qualified_candidates": [],
   "rejected_candidates": {
     "PULLBACK_EMA_12_36_RSI_40_62": [
@@ -311,7 +311,6 @@
       "STRESS: profit factor missing/below threshold",
       "fold 1: fold profit factor missing/below threshold",
       "fold 1: fold return missing/not positive",
-      "fold 1: insufficient profitable markets",
       "fold 2: fold profit factor missing/below threshold",
       "fold 2: fold return missing/not positive",
       "fold 3: fold profit factor missing/below threshold",
@@ -548,7 +547,6 @@
       "fold 2: fold return missing/not positive",
       "fold 3: fold profit factor missing/below threshold",
       "fold 3: fold return missing/not positive",
-      "fold 3: insufficient profitable markets",
       "upstream qualification did not pass"
     ],
     "BREAKOUT_RETEST_30_8_TOL06": [
@@ -636,6 +634,69 @@
       "fold 2: fold return missing/not positive",
       "fold 3: fold profit factor missing/below threshold",
       "fold 3: fold return missing/not positive",
+      "upstream qualification did not pass"
+    ],
+    "MEANREV_BB20_2_RSI30_42_EMA200": [
+      "BASE: average return missing/not positive",
+      "BASE: profit factor missing/below threshold",
+      "MODERATE: average return missing/not positive",
+      "MODERATE: profit factor missing/below threshold",
+      "STRESS: average return missing/not positive",
+      "STRESS: profit factor missing/below threshold",
+      "fold 1: fold profit factor missing/below threshold",
+      "fold 1: fold return missing/not positive",
+      "fold 2: fold profit factor missing/below threshold",
+      "fold 2: fold return missing/not positive",
+      "fold 3: fold profit factor missing/below threshold",
+      "fold 3: fold return missing/not positive",
+      "upstream qualification did not pass"
+    ],
+    "MEANREV_BB20_18_RSI32_45_EMA200": [
+      "BASE: average return missing/not positive",
+      "BASE: profit factor missing/below threshold",
+      "MODERATE: average return missing/not positive",
+      "MODERATE: profit factor missing/below threshold",
+      "STRESS: average return missing/not positive",
+      "STRESS: profit factor missing/below threshold",
+      "fold 1: fold profit factor missing/below threshold",
+      "fold 1: fold return missing/not positive",
+      "fold 2: fold profit factor missing/below threshold",
+      "fold 2: fold return missing/not positive",
+      "fold 3: fold profit factor missing/below threshold",
+      "fold 3: fold return missing/not positive",
+      "upstream qualification did not pass"
+    ],
+    "MEANREV_BB30_2_RSI30_42_EMA200": [
+      "BASE: average return missing/not positive",
+      "BASE: profit factor missing/below threshold",
+      "MODERATE: average return missing/not positive",
+      "MODERATE: profit factor missing/below threshold",
+      "STRESS: average return missing/not positive",
+      "STRESS: profit factor missing/below threshold",
+      "fold 1: fold profit factor missing/below threshold",
+      "fold 1: fold return missing/not positive",
+      "fold 2: fold profit factor missing/below threshold",
+      "fold 2: fold return missing/not positive",
+      "fold 3: fold profit factor missing/below threshold",
+      "fold 3: fold return missing/not positive",
+      "upstream qualification did not pass"
+    ],
+    "MEANREV_BB20_2_RSI35_48_EMA200": [
+      "BASE: average return missing/not positive",
+      "BASE: profit factor missing/below threshold",
+      "MODERATE: average return missing/not positive",
+      "MODERATE: profit factor missing/below threshold",
+      "STRESS: average return missing/not positive",
+      "STRESS: profit factor missing/below threshold",
+      "fold 1: fold profit factor missing/below threshold",
+      "fold 1: fold return missing/not positive",
+      "fold 1: insufficient profitable markets",
+      "fold 2: fold profit factor missing/below threshold",
+      "fold 2: fold return missing/not positive",
+      "fold 2: insufficient profitable markets",
+      "fold 3: fold profit factor missing/below threshold",
+      "fold 3: fold return missing/not positive",
+      "fold 3: insufficient profitable markets",
       "upstream qualification did not pass"
     ]
   },
