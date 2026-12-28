@@ -1,0 +1,51 @@
+name: Wallex Auto Trader V16 Expanded Universe and Regime Research
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "auto_trader_v16.py"
+      - ".github/workflows/WallexAutoTraderV16.yml"
+  schedule:
+    - cron: "18 4 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wallex-v16-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile V16
+        run: python -m py_compile auto_trader_v16.py
+      - name: Run V16 research only
+        run: python -u auto_trader_v16.py
+      - name: Save V16 report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auto_trader_v16_report.json
+          git diff --cached --quiet || git commit -m "Update V16 research report"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Failed to push V16 report after 3 attempts" >&2
+          exit 1
