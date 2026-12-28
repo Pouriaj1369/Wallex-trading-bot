@@ -1,0 +1,41 @@
+name: Wallex V26 Regime Diagnostics
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wallex-v26-regime-diagnostics
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run V24 public-market research
+        run: python -u auto_trader_v24.py
+
+      - name: Run V26 regime diagnostics
+        run: python -u auto_trader_v26_diagnostics.py
+
+      - name: Upload research reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wallex-v26-research-reports
+          path: |
+            auto_trader_v24_report.json
+            auto_trader_v26_diagnostics_report.json
+          if-no-files-found: warn
+          retention-days: 30
