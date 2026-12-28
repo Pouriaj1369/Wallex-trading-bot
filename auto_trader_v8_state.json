@@ -509,19 +509,19 @@
     "ZECTMN": 72,
     "ETHTMN": 72
   },
-  "scan_number": 76,
+  "scan_number": 77,
   "risk_lock": true,
   "daily_date": "2026-12-28",
   "daily_start_tmn": 1435821.8601241214,
   "migration_note": "Migrated from V7; risk lock retained; entries disabled.",
   "last_candle_status_counts": {
-    "OK": 157
+    "OK": 159
   },
   "last_rejection_counts": {
-    "LOW_VOLUME": 125,
-    "24H_CHANGE_OUT_OF_RANGE": 146,
-    "HOURLY_TREND_NOT_CONFIRMED": 157,
-    "MOVE_FROM_LAST_HOURLY_CLOSE_OUT_OF_RANGE": 155
+    "LOW_VOLUME": 120,
+    "24H_CHANGE_OUT_OF_RANGE": 155,
+    "HOURLY_TREND_NOT_CONFIRMED": 156,
+    "MOVE_FROM_LAST_HOURLY_CLOSE_OUT_OF_RANGE": 156
   },
-  "last_scan_time": "2026-12-28T00:54:16.919391+00:00"
+  "last_scan_time": "2026-12-28T07:57:39.680987+00:00"
 }
