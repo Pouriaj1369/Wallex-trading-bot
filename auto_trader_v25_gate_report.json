@@ -1,0 +1,11 @@
+{
+  "version": 25,
+  "generated_utc": "2026-12-28T14:30:16.014328+00:00",
+  "status": "BLOCKED",
+  "reason": "Missing V22 research report",
+  "qualified_candidates": [],
+  "paper_orders": false,
+  "real_trading": false,
+  "withdrawals": false,
+  "risk_lock": true
+}
