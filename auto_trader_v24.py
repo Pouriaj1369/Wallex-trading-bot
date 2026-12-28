@@ -15,7 +15,8 @@ MARKETS_URL = "https://api.wallex.ir/v1/markets"
 HISTORY_URL = "https://api.wallex.ir/v1/udf/history"
 REPORT_FILE = Path("auto_trader_v24_report.json")
 LOOKBACK_DAYS = 365
-RESOLUTION = "240"
+RESOLUTION = "60"  # Fetch hourly candles; aggregate locally to 4h.
+RAW_BAR_SECONDS = 3600
 BAR_SECONDS = 4 * 3600
 TIMEOUT = 12
 PAUSE = 0.12
@@ -145,7 +146,7 @@ def fetch_ohlc(symbol):
     # Request overlapping chunks and merge by timestamp to build the full history.
     end_time = int(time.time())
     start_time = end_time - LOOKBACK_DAYS * 86400
-    chunk_seconds = 600 * BAR_SECONDS
+    chunk_seconds = 600 * RAW_BAR_SECONDS
     candles_by_time = {}
     errors = []
     cursor = start_time
@@ -169,7 +170,7 @@ def fetch_ohlc(symbol):
                     stamp, opn, high, low, close = values
                     stamp = int(stamp)
                     opn, high, low, close = map(float, (opn, high, low, close))
-                    if stamp + BAR_SECONDS > end_time or min(opn, high, low, close) <= 0:
+                    if stamp + RAW_BAR_SECONDS > end_time or min(opn, high, low, close) <= 0:
                         continue
                     if high < max(opn, close, low) or low > min(opn, close, high):
                         continue
@@ -185,9 +186,32 @@ def fetch_ohlc(symbol):
         if cursor < end_time:
             time.sleep(0.04)
 
-    candles = [candles_by_time[t] for t in sorted(candles_by_time)]
-    if not candles:
+    hourly = [candles_by_time[t] for t in sorted(candles_by_time)]
+    if not hourly:
         return "FETCH_ERROR", [], "; ".join(errors[:3])
+
+    # Aggregate completed UTC-aligned 1h candles into genuine 4h OHLC bars.
+    buckets = {}
+    for bar in hourly:
+        bucket = (bar["t"] // BAR_SECONDS) * BAR_SECONDS
+        buckets.setdefault(bucket, []).append(bar)
+    candles = []
+    for bucket in sorted(buckets):
+        group = sorted(buckets[bucket], key=lambda x: x["t"])
+        if len(group) != 4:
+            continue
+        if any(group[i]["t"] - group[i - 1]["t"] != RAW_BAR_SECONDS for i in range(1, 4)):
+            continue
+        candles.append({
+            "t": bucket,
+            "o": group[0]["o"],
+            "h": max(x["h"] for x in group),
+            "l": min(x["l"] for x in group),
+            "c": group[-1]["c"],
+        })
+    if not candles:
+        return "FETCH_ERROR", [], "No complete 4-hour bars after aggregation; " + "; ".join(errors[:3])
+    print(f"HISTORY AGGREGATED {symbol}: hourly={len(hourly)}; four_hour={len(candles)}", flush=True)
     return "OK", candles, ("; ".join(errors[:3]) if errors else "")
 
 
