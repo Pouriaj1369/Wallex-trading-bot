@@ -1,4 +1,5 @@
 name: Wallex Auto Trader V24 Four Hour Research
+# V25 qualification is triggered automatically after this research workflow completes.
 on:
   workflow_dispatch:
   push:
