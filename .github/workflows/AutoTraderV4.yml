@@ -2,6 +2,11 @@ name: Wallex Auto Trader V4 Paper
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "auto_trader_v4.py"
+      - "risk_config.json"
+      - ".github/workflows/AutoTraderV4.yml"
   schedule:
     - cron: "*/15 * * * *"
 
