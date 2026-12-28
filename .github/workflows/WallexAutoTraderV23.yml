@@ -32,8 +32,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add auto_trader_v23_gate.py auto_trader_v23_gate_report.json
-          git diff --cached --quiet || git commit -m "Add V23 fail-closed qualification gate"
+          git add auto_trader_v23_gate.py
+          if [ -f auto_trader_v23_gate_report.json ]; then
+            git add auto_trader_v23_gate_report.json
+          fi
+          git diff --cached --quiet || git commit -m "Fix V23 fail-closed qualification gate"
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
