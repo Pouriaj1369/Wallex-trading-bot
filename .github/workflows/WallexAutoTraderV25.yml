@@ -4,6 +4,10 @@ on:
   push:
     paths:
       - "auto_trader_v24_report.json"
+  workflow_run:
+    workflows: ["Wallex Auto Trader V24 Four Hour Research"]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: "45 5 * * *"
 permissions:
