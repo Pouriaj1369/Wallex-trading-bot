@@ -95,7 +95,13 @@ CANDIDATES = [
     {"name": "DONCHIAN_DI_CLOSE70_BE075R", "kind": "donchian", "window": 40, "rsi_low": 50, "rsi_high": 72, "trend": True, "rising_trend": True, "long_trend": True, "adx_min": 25, "directional": True, "stop_loss": 0.025, "take_profit": 0.08, "max_hold_bars": 120, "min_close_location": 0.70, "max_ema_distance_pct": 1.5, "break_even_r": 0.75},
     {"name": "DONCHIAN_DI_CLOSE70_BE100R", "kind": "donchian", "window": 40, "rsi_low": 50, "rsi_high": 72, "trend": True, "rising_trend": True, "long_trend": True, "adx_min": 25, "directional": True, "stop_loss": 0.025, "take_profit": 0.08, "max_hold_bars": 120, "min_close_location": 0.70, "max_ema_distance_pct": 1.5, "break_even_r": 1.0},
     {"name": "MOMENTUM_DI_SLOPE015_BE075R", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 72, "trend": True, "rising_trend": True, "long_trend": True, "adx_min": 25, "directional": True, "stop_loss": 0.025, "take_profit": 0.08, "max_hold_bars": 120, "min_close_location": 0.65, "min_trend_slope_pct": 0.15, "break_even_r": 0.75},
-    {"name": "MOMENTUM_DI_SLOPE015_BE100R", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 72, "trend": True, "rising_trend": True, "long_trend": True, "adx_min": 25, "directional": True, "stop_loss": 0.025, "take_profit": 0.08, "max_hold_bars": 120, "min_close_location": 0.65, "min_trend_slope_pct": 0.15, "break_even_r": 1.0}
+    {"name": "MOMENTUM_DI_SLOPE015_BE100R", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 72, "trend": True, "rising_trend": True, "long_trend": True, "adx_min": 25, "directional": True, "stop_loss": 0.025, "take_profit": 0.08, "max_hold_bars": 120, "min_close_location": 0.65, "min_trend_slope_pct": 0.15, "break_even_r": 1.0},
+    # V24 exploratory mean-reversion family: buy a confirmed reclaim of the lower Bollinger band
+    # only while the long-term regime remains bullish; exit on recovery above EMA20.
+    {"name": "MEANREV_BB20_2_RSI30_42_EMA200", "kind": "mean_reversion", "band_period": 20, "band_std": 2.0, "rsi_low": 30, "rsi_high": 42, "long_trend": True, "stop_loss": 0.025, "take_profit": None, "exit_above_ema": 20, "max_hold_bars": 48},
+    {"name": "MEANREV_BB20_18_RSI32_45_EMA200", "kind": "mean_reversion", "band_period": 20, "band_std": 1.8, "rsi_low": 32, "rsi_high": 45, "long_trend": True, "stop_loss": 0.025, "take_profit": None, "exit_above_ema": 20, "max_hold_bars": 48},
+    {"name": "MEANREV_BB30_2_RSI30_42_EMA200", "kind": "mean_reversion", "band_period": 30, "band_std": 2.0, "rsi_low": 30, "rsi_high": 42, "long_trend": True, "stop_loss": 0.03, "take_profit": None, "exit_above_ema": 20, "max_hold_bars": 60},
+    {"name": "MEANREV_BB20_2_RSI35_48_EMA200", "kind": "mean_reversion", "band_period": 20, "band_std": 2.0, "rsi_low": 35, "rsi_high": 48, "long_trend": True, "stop_loss": 0.02, "take_profit": None, "exit_above_ema": 20, "max_hold_bars": 36}
 ]
 
 
@@ -365,6 +371,17 @@ def breakout_retest_signal(candles, i, cfg):
             and bar["c"] >= level and bar["c"] > bar["o"])
 
 
+def bollinger_lower_series(values, period=20, deviations=2.0):
+    """Population-standard-deviation lower Bollinger band, using completed closes only."""
+    out = [None] * len(values)
+    for i in range(period - 1, len(values)):
+        window = values[i - period + 1:i + 1]
+        mean = sum(window) / period
+        variance = sum((x - mean) ** 2 for x in window) / period
+        out[i] = mean - deviations * math.sqrt(variance)
+    return out
+
+
 def make_signal(candles, i, cfg):
     closes = [x["c"] for x in candles[:i + 1]]
     if len(closes) < max(60, cfg.get("window", 0) + 2):
@@ -399,6 +416,12 @@ def make_signal(candles, i, cfg):
         return False
     if cfg["kind"] == "breakout_retest":
         return breakout_retest_signal(candles, i, cfg)
+    if cfg["kind"] == "mean_reversion":
+        bands = bollinger_lower_series(closes, cfg["band_period"], cfg["band_std"])
+        return (i > 0 and bands[i - 1] is not None and bands[i] is not None
+                and candles[i - 1]["c"] <= bands[i - 1]
+                and candles[i]["c"] > bands[i]
+                and candles[i]["c"] > candles[i]["o"])
     if cfg["kind"] in ("ema", "pullback", "momentum"):
         fast, slow = ema(closes, cfg["fast"]), ema(closes, cfg["slow"])
         prev_fast, prev_slow = ema(closes[:-1], cfg["fast"]), ema(closes[:-1], cfg["slow"])
@@ -460,6 +483,8 @@ def build_signal_series(candles, cfg):
         fast, slow = ema_series(closes, cfg["fast"]), ema_series(closes, cfg["slow"])
     else:
         fast = slow = None
+    bands = (bollinger_lower_series(closes, cfg["band_period"], cfg["band_std"])
+             if cfg["kind"] == "mean_reversion" else None)
     signals = [False] * len(candles)
     for i in range(60, len(candles)):
         r = strength[i]
@@ -485,7 +510,11 @@ def build_signal_series(candles, cfg):
                                   trend[i] if trend is not None else None,
                                   prior_trend_value):
             continue
-        if cfg["kind"] == "ema":
+        if cfg["kind"] == "mean_reversion":
+            signals[i] = (i > 0 and bands[i - 1] is not None and bands[i] is not None
+                          and closes[i - 1] <= bands[i - 1]
+                          and closes[i] > bands[i] and candles[i]["c"] > candles[i]["o"])
+        elif cfg["kind"] == "ema":
             if fast[i] is not None and slow[i] is not None and fast[i - 1] is not None and slow[i - 1] is not None:
                 signals[i] = fast[i - 1] <= slow[i - 1] and fast[i] > slow[i]
         elif cfg["kind"] == "pullback":
@@ -533,7 +562,7 @@ def update_position_drawdown(peak, max_dd, equity, qty, entry_fill, bar, fee, sl
     return max(peak, close_equity), max_dd
 
 
-VALID_SIGNAL_KINDS = {"ema", "pullback", "momentum", "donchian", "breakout_retest"}
+VALID_SIGNAL_KINDS = {"ema", "pullback", "momentum", "donchian", "breakout_retest", "mean_reversion"}
 
 
 def validate_candidate_configs():
@@ -554,6 +583,11 @@ def validate_candidate_configs():
         if kind == "breakout_retest":
             if cfg.get("breakout_window", 0) < 1 or not (0 < cfg.get("retest_tolerance", -1) <= 0.02):
                 raise AssertionError(f"Invalid breakout-retest parameters for {name}")
+        if kind == "mean_reversion":
+            if cfg.get("band_period", 0) < 10 or not (0.5 <= cfg.get("band_std", 0) <= 4):
+                raise AssertionError(f"Invalid Bollinger parameters for {name}")
+            if cfg.get("exit_above_ema", 0) < 2:
+                raise AssertionError(f"Missing mean-reversion exit for {name}")
         if cfg.get("stop_loss") is not None and not (0 < cfg["stop_loss"] < 0.25):
             raise AssertionError(f"Invalid stop loss for {name}")
         if cfg.get("take_profit") is not None and cfg.get("take_profit", 0) <= 0:
@@ -719,7 +753,8 @@ def simulate(candles, start, end, cfg, fee, slippage, signals_override=None):
     i = max(start, 60)
     signals = signals_override if signals_override is not None else get_signal_series(candles, cfg)
     atr_values = atr_series(candles, 14) if any(k in cfg for k in ("atr_stop_multiple", "atr_target_multiple", "atr_trailing_multiple")) else None
-    exit_ema = ema_series([x["c"] for x in candles], cfg["exit_below_ema"]) if cfg.get("exit_below_ema") else None
+    exit_ema_period = cfg.get("exit_below_ema") or cfg.get("exit_above_ema")
+    exit_ema = ema_series([x["c"] for x in candles], exit_ema_period) if exit_ema_period else None
     if len(signals) != len(candles):
         raise ValueError("signals_override length must match candles")
     while i < end - 1:
@@ -785,9 +820,13 @@ def simulate(candles, start, end, cfg, fee, slippage, signals_override=None):
             if target is not None and bar["h"] >= target:
                 exit_bar, exit_raw, reason = j, target, "TARGET"
                 break
-            if exit_ema is not None and exit_ema[j] is not None and bar["c"] < exit_ema[j]:
-                exit_bar, exit_raw, reason = j, bar["c"], "TREND_EXIT"
-                break
+            if exit_ema is not None and exit_ema[j] is not None:
+                if cfg.get("exit_above_ema") and bar["c"] > exit_ema[j]:
+                    exit_bar, exit_raw, reason = j, bar["c"], "MEAN_REVERSION_EXIT"
+                    break
+                if cfg.get("exit_below_ema") and bar["c"] < exit_ema[j]:
+                    exit_bar, exit_raw, reason = j, bar["c"], "TREND_EXIT"
+                    break
             highest_high = max(highest_high, bar["h"])
 
         # Mark only while the position is open. The exit candle is handled separately
@@ -939,7 +978,7 @@ def main():
     print("LIQUID MARKETS SELECTED:", len(markets))
     print("LOOKBACK DAYS:", LOOKBACK_DAYS)
     print("TRAIN / FINAL OOS:", int(TRAIN_FRACTION * 100), "/", int((1 - TRAIN_FRACTION) * 100))
-    print("CANDIDATE FAMILIES: TREND PULLBACK / MOMENTUM BREAKOUT / DONCHIAN")
+    print("CANDIDATE FAMILIES: TREND PULLBACK / MOMENTUM BREAKOUT / DONCHIAN / BOLLINGER MEAN REVERSION")
     print("CANDIDATES:", len(CANDIDATES))
     print("ENTRY EXPERIMENTS: confirmed breakout-retest and reclaim after prior resistance break")
     print("EXPERIMENTAL VARIANTS: directional +DI confirmation with ADX/EMA200/RSI filters")
@@ -1145,7 +1184,7 @@ def main():
         "real_trading": False,
         "withdrawals": False,
         "risk_lock": True,
-        "note": "V24 retains prior candidate families and adds pre-registered breakout-retest, entry-quality, ATR, and cost-aware break-even experiments. Candidate schemas are validated before research; unknown signal kinds fail fast rather than silently falling back to Donchian. Break-even activation uses only prior completed candle highs and adjusts the raw stop for modeled fees and slippage. Final 30 percent is chronological holdout. Parameters are fixed ex ante. Regime labels are retrospective descriptions of completed OOS windows, not predictive signals. Per-market simulations are not a combined live portfolio. Drawdown includes adverse intrabar low marks on open positions and estimated liquidation costs. The buy-and-hold comparator uses fixed 50% exposure and is not risk-matched to the strategy. Markets are excluded unless they meet minimum coverage, candle count, 4-hour bar density, and maximum-gap thresholds; actual quality and rejection reasons are reported."
+        "note": "V24 retains prior candidate families and adds pre-registered Bollinger lower-band reclaim mean-reversion candidates with bullish EMA200 regime filter and EMA20 recovery exit, alongside breakout-retest, entry-quality, ATR, and cost-aware break-even experiments. Candidate schemas are validated before research; unknown signal kinds fail fast rather than silently falling back to Donchian. Break-even activation uses only prior completed candle highs and adjusts the raw stop for modeled fees and slippage. Final 30 percent is chronological holdout. Parameters are fixed ex ante. Regime labels are retrospective descriptions of completed OOS windows, not predictive signals. Per-market simulations are not a combined live portfolio. Drawdown includes adverse intrabar low marks on open positions and estimated liquidation costs. The buy-and-hold comparator uses fixed 50% exposure and is not risk-matched to the strategy. Markets are excluded unless they meet minimum coverage, candle count, 4-hour bar density, and maximum-gap thresholds; actual quality and rejection reasons are reported."
     }
     tmp = REPORT_FILE.with_suffix(".tmp")
     tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
