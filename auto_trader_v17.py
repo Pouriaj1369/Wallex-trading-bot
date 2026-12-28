@@ -777,6 +777,7 @@ def main():
     print("TRAIN / FINAL OOS:", int(TRAIN_FRACTION * 100), "/", int((1 - TRAIN_FRACTION) * 100))
     print("CANDIDATE FAMILIES: TREND PULLBACK / MOMENTUM BREAKOUT / DONCHIAN")
     print("CANDIDATES:", len(CANDIDATES))
+    print("EXIT EXPERIMENTS: ATR-scaled stop/target/trailing plus EMA close-confirmed exit")
     print("EXPERIMENTAL VARIANTS: directional +DI confirmation with ADX/EMA200/RSI filters")
     print("COST SCENARIOS:", len(COST_SCENARIOS))
     status_counts = {}
