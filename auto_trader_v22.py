@@ -1078,7 +1078,7 @@ def main():
         )
 
     report = {
-        "version": 21,
+        "version": 22,
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "lookback_days_requested": LOOKBACK_DAYS,
         "train_fraction": TRAIN_FRACTION,
