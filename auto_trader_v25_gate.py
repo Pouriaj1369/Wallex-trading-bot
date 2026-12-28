@@ -44,7 +44,7 @@ def blocked(reason):
 
 def main():
     if not SOURCE.exists():
-        blocked("Missing V22 research report")
+        blocked("Missing V24 four-hour research report")
         raise SystemExit(2)
     try:
         data = json.loads(SOURCE.read_text(encoding="utf-8"))
