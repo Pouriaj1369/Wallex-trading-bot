@@ -37,7 +37,7 @@ COST_SCENARIOS = [
 STOP_LOSS = 0.02
 TAKE_PROFIT = 0.04
 MAX_HOLD_BARS = 36
-RISK_FRACTION = 0.01
+RISK_FRACTION = MAX_RISK_PER_TRADE_FRACTION  # self-test sizing must match V19 risk model
 START_EQUITY = 100_000.0
 BENCHMARK_EXPOSURE = 0.50
 EXCLUDED = {"USDT", "USDC", "DAI", "EUR", "TRY"}
@@ -541,7 +541,7 @@ def run_self_tests():
     exit_fill = 104.0 * (1 - slip) * (1 - fee)
     expected_qty = min(START_EQUITY * RISK_FRACTION /
                        (entry_fill - 98.0 * (1 - slip) * (1 - fee)),
-                       START_EQUITY / entry_fill)
+                       START_EQUITY * MAX_POSITION_EQUITY_FRACTION / entry_fill)
     expected_pnl = expected_qty * (exit_fill - entry_fill)
     if abs(result["trade_log"][0]["pnl"] - expected_pnl) > 1e-8:
         raise AssertionError("Round-trip fee/slippage accounting test failed")
