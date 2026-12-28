@@ -1,1 +1,0 @@
-One-time trigger for the read-only V26 research workflow.
