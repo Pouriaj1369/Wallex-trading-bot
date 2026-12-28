@@ -60,7 +60,7 @@ CANDIDATES = [
     # Long-term regime confirmation experiment: require price and EMA200 to trend upward.
     {"name": "MOMENTUM_EMA_20_50_BREAK_30_ADX25_EMA200", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 75, "trend": True, "rising_trend": True, "long_trend": True, "adx_min": 25, "stop_loss": 0.03, "take_profit": 0.075, "max_hold_bars": 96},
     # Avoid chasing a breakout after a large opening gap.
-    {"name": "MOMENTUM_EMA_20_50_BREAK_30_ADX25_GAP_FILTER_1P0", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 75, "trend": True, "rising_trend": True, "adx_min": 25, "stop_loss": 0.03, "take_profit": 0.075, "max_hold_bars": 96, "max_entry_gap_pct": 0.01},,
+    {"name": "MOMENTUM_EMA_20_50_BREAK_30_ADX25_GAP_FILTER_1P0", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 75, "trend": True, "rising_trend": True, "adx_min": 25, "stop_loss": 0.03, "take_profit": 0.075, "max_hold_bars": 96, "max_entry_gap_pct": 0.01},
     # New V15 tests: stricter directional strength plus long-term regime confirmation.
     {"name": "MOMENTUM_EMA_20_50_BREAK_30_ADX30_EMA200", "kind": "momentum", "fast": 20, "slow": 50, "window": 30, "rsi_low": 50, "rsi_high": 72, "trend": True, "rising_trend": True, "long_trend": True, "adx_min": 30, "stop_loss": 0.025, "take_profit": 0.08, "max_hold_bars": 120},
     {"name": "PULLBACK_EMA_20_50_RSI_42_65_ADX25_EMA200", "kind": "pullback", "fast": 20, "slow": 50, "rsi_low": 42, "rsi_high": 65, "trend": True, "rising_trend": True, "long_trend": True, "adx_min": 25, "stop_loss": 0.02, "take_profit": 0.06, "max_hold_bars": 96},
