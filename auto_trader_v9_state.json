@@ -1,36 +1,36 @@
 {
   "version": 9,
-  "time": "2026-12-28T07:01:30.012870+00:00",
+  "time": "2026-12-28T22:46:37.045246+00:00",
   "lookback_days": 14,
-  "markets_selected": 37,
-  "valid_markets": 37,
+  "markets_selected": 34,
+  "valid_markets": 34,
   "history_status_counts": {
-    "OK": 37
+    "OK": 34
   },
   "strategy_summaries": {
     "EMA_CROSS_RSI": {
-      "markets_tested": 37,
-      "markets_with_trades": 36,
-      "total_simulated_trades": 281,
-      "wins": 68,
-      "losses": 213,
-      "aggregate_win_rate_pct": 24.2,
-      "profitable_markets": 3,
-      "average_market_compound_return_pct": -7.225,
-      "median_market_compound_return_pct": -6.973,
-      "profit_factor_average": 0.669
+      "markets_tested": 34,
+      "markets_with_trades": 34,
+      "total_simulated_trades": 254,
+      "wins": 58,
+      "losses": 196,
+      "aggregate_win_rate_pct": 22.83,
+      "profitable_markets": 6,
+      "average_market_compound_return_pct": -7.429,
+      "median_market_compound_return_pct": -6.553,
+      "profit_factor_average": 0.68
     },
     "MOMENTUM_PULLBACK": {
-      "markets_tested": 37,
-      "markets_with_trades": 36,
-      "total_simulated_trades": 311,
-      "wins": 71,
-      "losses": 240,
-      "aggregate_win_rate_pct": 22.83,
-      "profitable_markets": 2,
-      "average_market_compound_return_pct": -8.11,
-      "median_market_compound_return_pct": -7.465,
-      "profit_factor_average": 0.491
+      "markets_tested": 34,
+      "markets_with_trades": 34,
+      "total_simulated_trades": 316,
+      "wins": 67,
+      "losses": 249,
+      "aggregate_win_rate_pct": 21.2,
+      "profitable_markets": 3,
+      "average_market_compound_return_pct": -8.576,
+      "median_market_compound_return_pct": -8.116,
+      "profit_factor_average": 0.54
     }
   },
   "strategy_qualification": {
