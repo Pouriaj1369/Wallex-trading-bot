@@ -1,6 +1,6 @@
 {
   "version": 25,
-  "generated_utc": "2026-12-28T14:49:29.843Z",
+  "generated_utc": "2026-12-28T14:51:14.911759+00:00",
   "source_report": "auto_trader_v24_report.json",
   "status": "BLOCKED",
   "candidate_count": 39,
@@ -657,5 +657,5 @@
   "real_trading": false,
   "withdrawals": false,
   "risk_lock": true,
-  "note": "Fail-closed evaluation of current V24 report; no candidate met all fold, cost-sensitivity and upstream qualification checks."
+  "note": "This gate never enables execution. A pass only permits a separately reviewed paper-validation phase."
 }
