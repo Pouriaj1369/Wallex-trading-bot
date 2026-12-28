@@ -508,7 +508,38 @@ def update_position_drawdown(peak, max_dd, equity, qty, entry_fill, bar, fee, sl
     return max(peak, close_equity), max_dd
 
 
+VALID_SIGNAL_KINDS = {"ema", "pullback", "momentum", "donchian", "breakout_retest"}
+
+
+def validate_candidate_configs():
+    """Fail fast on malformed strategy definitions instead of silently treating them as Donchian."""
+    names = set()
+    for cfg in CANDIDATES:
+        name = cfg.get("name")
+        kind = cfg.get("kind")
+        if not name or name in names:
+            raise AssertionError(f"Missing or duplicate candidate name: {name!r}")
+        names.add(name)
+        if kind not in VALID_SIGNAL_KINDS:
+            raise AssertionError(f"Unsupported candidate kind for {name}: {kind!r}")
+        if not (0 <= cfg.get("rsi_low", -1) <= cfg.get("rsi_high", -1) <= 100):
+            raise AssertionError(f"Invalid RSI bounds for {name}")
+        if kind in {"momentum", "donchian", "breakout_retest"} and cfg.get("window", 0) < 2:
+            raise AssertionError(f"Missing/invalid breakout window for {name}")
+        if kind == "breakout_retest":
+            if cfg.get("breakout_window", 0) < 1 or not (0 < cfg.get("retest_tolerance", -1) <= 0.02):
+                raise AssertionError(f"Invalid breakout-retest parameters for {name}")
+        if cfg.get("stop_loss") is not None and not (0 < cfg["stop_loss"] < 0.25):
+            raise AssertionError(f"Invalid stop loss for {name}")
+        if cfg.get("take_profit") is not None and cfg.get("take_profit", 0) <= 0:
+            raise AssertionError(f"Invalid take profit for {name}")
+    return len(names)
+
+
 def run_self_tests():
+    validated_candidates = validate_candidate_configs()
+    if validated_candidates != len(CANDIDATES):
+        raise AssertionError('Candidate configuration validation failed')
     # Deterministic equivalence test: optimized cached signals must match the reference logic.
     candles = []
     for i in range(240):
@@ -873,7 +904,7 @@ def main():
     run_self_tests()
     print("=" * 64)
     print("WALLEX AUTO TRADER V21")
-    print("365-DAY WALK-FORWARD / TREND-PULLBACK / MOMENTUM RESEARCH ONLY")
+    print("365-DAY WALK-FORWARD / BREAKOUT-RETEST / COST ROBUSTNESS RESEARCH ONLY")
     print("=" * 64)
     raw = fetch_markets()
     markets = select_markets(raw)
@@ -1053,7 +1084,7 @@ def main():
         "real_trading": False,
         "withdrawals": False,
         "risk_lock": True,
-        "note": "V21 retains all V19 candidates unchanged and adds four pre-registered cost-aware break-even variants. Break-even activation uses only prior completed candle highs and adjusts the raw stop for modeled fees and slippage. Final 30 percent is chronological holdout. Parameters are fixed ex ante. Regime labels are retrospective descriptions of completed OOS windows, not predictive signals. Per-market simulations are not a combined live portfolio. Drawdown includes adverse intrabar low marks on open positions and estimated liquidation costs. The buy-and-hold comparator uses fixed 50% exposure and is not risk-matched to the strategy. Markets are excluded unless they meet minimum coverage, candle count, hourly density, and maximum-gap thresholds; actual quality and rejection reasons are reported."
+        "note": "V21 retains prior candidate families and adds pre-registered breakout-retest, entry-quality, ATR, and cost-aware break-even experiments. Candidate schemas are validated before research; unknown signal kinds fail fast rather than silently falling back to Donchian. Break-even activation uses only prior completed candle highs and adjusts the raw stop for modeled fees and slippage. Final 30 percent is chronological holdout. Parameters are fixed ex ante. Regime labels are retrospective descriptions of completed OOS windows, not predictive signals. Per-market simulations are not a combined live portfolio. Drawdown includes adverse intrabar low marks on open positions and estimated liquidation costs. The buy-and-hold comparator uses fixed 50% exposure and is not risk-matched to the strategy. Markets are excluded unless they meet minimum coverage, candle count, hourly density, and maximum-gap thresholds; actual quality and rejection reasons are reported."
     }
     tmp = REPORT_FILE.with_suffix(".tmp")
     tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
