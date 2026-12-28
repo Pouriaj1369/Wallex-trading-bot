@@ -1,6 +1,6 @@
 {
   "version": 25,
-  "generated_utc": "2026-12-28T15:02:59.163139+00:00",
+  "generated_utc": "2026-12-28T15:17:19.146749+00:00",
   "source_report": "auto_trader_v24_report.json",
   "status": "BLOCKED",
   "candidate_count": 39,
@@ -49,10 +49,8 @@
       "STRESS: profit factor missing/below threshold",
       "fold 1: fold profit factor missing/below threshold",
       "fold 1: fold return missing/not positive",
-      "fold 1: insufficient profitable markets",
       "fold 2: fold profit factor missing/below threshold",
       "fold 2: fold return missing/not positive",
-      "fold 2: insufficient profitable markets",
       "fold 3: fold profit factor missing/below threshold",
       "fold 3: fold return missing/not positive",
       "fold 3: insufficient profitable markets",
@@ -71,7 +69,6 @@
       "fold 2: fold return missing/not positive",
       "fold 3: fold profit factor missing/below threshold",
       "fold 3: fold return missing/not positive",
-      "fold 3: insufficient profitable markets",
       "upstream qualification did not pass"
     ],
     "DONCHIAN_30_TREND": [
@@ -196,7 +193,6 @@
       "fold 1: fold return missing/not positive",
       "fold 2: fold profit factor missing/below threshold",
       "fold 2: fold return missing/not positive",
-      "fold 2: insufficient profitable markets",
       "fold 3: fold profit factor missing/below threshold",
       "fold 3: fold return missing/not positive",
       "fold 3: insufficient profitable markets",
@@ -315,10 +311,12 @@
       "STRESS: profit factor missing/below threshold",
       "fold 1: fold profit factor missing/below threshold",
       "fold 1: fold return missing/not positive",
+      "fold 1: insufficient profitable markets",
       "fold 2: fold profit factor missing/below threshold",
       "fold 2: fold return missing/not positive",
       "fold 3: fold profit factor missing/below threshold",
       "fold 3: fold return missing/not positive",
+      "fold 3: insufficient profitable markets",
       "upstream qualification did not pass"
     ],
     "DONCHIAN_ADX30_EMA200_DI_PLUS_RSI55": [
