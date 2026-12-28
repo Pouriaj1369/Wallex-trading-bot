@@ -1,0 +1,47 @@
+name: Wallex V25 Four Hour Fail Closed Qualification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "auto_trader_v24_report.json"
+      - "auto_trader_v25_gate.py"
+      - ".github/workflows/WallexAutoTraderV25.yml"
+  schedule:
+    - cron: "45 5 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: wallex-v25-four-hour-gate
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile V25 gate
+        run: python -m py_compile auto_trader_v25_gate.py
+      - name: Run fail-closed qualification
+        run: python -u auto_trader_v25_gate.py
+      - name: Save V25 report
+        if: always()
+        run: |
+          if [ ! -f auto_trader_v25_gate_report.json ]; then
+            echo "No V25 gate report was produced."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auto_trader_v25_gate_report.json
+          git diff --cached --quiet || git commit -m "Update V25 four-hour qualification report"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
