@@ -2,6 +2,14 @@ name: Wallex V27 Regime Audit Research
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'auto_trader_v24.py'
+      - 'auto_trader_v26_diagnostics.py'
+      - 'auto_trader_v27_regime_audit.py'
+      - 'tests/**'
+      - '.github/workflows/AutoTraderV27RegimeAudit.yml'
 
 permissions:
   contents: read
