@@ -62,6 +62,36 @@ class V28PortfolioTests(unittest.TestCase):
         self.assertEqual(result["accepted_entries"], 1)
         self.assertEqual(result["max_open_positions_seen"], 1)
 
+    def test_entry_bar_stop_is_applied_immediately_and_before_target(self):
+        candles = flat_candles()
+        # Signal at 154 enters at the next candle's open (index 155).
+        # Both stop and target are touched; conservative stop-first must win.
+        candles[155].update({"h": 106.0, "l": 97.0, "c": 102.0})
+        cfg = {
+            "name": "ENTRY_BAR_STOP_FIRST", "kind": "ema", "fast": 8, "slow": 21,
+            "rsi_low": 0, "rsi_high": 100, "trend": False,
+            "stop_loss": 0.02, "take_profit": 0.04, "max_hold_bars": 20,
+        }
+        with patch.object(v28.v24, "get_signal_series", return_value=signals_with(154)):
+            result = v28.simulate_portfolio([("AAA", candles)], cfg, fee=0, slippage=0)
+        self.assertEqual(result["trades"], 1)
+        self.assertEqual(result["accepted_entries"], 1)
+        self.assertLess(result["net_pnl"], 0.0)
+
+    def test_entry_bar_target_is_applied_without_waiting_for_next_bar(self):
+        candles = flat_candles()
+        candles[155].update({"h": 105.0, "l": 99.0, "c": 103.0})
+        cfg = {
+            "name": "ENTRY_BAR_TARGET", "kind": "ema", "fast": 8, "slow": 21,
+            "rsi_low": 0, "rsi_high": 100, "trend": False,
+            "stop_loss": 0.02, "take_profit": 0.04, "max_hold_bars": 20,
+        }
+        with patch.object(v28.v24, "get_signal_series", return_value=signals_with(154)):
+            result = v28.simulate_portfolio([("AAA", candles)], cfg, fee=0, slippage=0)
+        self.assertEqual(result["trades"], 1)
+        self.assertEqual(result["accepted_entries"], 1)
+        self.assertGreater(result["net_pnl"], 0.0)
+
     def test_trailing_stop_uses_previous_completed_high(self):
         candles = flat_candles()
         candles[156].update({"h": 104.0, "l": 102.0, "c": 103.0})
