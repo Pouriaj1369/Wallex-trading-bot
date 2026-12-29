@@ -16,6 +16,22 @@ MAX_POSITION_FRACTION = 0.20
 MAX_OPEN_POSITIONS = 4
 MIN_MARKETS = 20
 MIN_COMMON_COVERAGE = 0.90
+WALK_FORWARD_TRAIN_FRACTIONS = (0.50, 0.60, 0.70)
+COST_SCENARIOS = {
+    "BASE": {"fee": 0.003, "slippage": 0.002},
+    "MODERATE": {"fee": 0.005, "slippage": 0.003},
+    "STRESS": {"fee": 0.0075, "slippage": 0.005},
+}
+QUALIFICATION = {
+    "minimum_markets": MIN_MARKETS,
+    "minimum_trades_per_fold_and_cost": 30,
+    "minimum_profit_factor_per_fold_and_cost": 1.15,
+    "minimum_profitable_markets_per_fold_and_cost": 8,
+    "minimum_return_pct_per_fold_and_cost": 0.0,
+    "maximum_drawdown_pct_per_fold_and_cost": 15.0,
+    "required_folds": len(WALK_FORWARD_TRAIN_FRACTIONS),
+    "required_cost_scenarios": list(COST_SCENARIOS),
+}
 
 
 def _timestamp_map(candles, symbol):
@@ -101,7 +117,7 @@ def _entry_exit_parameters(candles, signal_index, cfg, atr_values, exit_ema):
 
 def simulate_portfolio(
     market_candles, cfg, fee=FEE, slippage=SLIPPAGE,
-    min_common_coverage=MIN_COMMON_COVERAGE
+    min_common_coverage=MIN_COMMON_COVERAGE, train_fraction=0.70
 ):
     """Simulate one strategy on an exact-time multi-market panel with shared cash."""
     timeline, aligned, common_coverage = synchronize_markets(
@@ -110,7 +126,9 @@ def simulate_portfolio(
     if not aligned:
         raise ValueError("No synchronized markets")
     n = len(timeline)
-    split = int(n * 0.70)
+    if not 0.0 < train_fraction < 1.0:
+        raise ValueError("train_fraction must be strictly between 0 and 1")
+    split = int(n * train_fraction)
     prepared = {}
     for symbol, candles in aligned.items():
         signals = v24.get_signal_series(candles, cfg)
@@ -325,11 +343,15 @@ def simulate_portfolio(
 
     wins = [x["pnl"] for x in trades if x["pnl"] > 0]
     losses = [-x["pnl"] for x in trades if x["pnl"] < 0]
+    pnl_by_market = {}
+    for trade in trades:
+        pnl_by_market[trade["symbol"]] = pnl_by_market.get(trade["symbol"], 0.0) + trade["pnl"]
     gross_profit, gross_loss = sum(wins), sum(losses)
     return {
         "markets": len(prepared), "synchronized_bars": n,
         "common_timestamp_coverage_pct": round(common_coverage * 100, 3),
         "trades": len(trades), "accepted_entries": accepted_entries,
+        "profitable_markets": sum(1 for value in pnl_by_market.values() if value > 0),
         "net_pnl": round(cash - START_CASH, 4),
         "return_pct": round((cash / START_CASH - 1) * 100, 4),
         "profit_factor": round(gross_profit / gross_loss, 4) if gross_loss else (None if not gross_profit else 999.0),
@@ -339,6 +361,30 @@ def simulate_portfolio(
         "max_exposure_pct": round(max_exposure_seen, 4),
         "ending_equity": round(cash, 4),
     }
+
+
+def _passes_qualification(fold_results, valid_market_count):
+    """Fail-closed gate: every fold must pass under every modeled cost regime."""
+    if valid_market_count < QUALIFICATION["minimum_markets"]:
+        return False
+    if len(fold_results) != QUALIFICATION["required_folds"]:
+        return False
+    for fold in fold_results:
+        for scenario in COST_SCENARIOS:
+            metrics = fold["cost_scenarios"].get(scenario)
+            if not metrics:
+                return False
+            pf = metrics["profit_factor"]
+            if (
+                metrics["trades"] < QUALIFICATION["minimum_trades_per_fold_and_cost"]
+                or pf is None
+                or pf < QUALIFICATION["minimum_profit_factor_per_fold_and_cost"]
+                or metrics["profitable_markets"] < QUALIFICATION["minimum_profitable_markets_per_fold_and_cost"]
+                or metrics["return_pct"] <= QUALIFICATION["minimum_return_pct_per_fold_and_cost"]
+                or metrics["max_drawdown_pct"] > QUALIFICATION["maximum_drawdown_pct_per_fold_and_cost"]
+            ):
+                return False
+    return True
 
 
 def main():
@@ -395,32 +441,79 @@ def main():
     synchronized = [(symbol, candles) for symbol, candles in aligned.items()]
     results = []
     for cfg in v24.CANDIDATES:
-        result = simulate_portfolio(synchronized, cfg)
-        results.append({"candidate": cfg["name"], **result})
-        print("V28 PORTFOLIO", cfg["name"], json.dumps(result, sort_keys=True), flush=True)
+        fold_results = []
+        for train_fraction in WALK_FORWARD_TRAIN_FRACTIONS:
+            fold = {
+                "train_fraction": train_fraction,
+                "cost_scenarios": {},
+            }
+            for scenario_name, costs in COST_SCENARIOS.items():
+                metrics = simulate_portfolio(
+                    synchronized, cfg,
+                    fee=costs["fee"], slippage=costs["slippage"],
+                    train_fraction=train_fraction,
+                )
+                fold["cost_scenarios"][scenario_name] = metrics
+            fold_results.append(fold)
+
+        qualified = _passes_qualification(fold_results, len(valid))
+        # Ranking is diagnostic only: prioritize worst-case stress-fold return,
+        # then worst-case stress PF. Ranking never relaxes the qualification gate.
+        stress_returns = [
+            f["cost_scenarios"]["STRESS"]["return_pct"] for f in fold_results
+        ]
+        stress_pfs = [
+            f["cost_scenarios"]["STRESS"]["profit_factor"] or 0.0
+            for f in fold_results
+        ]
+        candidate_result = {
+            "candidate": cfg["name"],
+            "qualified": qualified,
+            "folds": fold_results,
+            "worst_stress_return_pct": round(min(stress_returns), 4),
+            "worst_stress_profit_factor": round(min(stress_pfs), 4),
+        }
+        results.append(candidate_result)
+        print(
+            "V29 WALK_FORWARD_COST_GATE",
+            cfg["name"],
+            json.dumps(candidate_result, sort_keys=True),
+            flush=True,
+        )
+
     results.sort(
-        key=lambda x: (x["profit_factor"] or 0, x["return_pct"]),
+        key=lambda x: (
+            x["qualified"],
+            x["worst_stress_return_pct"],
+            x["worst_stress_profit_factor"],
+        ),
         reverse=True,
     )
+    qualified_count = sum(1 for x in results if x["qualified"])
+    status = "QUALIFIED" if qualified_count else "BLOCKED"
     report = {
-        "version": 28, "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "status": "BLOCKED", "research_only": True,
+        "version": 29, "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "status": status, "research_only": True,
         "portfolio_model": {
-            "synchronized_timestamps": True, "synchronization": "exact timestamp intersection; all assets share each simulated bar",
+            "synchronized_timestamps": True,
+            "synchronization": "exact timestamp intersection; all assets share each simulated bar",
             "common_timestamp_coverage_pct": round(coverage * 100, 3),
             "synchronized_bars": len(timeline), "shared_cash": True,
-            "starting_cash": START_CASH, "fee_per_side": FEE,
-            "slippage_per_side": SLIPPAGE, "risk_per_trade_pct": RISK_FRACTION * 100,
+            "starting_cash": START_CASH,
+            "risk_per_trade_pct": RISK_FRACTION * 100,
             "max_position_equity_pct": MAX_POSITION_FRACTION * 100,
             "max_open_positions": MAX_OPEN_POSITIONS,
             "simultaneous_entry_order": "alphabetical symbol; cash and risk checked before every entry",
             "ambiguous_ohlc_fill": "stop before target; conservative",
             "candidate_exit_semantics": "V24 ATR stop/target, ATR trailing, percentage trailing, cost-aware break-even, EMA exits, max hold, and entry-gap filter are modeled.",
-            "scope": "Each candidate is independently tested as one shared-cash portfolio over the same exact common timestamps and chronological 30% OOS period.",
+            "scope": "Three expanding chronological walk-forward OOS folds (50/50, 60/40, 70/30), each independently run under BASE, MODERATE, and STRESS fee/slippage assumptions with shared cash.",
         },
         "valid_markets": len(valid), "rejected_markets": rejected,
+        "walk_forward_train_fractions": list(WALK_FORWARD_TRAIN_FRACTIONS),
+        "cost_scenarios": COST_SCENARIOS,
+        "qualification_criteria": QUALIFICATION,
+        "qualified_candidates": qualified_count,
         "candidate_results": results,
-        "qualification": {x["candidate"]: False for x in results},
         "execution": {
             "entries_enabled": False, "paper_orders": False,
             "real_trading": False, "withdrawals": False, "risk_lock": True,
@@ -429,18 +522,20 @@ def main():
             "Current-market selection may contain survivorship bias; delisted assets are not included.",
             "OHLC stop/target ordering is ambiguous; stop-first ordering is conservative.",
             "The model does not reproduce exchange queue position, order-book liquidity, or partial fills.",
-            "No candidate is qualified by V28; V24 qualification remains mandatory.",
+            "A candidate must pass every fold and every cost scenario; ranking is diagnostic and cannot override the gate.",
+            "This is research qualification only; it does not authorize or enable paper or real execution.",
             "Exact timestamp intersection can reduce the market universe; rejected markets and overlap coverage are reported.",
         ],
     }
     OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({
-        "version": 28, "status": "BLOCKED", "valid_markets": len(valid),
+        "version": 29, "status": status, "valid_markets": len(valid),
         "synchronized_bars": len(timeline), "common_coverage_pct": round(coverage * 100, 3),
-        "candidates": len(results), "best_candidate": results[0] if results else None,
+        "candidates": len(results), "qualified_candidates": qualified_count,
+        "best_candidate": results[0] if results else None,
         "execution": report["execution"],
     }, ensure_ascii=False, indent=2), flush=True)
-    print("V28 RESEARCH ONLY. ALL EXECUTION LOCKED.", flush=True)
+    print("V29 RESEARCH ONLY. ALL EXECUTION LOCKED.", flush=True)
 
 
 if __name__ == "__main__":
