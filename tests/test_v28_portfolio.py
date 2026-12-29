@@ -125,6 +125,23 @@ class V28PortfolioTests(unittest.TestCase):
         self.assertLess(result["exit_reason_breakdown"]["STOP"]["average_pnl"], 0.0)
         self.assertEqual(result["worst_five_loss_concentration_pct"], 100.0)
 
+    def test_research_candidates_add_pre_registered_exit_and_filter_variants(self):
+        original_names = {cfg["name"] for cfg in v28.v24.CANDIDATES}
+        candidates = v28._build_research_candidates()
+        names = {cfg["name"] for cfg in candidates}
+        self.assertEqual(len(candidates), len(names))
+        self.assertTrue(original_names.issubset(names))
+        self.assertEqual(len(candidates) - len(original_names), 8)
+        tp_variant = next(x for x in candidates if x["name"].endswith("_TP100"))
+        self.assertEqual(tp_variant["take_profit"], 0.10)
+        adx_variant = next(x for x in candidates if x["name"].endswith("_ADX30"))
+        self.assertEqual(adx_variant["adx_min"], 30)
+        atr_variant = next(x for x in candidates if x["name"].endswith("_ATR18_TARGET45"))
+        self.assertEqual(atr_variant["atr_stop_multiple"], 1.8)
+        self.assertEqual(atr_variant["atr_target_multiple"], 4.5)
+        # Variants must not mutate the source candidate definitions.
+        self.assertNotIn("atr_stop_multiple", next(x for x in v28.v24.CANDIDATES if x["name"] == "DONCHIAN_DI_ATR_CAP_CLOSE65"))
+
     def test_empty_input_is_safe_error(self):
         with self.assertRaisesRegex(ValueError, "No markets"):
             v28.simulate_portfolio([], {})
