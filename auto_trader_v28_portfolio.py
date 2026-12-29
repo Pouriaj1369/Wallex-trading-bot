@@ -353,14 +353,32 @@ def simulate_portfolio(
         item["trades"] += 1
         item["net_pnl"] += trade["pnl"]
         item["wins"] += int(trade["pnl"] > 0)
-    for item in exit_reason_stats.values():
+    for reason, item in exit_reason_stats.items():
+        reason_trades = [trade["pnl"] for trade in trades if trade["reason"] == reason]
+        reason_wins = [pnl for pnl in reason_trades if pnl > 0]
+        reason_losses = [-pnl for pnl in reason_trades if pnl < 0]
         item["net_pnl"] = round(item["net_pnl"], 4)
         item["win_rate_pct"] = round(item["wins"] / item["trades"] * 100, 2) if item["trades"] else 0.0
+        item["average_pnl"] = round(sum(reason_trades) / len(reason_trades), 4) if reason_trades else 0.0
+        item["average_win"] = round(sum(reason_wins) / len(reason_wins), 4) if reason_wins else 0.0
+        item["average_loss"] = round(-sum(reason_losses) / len(reason_losses), 4) if reason_losses else 0.0
         del item["wins"]
+    market_stats = {}
+    for symbol in sorted(pnl_by_market):
+        symbol_trades = [trade["pnl"] for trade in trades if trade["symbol"] == symbol]
+        symbol_wins = [pnl for pnl in symbol_trades if pnl > 0]
+        market_stats[symbol] = {
+            "trades": len(symbol_trades),
+            "net_pnl": round(pnl_by_market[symbol], 4),
+            "win_rate_pct": round(len(symbol_wins) / len(symbol_trades) * 100, 2) if symbol_trades else 0.0,
+            "average_pnl": round(sum(symbol_trades) / len(symbol_trades), 4) if symbol_trades else 0.0,
+        }
     market_pnl = sorted(
-        ({"symbol": symbol, "net_pnl": round(value, 4)} for symbol, value in pnl_by_market.items()),
+        ({"symbol": symbol, **stats} for symbol, stats in market_stats.items()),
         key=lambda item: item["net_pnl"],
     )
+    total_negative_market_pnl = sum(-x["net_pnl"] for x in market_pnl if x["net_pnl"] < 0)
+    worst_five_loss = sum(-x["net_pnl"] for x in market_pnl[:5] if x["net_pnl"] < 0)
     return {
         "markets": len(prepared), "synchronized_bars": n,
         "common_timestamp_coverage_pct": round(common_coverage * 100, 3),
@@ -377,6 +395,8 @@ def simulate_portfolio(
         "exit_reason_breakdown": exit_reason_stats,
         "worst_market_pnl": market_pnl[:5],
         "best_market_pnl": market_pnl[-5:][::-1],
+        "market_pnl_all": market_pnl,
+        "worst_five_loss_concentration_pct": round(worst_five_loss / total_negative_market_pnl * 100, 2) if total_negative_market_pnl else 0.0,
     }
 
 
@@ -530,7 +550,7 @@ def main():
     qualified_count = sum(1 for x in results if x["qualified"])
     status = "QUALIFIED" if qualified_count else "BLOCKED"
     report = {
-        "version": 29, "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "version": 30, "generated_utc": datetime.now(timezone.utc).isoformat(),
         "status": status, "research_only": True,
         "portfolio_model": {
             "synchronized_timestamps": True,
@@ -567,13 +587,13 @@ def main():
     }
     OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({
-        "version": 29, "status": status, "valid_markets": len(valid),
+        "version": 30, "status": status, "valid_markets": len(valid),
         "synchronized_bars": len(timeline), "common_coverage_pct": round(coverage * 100, 3),
         "candidates": len(results), "qualified_candidates": qualified_count,
         "best_candidate": results[0] if results else None,
         "execution": report["execution"],
     }, ensure_ascii=False, indent=2), flush=True)
-    print("V29 RESEARCH ONLY. ALL EXECUTION LOCKED.", flush=True)
+    print("V30 RESEARCH ONLY. ALL EXECUTION LOCKED.", flush=True)
 
 
 if __name__ == "__main__":
