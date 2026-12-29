@@ -141,11 +141,12 @@ def main():
         if not symbol:
             continue
         try:
-            candles = v24.fetch_ohlc(symbol)
-            if len(candles) >= v24.MIN_CANDLES:
+            status, candles, detail = v24.fetch_ohlc(symbol)
+            if status == "OK" and len(candles) >= v24.MIN_CANDLES:
                 valid.append((symbol, candles))
             else:
-                rejected.append({"symbol": symbol, "reason": "insufficient_history"})
+                rejected.append({"symbol": symbol, "reason": status if status != "OK" else "insufficient_history",
+                                 "candles": len(candles), "detail": detail})
         except Exception as exc:
             rejected.append({"symbol": symbol, "reason": type(exc).__name__})
     if len(valid) < MIN_MARKETS:
