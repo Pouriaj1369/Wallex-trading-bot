@@ -137,7 +137,7 @@ def main():
     selected = v24.select_markets(raw_markets)[:v24.MAX_MARKETS]
     valid, rejected = [], []
     for market in selected:
-        symbol = market.get("symbol") or market.get("s")
+        symbol = market if isinstance(market, str) else (market.get("symbol") or market.get("s"))
         if not symbol:
             continue
         try:
