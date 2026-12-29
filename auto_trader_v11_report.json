@@ -1,11 +1,11 @@
 {
   "version": 11,
-  "generated_utc": "2026-12-28T10:28:39.381570+00:00",
+  "generated_utc": "2026-12-29T10:07:11.160031+00:00",
   "lookback_days": 90,
-  "markets_selected": 40,
-  "valid_markets": 40,
+  "markets_selected": 35,
+  "valid_markets": 35,
   "history_status_counts": {
-    "OK": 40
+    "OK": 35
   },
   "folds": 3,
   "costs": {
@@ -24,42 +24,42 @@
   },
   "summaries": {
     "EMA_CROSS_RSI": {
-      "markets_tested": 40,
-      "markets_with_trades": 39,
-      "oos_trades": 293,
-      "oos_win_rate_pct": 33.45,
-      "pooled_profit_factor": 0.489,
-      "gross_profit_tmn_per_market_simulation": 82555.09,
-      "gross_loss_tmn_per_market_simulation": 168813.34,
-      "profitable_markets": 7,
-      "average_market_oos_return_pct": -0.725,
-      "average_risk_matched_buy_hold_pct": 0.025,
-      "excess_vs_risk_matched_buy_hold_pct": -0.749,
-      "average_market_max_drawdown_pct": 1.274,
+      "markets_tested": 35,
+      "markets_with_trades": 35,
+      "oos_trades": 268,
+      "oos_win_rate_pct": 37.31,
+      "pooled_profit_factor": 0.629,
+      "gross_profit_tmn_per_market_simulation": 87875.52,
+      "gross_loss_tmn_per_market_simulation": 139614.83,
+      "profitable_markets": 9,
+      "average_market_oos_return_pct": -0.512,
+      "average_risk_matched_buy_hold_pct": 0.551,
+      "excess_vs_risk_matched_buy_hold_pct": -1.062,
+      "average_market_max_drawdown_pct": 1.302,
       "fold_average_returns_pct": [
-        -1.332,
-        -0.311,
-        -0.644
+        -0.652,
+        -0.255,
+        -0.642
       ],
       "positive_folds": 0
     },
     "DONCHIAN_BREAKOUT": {
-      "markets_tested": 40,
-      "markets_with_trades": 39,
-      "oos_trades": 255,
-      "oos_win_rate_pct": 31.37,
-      "pooled_profit_factor": 0.423,
-      "gross_profit_tmn_per_market_simulation": 66398.1,
-      "gross_loss_tmn_per_market_simulation": 157146.01,
+      "markets_tested": 35,
+      "markets_with_trades": 34,
+      "oos_trades": 238,
+      "oos_win_rate_pct": 33.19,
+      "pooled_profit_factor": 0.494,
+      "gross_profit_tmn_per_market_simulation": 66862.58,
+      "gross_loss_tmn_per_market_simulation": 135253.53,
       "profitable_markets": 7,
-      "average_market_oos_return_pct": -0.812,
-      "average_risk_matched_buy_hold_pct": 0.025,
-      "excess_vs_risk_matched_buy_hold_pct": -0.837,
-      "average_market_max_drawdown_pct": 1.329,
+      "average_market_oos_return_pct": -0.68,
+      "average_risk_matched_buy_hold_pct": 0.551,
+      "excess_vs_risk_matched_buy_hold_pct": -1.23,
+      "average_market_max_drawdown_pct": 1.268,
       "fold_average_returns_pct": [
-        -1.188,
-        -0.506,
-        -0.855
+        -0.629,
+        -0.656,
+        -0.764
       ],
       "positive_folds": 0
     }
