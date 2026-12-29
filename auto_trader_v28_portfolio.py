@@ -347,6 +347,20 @@ def simulate_portfolio(
     for trade in trades:
         pnl_by_market[trade["symbol"]] = pnl_by_market.get(trade["symbol"], 0.0) + trade["pnl"]
     gross_profit, gross_loss = sum(wins), sum(losses)
+    exit_reason_stats = {}
+    for trade in trades:
+        item = exit_reason_stats.setdefault(trade["reason"], {"trades": 0, "net_pnl": 0.0, "wins": 0})
+        item["trades"] += 1
+        item["net_pnl"] += trade["pnl"]
+        item["wins"] += int(trade["pnl"] > 0)
+    for item in exit_reason_stats.values():
+        item["net_pnl"] = round(item["net_pnl"], 4)
+        item["win_rate_pct"] = round(item["wins"] / item["trades"] * 100, 2) if item["trades"] else 0.0
+        del item["wins"]
+    market_pnl = sorted(
+        ({"symbol": symbol, "net_pnl": round(value, 4)} for symbol, value in pnl_by_market.items()),
+        key=lambda item: item["net_pnl"],
+    )
     return {
         "markets": len(prepared), "synchronized_bars": n,
         "common_timestamp_coverage_pct": round(common_coverage * 100, 3),
@@ -360,18 +374,21 @@ def simulate_portfolio(
         "max_open_positions_seen": max_open_seen,
         "max_exposure_pct": round(max_exposure_seen, 4),
         "ending_equity": round(cash, 4),
+        "exit_reason_breakdown": exit_reason_stats,
+        "worst_market_pnl": market_pnl[:5],
+        "best_market_pnl": market_pnl[-5:][::-1],
     }
 
 
 def _candidate_ranking_key(candidate):
-    """Diagnostic ordering: qualification, complete observations, sample size, then returns."""
+    """Rank observed candidates by robust outcome before sample size; never qualify by rank."""
     return (
         candidate["qualified"],
         candidate["has_trades_in_every_fold_and_cost"],
-        candidate["minimum_trades_per_fold_and_cost"],
-        candidate["total_trades_all_folds_and_costs"],
+        candidate["worst_return_all_folds_and_costs_pct"],
+        candidate["worst_profit_factor_all_folds_and_costs"],
         candidate["worst_stress_return_pct"],
-        candidate["worst_stress_profit_factor"],
+        candidate["minimum_trades_per_fold_and_cost"],
     )
 
 
@@ -484,6 +501,8 @@ def main():
             for scenario in COST_SCENARIOS
         ]
         cell_trade_counts = [m["trades"] for m in all_cell_metrics]
+        all_returns = [m["return_pct"] for m in all_cell_metrics]
+        all_profit_factors = [m["profit_factor"] or 0.0 for m in all_cell_metrics]
         candidate_result = {
             "candidate": cfg["name"],
             "qualified": qualified,
@@ -493,6 +512,8 @@ def main():
             "has_trades_in_every_fold_and_cost": bool(cell_trade_counts) and all(n > 0 for n in cell_trade_counts),
             "worst_stress_return_pct": round(min(stress_returns), 4),
             "worst_stress_profit_factor": round(min(stress_pfs), 4),
+            "worst_return_all_folds_and_costs_pct": round(min(all_returns), 4),
+            "worst_profit_factor_all_folds_and_costs": round(min(all_profit_factors), 4),
         }
         results.append(candidate_result)
         print(
@@ -502,9 +523,9 @@ def main():
             flush=True,
         )
 
-    # Flat 0% results from candidates that never trade must not outrank
-    # candidates with observations. Prefer complete fold/cost coverage and
-    # broader samples before comparing stress performance.
+    # Zero-trade candidates cannot outrank observed candidates. Among candidates
+    # with complete observations, rank by worst return and PF across ALL nine
+    # fold/cost cells before sample size; trade count is not a proxy for quality.
     results.sort(key=_candidate_ranking_key, reverse=True)
     qualified_count = sum(1 for x in results if x["qualified"])
     status = "QUALIFIED" if qualified_count else "BLOCKED"
