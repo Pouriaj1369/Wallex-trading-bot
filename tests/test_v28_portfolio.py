@@ -108,6 +108,23 @@ class V28PortfolioTests(unittest.TestCase):
         self.assertEqual(result["trades"], 1)
         self.assertEqual(result["max_open_positions_seen"], 1)
 
+
+    def test_market_and_exit_diagnostics_include_trade_counts_and_average_pnl(self):
+        candles = flat_candles()
+        candles[155].update({"h": 106.0, "l": 97.0, "c": 102.0})
+        cfg = {
+            "name": "ATTRIBUTION_TEST", "kind": "ema", "fast": 8, "slow": 21,
+            "rsi_low": 0, "rsi_high": 100, "trend": False,
+            "stop_loss": 0.02, "take_profit": 0.04, "max_hold_bars": 20,
+        }
+        with patch.object(v28.v24, "get_signal_series", return_value=signals_with(154)):
+            result = v28.simulate_portfolio([("AAA", candles)], cfg, fee=0, slippage=0)
+        self.assertEqual(result["market_pnl_all"][0]["symbol"], "AAA")
+        self.assertEqual(result["market_pnl_all"][0]["trades"], 1)
+        self.assertEqual(result["exit_reason_breakdown"]["STOP"]["trades"], 1)
+        self.assertLess(result["exit_reason_breakdown"]["STOP"]["average_pnl"], 0.0)
+        self.assertEqual(result["worst_five_loss_concentration_pct"], 100.0)
+
     def test_empty_input_is_safe_error(self):
         with self.assertRaisesRegex(ValueError, "No markets"):
             v28.simulate_portfolio([], {})
