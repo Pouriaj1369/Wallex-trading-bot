@@ -115,3 +115,20 @@ class V28PortfolioTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_train_fraction_controls_chronological_oos_start(self):
+        candles = flat_candles()
+        cfg = {
+            "name": "FOLD_BOUNDARY_TEST", "kind": "ema", "fast": 8, "slow": 21,
+            "rsi_low": 0, "rsi_high": 100, "trend": False,
+            "stop_loss": 0.02, "take_profit": None, "max_hold_bars": 10,
+        }
+        with patch.object(v28.v24, "get_signal_series", return_value=signals_with(154)):
+            early = v28.simulate_portfolio([("AAA", candles)], cfg, fee=0, slippage=0, train_fraction=0.50)
+            late = v28.simulate_portfolio([("AAA", candles)], cfg, fee=0, slippage=0, train_fraction=0.80)
+        self.assertEqual(early["accepted_entries"], 1)
+        self.assertEqual(late["accepted_entries"], 0)
+
+    def test_invalid_train_fraction_fails_closed(self):
+        with self.assertRaisesRegex(ValueError, "train_fraction"):
+            v28.simulate_portfolio([("AAA", flat_candles())], {}, train_fraction=1.0)
