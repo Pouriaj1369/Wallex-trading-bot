@@ -129,6 +129,50 @@ class V28PortfolioTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "train_fraction"):
             v28.simulate_portfolio([("AAA", flat_candles())], {}, train_fraction=1.0)
 
+    def test_ranking_prefers_observed_trades_over_zero_trade_flat_return(self):
+        no_trade = {
+            "qualified": False,
+            "has_trades_in_every_fold_and_cost": False,
+            "minimum_trades_per_fold_and_cost": 0,
+            "total_trades_all_folds_and_costs": 0,
+            "worst_stress_return_pct": 0.0,
+            "worst_stress_profit_factor": 0.0,
+        }
+        losing_but_observed = {
+            "qualified": False,
+            "has_trades_in_every_fold_and_cost": True,
+            "minimum_trades_per_fold_and_cost": 3,
+            "total_trades_all_folds_and_costs": 90,
+            "worst_stress_return_pct": -8.0,
+            "worst_stress_profit_factor": 0.4,
+        }
+        self.assertGreater(
+            v28._candidate_ranking_key(losing_but_observed),
+            v28._candidate_ranking_key(no_trade),
+        )
+
+    def test_ranking_prefers_broader_trade_sample_before_return(self):
+        small_sample = {
+            "qualified": False,
+            "has_trades_in_every_fold_and_cost": True,
+            "minimum_trades_per_fold_and_cost": 1,
+            "total_trades_all_folds_and_costs": 9,
+            "worst_stress_return_pct": 5.0,
+            "worst_stress_profit_factor": 2.0,
+        }
+        broader_sample = {
+            "qualified": False,
+            "has_trades_in_every_fold_and_cost": True,
+            "minimum_trades_per_fold_and_cost": 10,
+            "total_trades_all_folds_and_costs": 90,
+            "worst_stress_return_pct": -2.0,
+            "worst_stress_profit_factor": 0.8,
+        }
+        self.assertGreater(
+            v28._candidate_ranking_key(broader_sample),
+            v28._candidate_ranking_key(small_sample),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
