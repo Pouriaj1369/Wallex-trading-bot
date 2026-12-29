@@ -112,10 +112,6 @@ class V28PortfolioTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "No markets"):
             v28.simulate_portfolio([], {})
 
-
-if __name__ == "__main__":
-    unittest.main()
-
     def test_train_fraction_controls_chronological_oos_start(self):
         candles = flat_candles()
         cfg = {
@@ -132,3 +128,7 @@ if __name__ == "__main__":
     def test_invalid_train_fraction_fails_closed(self):
         with self.assertRaisesRegex(ValueError, "train_fraction"):
             v28.simulate_portfolio([("AAA", flat_candles())], {}, train_fraction=1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
