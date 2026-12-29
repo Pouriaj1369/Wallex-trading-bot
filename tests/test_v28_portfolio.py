@@ -22,7 +22,7 @@ class V28PortfolioTests(unittest.TestCase):
     def test_exact_timestamp_alignment_and_common_panel(self):
         a = flat_candles()
         b = flat_candles()
-        b.pop(20)
+        b = [bar for i, bar in enumerate(b) if not 20 <= i < 50]
         with self.assertRaisesRegex(ValueError, "common timestamp coverage"):
             v28.synchronize_markets([("AAA", a), ("BBB", b)])
 
