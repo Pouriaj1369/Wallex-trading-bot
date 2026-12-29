@@ -39,8 +39,8 @@ def synchronize_markets(market_candles, min_common_coverage=MIN_COMMON_COVERAGE)
     """Align every market on exact common candle timestamps; fail closed on weak overlap."""
     maps = {}
     for symbol, candles in market_candles:
-        if len(candles) < 200:
-            continue
+        # Do not silently drop short markets before measuring overlap: doing so
+        # can make a weak multi-market panel appear perfectly synchronized.
         maps[symbol] = _timestamp_map(candles, symbol)
     if not maps:
         raise ValueError("No markets have enough candles to synchronize")
