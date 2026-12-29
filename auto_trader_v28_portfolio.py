@@ -265,6 +265,34 @@ def simulate_portfolio(
             accepted_entries += 1
             max_open_seen = max(max_open_seen, len(positions))
 
+            # The entry occurs at this bar's open. Its remaining OHLC range must
+            # be eligible to hit the initial stop/target on the same candle.
+            # Resolve ambiguous bars stop-first, matching the portfolio's
+            # conservative fill convention; never defer an entry-bar stop.
+            entry_bar = bars[symbol]
+            entry_stop = params["stop"]
+            entry_target = params["target"]
+            entry_exit_raw, entry_exit_reason = None, None
+            if entry_bar["o"] <= entry_stop:
+                entry_exit_raw, entry_exit_reason = entry_bar["o"], "STOP"
+            elif entry_bar["l"] <= entry_stop:
+                entry_exit_raw, entry_exit_reason = entry_stop, "STOP"
+            elif entry_target is not None and entry_bar["h"] >= entry_target:
+                entry_exit_raw, entry_exit_reason = entry_target, "TARGET"
+
+            if entry_exit_raw is not None:
+                entry_exit_fill = entry_exit_raw * (1 - slippage) * (1 - fee)
+                entry_pnl = qty * (entry_exit_fill - entry_fill)
+                cash += qty * entry_exit_fill
+                low_fill = entry_bar["l"] * (1 - slippage) * (1 - fee)
+                exit_adverse_adjustment += qty * (low_fill - entry_exit_fill)
+                trades.append({
+                    "symbol": symbol, "entry_time": timestamp,
+                    "exit_time": timestamp, "pnl": entry_pnl,
+                    "reason": entry_exit_reason,
+                })
+                del positions[symbol]
+
         # Re-mark after entries so the entry candle contributes to adverse drawdown.
         close_equity = cash
         low_equity = cash + exit_adverse_adjustment
