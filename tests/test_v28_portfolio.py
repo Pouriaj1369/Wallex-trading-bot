@@ -137,6 +137,8 @@ class V28PortfolioTests(unittest.TestCase):
             "total_trades_all_folds_and_costs": 0,
             "worst_stress_return_pct": 0.0,
             "worst_stress_profit_factor": 0.0,
+            "worst_return_all_folds_and_costs_pct": 0.0,
+            "worst_profit_factor_all_folds_and_costs": 0.0,
         }
         losing_but_observed = {
             "qualified": False,
@@ -145,32 +147,34 @@ class V28PortfolioTests(unittest.TestCase):
             "total_trades_all_folds_and_costs": 90,
             "worst_stress_return_pct": -8.0,
             "worst_stress_profit_factor": 0.4,
+            "worst_return_all_folds_and_costs_pct": -8.0,
+            "worst_profit_factor_all_folds_and_costs": 0.4,
         }
         self.assertGreater(
             v28._candidate_ranking_key(losing_but_observed),
             v28._candidate_ranking_key(no_trade),
         )
 
-    def test_ranking_prefers_broader_trade_sample_before_return(self):
-        small_sample = {
+    def test_ranking_prefers_robust_return_before_larger_trade_count(self):
+        larger_losing_sample = {
             "qualified": False,
             "has_trades_in_every_fold_and_cost": True,
-            "minimum_trades_per_fold_and_cost": 1,
-            "total_trades_all_folds_and_costs": 9,
-            "worst_stress_return_pct": 5.0,
-            "worst_stress_profit_factor": 2.0,
+            "minimum_trades_per_fold_and_cost": 20,
+            "worst_return_all_folds_and_costs_pct": -12.0,
+            "worst_profit_factor_all_folds_and_costs": 0.3,
+            "worst_stress_return_pct": -12.0,
         }
-        broader_sample = {
+        smaller_but_less_bad_sample = {
             "qualified": False,
             "has_trades_in_every_fold_and_cost": True,
-            "minimum_trades_per_fold_and_cost": 10,
-            "total_trades_all_folds_and_costs": 90,
+            "minimum_trades_per_fold_and_cost": 5,
+            "worst_return_all_folds_and_costs_pct": -2.0,
+            "worst_profit_factor_all_folds_and_costs": 0.8,
             "worst_stress_return_pct": -2.0,
-            "worst_stress_profit_factor": 0.8,
         }
         self.assertGreater(
-            v28._candidate_ranking_key(broader_sample),
-            v28._candidate_ranking_key(small_sample),
+            v28._candidate_ranking_key(smaller_but_less_bad_sample),
+            v28._candidate_ranking_key(larger_losing_sample),
         )
 
 
