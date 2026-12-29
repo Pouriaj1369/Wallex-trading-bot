@@ -363,6 +363,18 @@ def simulate_portfolio(
     }
 
 
+def _candidate_ranking_key(candidate):
+    """Diagnostic ordering: qualification, complete observations, sample size, then returns."""
+    return (
+        candidate["qualified"],
+        candidate["has_trades_in_every_fold_and_cost"],
+        candidate["minimum_trades_per_fold_and_cost"],
+        candidate["total_trades_all_folds_and_costs"],
+        candidate["worst_stress_return_pct"],
+        candidate["worst_stress_profit_factor"],
+    )
+
+
 def _passes_qualification(fold_results, valid_market_count):
     """Fail-closed gate: every fold must pass under every modeled cost regime."""
     if valid_market_count < QUALIFICATION["minimum_markets"]:
@@ -466,10 +478,19 @@ def main():
             f["cost_scenarios"]["STRESS"]["profit_factor"] or 0.0
             for f in fold_results
         ]
+        all_cell_metrics = [
+            f["cost_scenarios"][scenario]
+            for f in fold_results
+            for scenario in COST_SCENARIOS
+        ]
+        cell_trade_counts = [m["trades"] for m in all_cell_metrics]
         candidate_result = {
             "candidate": cfg["name"],
             "qualified": qualified,
             "folds": fold_results,
+            "minimum_trades_per_fold_and_cost": min(cell_trade_counts, default=0),
+            "total_trades_all_folds_and_costs": sum(cell_trade_counts),
+            "has_trades_in_every_fold_and_cost": bool(cell_trade_counts) and all(n > 0 for n in cell_trade_counts),
             "worst_stress_return_pct": round(min(stress_returns), 4),
             "worst_stress_profit_factor": round(min(stress_pfs), 4),
         }
@@ -481,14 +502,10 @@ def main():
             flush=True,
         )
 
-    results.sort(
-        key=lambda x: (
-            x["qualified"],
-            x["worst_stress_return_pct"],
-            x["worst_stress_profit_factor"],
-        ),
-        reverse=True,
-    )
+    # Flat 0% results from candidates that never trade must not outrank
+    # candidates with observations. Prefer complete fold/cost coverage and
+    # broader samples before comparing stress performance.
+    results.sort(key=_candidate_ranking_key, reverse=True)
     qualified_count = sum(1 for x in results if x["qualified"])
     status = "QUALIFIED" if qualified_count else "BLOCKED"
     report = {
