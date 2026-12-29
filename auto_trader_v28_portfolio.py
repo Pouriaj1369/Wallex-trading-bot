@@ -1,4 +1,5 @@
 """V28 synchronized shared-cash portfolio research. Research only; never places orders."""
+import copy
 import json
 import math
 import time
@@ -436,6 +437,49 @@ def _passes_qualification(fold_results, valid_market_count):
     return True
 
 
+def _build_research_candidates():
+    """Return original candidates plus pre-registered entry/exit sensitivity variants.
+
+    Variants are evaluated independently in every chronological fold and cost
+    scenario. They do not alter the V24 source candidates or qualification gate.
+    """
+    candidates = [copy.deepcopy(cfg) for cfg in v24.CANDIDATES]
+    base = next((cfg for cfg in candidates if cfg["name"] == "DONCHIAN_DI_ATR_CAP_CLOSE65"), None)
+    if base is None:
+        raise ValueError("Required anchor candidate DONCHIAN_DI_ATR_CAP_CLOSE65 is missing")
+
+    variants = []
+    for name, changes in [
+        ("TP060", {"take_profit": 0.06}),
+        ("TP100", {"take_profit": 0.10}),
+        ("STOP035_TP080", {"stop_loss": 0.035, "take_profit": 0.08}),
+        ("ADX30", {"adx_min": 30}),
+        ("ATR_CAP20", {"max_atr_pct": 2.0}),
+        ("ADX30_ATR_CAP20", {"adx_min": 30, "max_atr_pct": 2.0}),
+    ]:
+        cfg = copy.deepcopy(base)
+        cfg["name"] = f"DONCHIAN_DI_ATR_CAP_CLOSE65_{name}"
+        cfg.update(changes)
+        variants.append(cfg)
+
+    for name, stop_multiple, target_multiple in [
+        ("ATR18_TARGET45", 1.8, 4.5),
+        ("ATR22_TARGET66", 2.2, 6.6),
+    ]:
+        cfg = copy.deepcopy(base)
+        cfg["name"] = f"DONCHIAN_DI_ATR_CAP_CLOSE65_{name}"
+        cfg.pop("stop_loss", None)
+        cfg.pop("take_profit", None)
+        cfg["atr_stop_multiple"] = stop_multiple
+        cfg["atr_target_multiple"] = target_multiple
+        variants.append(cfg)
+
+    names = [cfg["name"] for cfg in candidates + variants]
+    if len(names) != len(set(names)):
+        raise ValueError("Duplicate candidate name in research candidate set")
+    return candidates + variants
+
+
 def main():
     raw_markets = v24.fetch_markets()
     selected = v24.select_markets(raw_markets)[:v24.MAX_MARKETS]
@@ -489,7 +533,8 @@ def main():
     timeline, aligned, coverage = synchronize_markets(valid)
     synchronized = [(symbol, candles) for symbol, candles in aligned.items()]
     results = []
-    for cfg in v24.CANDIDATES:
+    research_candidates = _build_research_candidates()
+    for cfg in research_candidates:
         fold_results = []
         for train_fraction in WALK_FORWARD_TRAIN_FRACTIONS:
             fold = {
@@ -537,7 +582,7 @@ def main():
         }
         results.append(candidate_result)
         print(
-            "V29 WALK_FORWARD_COST_GATE",
+            "V31 WALK_FORWARD_COST_GATE",
             cfg["name"],
             json.dumps(candidate_result, sort_keys=True),
             flush=True,
@@ -550,7 +595,7 @@ def main():
     qualified_count = sum(1 for x in results if x["qualified"])
     status = "QUALIFIED" if qualified_count else "BLOCKED"
     report = {
-        "version": 30, "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "version": 31, "generated_utc": datetime.now(timezone.utc).isoformat(),
         "status": status, "research_only": True,
         "portfolio_model": {
             "synchronized_timestamps": True,
@@ -572,6 +617,12 @@ def main():
         "qualification_criteria": QUALIFICATION,
         "qualified_candidates": qualified_count,
         "candidate_results": results,
+        "sensitivity_experiment": {
+            "anchor_candidate": "DONCHIAN_DI_ATR_CAP_CLOSE65",
+            "variant_count": len(research_candidates) - len(v24.CANDIDATES),
+            "variant_dimensions": ["fixed take-profit 6% and 10%", "fixed stop 3.5% with 8% target", "ADX minimum 30", "ATR cap 2.0%", "combined ADX/ATR filters", "ATR stop/target 1.8/4.5 and 2.2/6.6"],
+            "selection_policy": "All variants are pre-registered and evaluated across every fold and cost scenario; no variant is selected from OOS results for live use.",
+        },
         "execution": {
             "entries_enabled": False, "paper_orders": False,
             "real_trading": False, "withdrawals": False, "risk_lock": True,
@@ -589,7 +640,7 @@ def main():
     print(json.dumps({
         "version": 30, "status": status, "valid_markets": len(valid),
         "synchronized_bars": len(timeline), "common_coverage_pct": round(coverage * 100, 3),
-        "candidates": len(results), "qualified_candidates": qualified_count,
+        "candidates": len(results), "original_candidates": len(v24.CANDIDATES), "pre_registered_sensitivity_variants": len(research_candidates) - len(v24.CANDIDATES), "qualified_candidates": qualified_count,
         "best_candidate": results[0] if results else None,
         "execution": report["execution"],
     }, ensure_ascii=False, indent=2), flush=True)
