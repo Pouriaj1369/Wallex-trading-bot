@@ -1,7 +1,10 @@
 """V28 synchronized shared-cash portfolio research. Research only; never places orders."""
 import json
+import math
+import time
 from datetime import datetime, timezone
 from pathlib import Path
+
 import auto_trader_v24 as v24
 
 OUTPUT = Path("auto_trader_v28_portfolio_report.json")
@@ -12,122 +15,282 @@ RISK_FRACTION = 0.005
 MAX_POSITION_FRACTION = 0.20
 MAX_OPEN_POSITIONS = 4
 MIN_MARKETS = 20
+MIN_COMMON_COVERAGE = 0.90
 
 
-def simulate_portfolio(market_candles, cfg, fee=FEE, slippage=SLIPPAGE):
-    """Run one candidate over synchronized markets with shared cash and conservative fills."""
-    prepared = {}
+def _timestamp_map(candles, symbol):
+    """Validate monotonic, unique timestamps and return timestamp -> candle."""
+    result = {}
+    previous = None
+    for bar in candles:
+        ts = bar.get("t")
+        if not isinstance(ts, (int, float)):
+            raise ValueError(f"{symbol}: invalid candle timestamp")
+        if previous is not None and ts <= previous:
+            raise ValueError(f"{symbol}: timestamps must be strictly increasing")
+        if ts in result:
+            raise ValueError(f"{symbol}: duplicate timestamp {ts}")
+        result[ts] = bar
+        previous = ts
+    return result
+
+
+def synchronize_markets(market_candles, min_common_coverage=MIN_COMMON_COVERAGE):
+    """Align every market on exact common candle timestamps; fail closed on weak overlap."""
+    maps = {}
     for symbol, candles in market_candles:
         if len(candles) < 200:
             continue
-        split = int(len(candles) * 0.70)
-        signals = v24.get_signal_series(candles, cfg)
-        prepared[symbol] = {"candles": candles, "signals": signals, "split": split}
+        maps[symbol] = _timestamp_map(candles, symbol)
+    if not maps:
+        raise ValueError("No markets have enough candles to synchronize")
+    common = set.intersection(*(set(x) for x in maps.values()))
+    timeline = sorted(common)
+    min_length = min(len(x) for x in maps.values())
+    coverage = len(timeline) / min_length if min_length else 0.0
+    if len(timeline) < 200 or coverage < min_common_coverage:
+        raise ValueError(
+            f"Fail closed: common timestamp coverage {coverage:.1%} "
+            f"({len(timeline)} bars); require >= {min_common_coverage:.0%} and 200 bars"
+        )
+    aligned = {
+        symbol: [mapping[ts] for ts in timeline]
+        for symbol, mapping in maps.items()
+    }
+    return timeline, aligned, coverage
 
-    events = {}
-    for symbol, item in prepared.items():
-        candles, signals, split = item["candles"], item["signals"], item["split"]
-        for i in range(max(split, 60), len(candles) - 1):
-            t = candles[i + 1]["t"]
-            events.setdefault(t, []).append((symbol, i + 1, bool(signals[i])))
+
+def _entry_exit_parameters(candles, signal_index, cfg, atr_values, exit_ema):
+    """Resolve the same candidate-specific exit schema used by V24."""
+    entry_raw = candles[signal_index + 1]["o"]
+    if entry_raw <= 0:
+        return None
+    max_gap = cfg.get("max_entry_gap_pct")
+    if max_gap is not None:
+        signal_close = candles[signal_index]["c"]
+        if signal_close <= 0 or entry_raw > signal_close * (1 + max_gap):
+            return None
+
+    entry_atr = atr_values[signal_index] if atr_values is not None else None
+    if atr_values is not None and (entry_atr is None or entry_atr <= 0):
+        return None
+
+    stop_pct = cfg.get("stop_loss", v24.STOP_LOSS)
+    target_pct = cfg.get("take_profit", v24.TAKE_PROFIT)
+    stop = (
+        entry_raw - entry_atr * cfg["atr_stop_multiple"]
+        if cfg.get("atr_stop_multiple") is not None
+        else entry_raw * (1 - stop_pct)
+    )
+    target = (
+        entry_raw + entry_atr * cfg["atr_target_multiple"]
+        if cfg.get("atr_target_multiple") is not None
+        else entry_raw * (1 + target_pct) if target_pct is not None else None
+    )
+    if stop <= 0 or stop >= entry_raw or (target is not None and target <= entry_raw):
+        return None
+    return {
+        "entry_raw": entry_raw,
+        "entry_atr": entry_atr,
+        "stop": stop,
+        "target": target,
+        "max_hold": int(cfg.get("max_hold_bars", v24.MAX_HOLD_BARS)),
+        "exit_ema": exit_ema,
+    }
+
+
+def simulate_portfolio(
+    market_candles, cfg, fee=FEE, slippage=SLIPPAGE,
+    min_common_coverage=MIN_COMMON_COVERAGE
+):
+    """Simulate one strategy on an exact-time multi-market panel with shared cash."""
+    timeline, aligned, common_coverage = synchronize_markets(
+        market_candles, min_common_coverage=min_common_coverage
+    )
+    if not aligned:
+        raise ValueError("No synchronized markets")
+    n = len(timeline)
+    split = int(n * 0.70)
+    prepared = {}
+    for symbol, candles in aligned.items():
+        signals = v24.get_signal_series(candles, cfg)
+        if len(signals) != n:
+            raise ValueError(f"{symbol}: signal series length mismatch")
+        atr_values = (
+            v24.atr_series(candles, 14)
+            if any(k in cfg for k in ("atr_stop_multiple", "atr_target_multiple", "atr_trailing_multiple"))
+            else None
+        )
+        exit_period = cfg.get("exit_below_ema") or cfg.get("exit_above_ema")
+        exit_ema = v24.ema_series([x["c"] for x in candles], exit_period) if exit_period else None
+        prepared[symbol] = {
+            "candles": candles, "signals": signals,
+            "atr": atr_values, "exit_ema": exit_ema,
+        }
 
     cash = START_CASH
     positions = {}
     trades = []
-    peak = START_CASH
-    max_dd = 0.0
-    marks = {s: None for s in prepared}
+    peak_equity = START_CASH
+    max_drawdown = 0.0
+    max_open_seen = 0
+    max_exposure_seen = 0.0
+    accepted_entries = 0
 
-    for timestamp in sorted(events):
-        todays = sorted(events[timestamp], key=lambda x: x[0])
-        bars = {s: prepared[s]["candles"][idx] for s, idx, _ in todays}
+    # Every event uses the same timestamp and same aligned index for every market.
+    for signal_index in range(max(split, 60), n - 1):
+        bar_index = signal_index + 1
+        timestamp = timeline[bar_index]
+        bars = {s: item["candles"][bar_index] for s, item in prepared.items()}
 
-        # Conservative OHLC ordering: if stop and target both touch, stop is filled first.
-        for symbol in list(positions):
-            if symbol not in bars:
-                continue
+        # Exit existing positions first. Stop has priority over target on ambiguous OHLC bars.
+        for symbol in sorted(list(positions)):
             p = positions[symbol]
             bar = bars[symbol]
             p["age"] += 1
+            active_stop = p["stop"]
+            trailing_active = False
+            if (
+                p["trailing_activation"] is not None
+                and p["trailing_distance"] is not None
+                and p["highest_high"] >= p["entry_raw"] * (1 + p["trailing_activation"])
+            ):
+                trailing_active = True
+                active_stop = max(active_stop, p["highest_high"] * (1 - p["trailing_distance"]))
+            if p["atr_trailing_multiple"] is not None and p["entry_atr"] is not None:
+                trailing_active = True
+                active_stop = max(
+                    active_stop,
+                    p["highest_high"] - p["entry_atr"] * p["atr_trailing_multiple"],
+                )
+
+            break_even_level = p["entry_fill"] / ((1 - slippage) * (1 - fee))
+            break_even_r = p["break_even_r"]
+            initial_risk = max(p["entry_raw"] - p["stop"], p["entry_raw"] * 0.0001)
+            break_even_active = (
+                break_even_r is not None
+                and p["highest_high"] >= p["entry_raw"] + initial_risk * break_even_r
+            )
+            if break_even_active:
+                active_stop = max(active_stop, break_even_level)
+
             exit_raw, reason = None, None
-            if bar["o"] <= p["stop"]:
-                exit_raw, reason = bar["o"], "GAP_STOP"
-            elif bar["l"] <= p["stop"]:
-                exit_raw, reason = p["stop"], "STOP"
-            elif p["target"] is not None and bar["o"] >= p["target"]:
-                exit_raw, reason = bar["o"], "GAP_TARGET"
+            if bar["o"] <= active_stop:
+                exit_raw = bar["o"]
+                reason = "TRAIL_STOP" if trailing_active else "BREAKEVEN_STOP" if break_even_active else "STOP"
+            elif bar["l"] <= active_stop:
+                exit_raw = active_stop
+                reason = "TRAIL_STOP" if trailing_active else "BREAKEVEN_STOP" if break_even_active else "STOP"
             elif p["target"] is not None and bar["h"] >= p["target"]:
                 exit_raw, reason = p["target"], "TARGET"
-            elif p["age"] >= p["max_hold"]:
+            elif p["exit_ema"] is not None:
+                ema_value = p["exit_ema"][bar_index]
+                if ema_value is not None and p["exit_below_ema"] and bar["c"] < ema_value:
+                    exit_raw, reason = bar["c"], "TREND_EXIT"
+                elif ema_value is not None and p["exit_above_ema"] and bar["c"] > ema_value:
+                    exit_raw, reason = bar["c"], "MEAN_REVERSION_EXIT"
+            if exit_raw is None and p["age"] >= p["max_hold"]:
                 exit_raw, reason = bar["c"], "TIME_EXIT"
+
             if exit_raw is not None:
-                fill = exit_raw * (1 - slippage) * (1 - fee)
-                pnl = p["qty"] * (fill - p["entry_fill"])
-                cash += p["qty"] * fill
-                trades.append({"symbol": symbol, "entry_time": p["entry_time"],
-                               "exit_time": timestamp, "pnl": pnl, "reason": reason})
+                exit_fill = exit_raw * (1 - slippage) * (1 - fee)
+                pnl = p["qty"] * (exit_fill - p["entry_fill"])
+                cash += p["qty"] * exit_fill
+                trades.append({
+                    "symbol": symbol, "entry_time": p["entry_time"],
+                    "exit_time": timestamp, "pnl": pnl, "reason": reason,
+                })
                 del positions[symbol]
+            else:
+                # The current bar's high may only arm a trail on the next completed bar.
+                p["highest_high"] = max(p["highest_high"], bar["h"])
 
-        # Update marks and drawdown after exits.
-        equity = cash
+        # Mark all open positions at liquidation value. Drawdown uses the adverse intrabar low.
+        close_equity = cash
+        low_equity = cash
         for symbol, p in positions.items():
-            bar = bars.get(symbol)
-            price = bar["c"] if bar else p["last_close"]
-            p["last_close"] = price
-            equity += p["qty"] * price * (1 - fee - slippage)
-        peak = max(peak, equity)
-        if peak > 0:
-            max_dd = max(max_dd, (peak - equity) / peak * 100)
-
-        # Entries are processed in deterministic symbol order; one shared cash pool.
-        for symbol, idx, signal in todays:
-            if not signal or symbol in positions or len(positions) >= MAX_OPEN_POSITIONS:
-                continue
             bar = bars[symbol]
-            raw = bar["o"]
-            if raw <= 0 or cash <= 0:
+            close_equity += p["qty"] * bar["c"] * (1 - slippage) * (1 - fee)
+            low_equity += p["qty"] * bar["l"] * (1 - slippage) * (1 - fee)
+        peak_equity = max(peak_equity, close_equity)
+        if peak_equity > 0:
+            max_drawdown = max(max_drawdown, (peak_equity - low_equity) / peak_equity * 100)
+
+        # Deterministic simultaneous entries, with one cash pool and all risk/exposure caps.
+        for symbol in sorted(prepared):
+            item = prepared[symbol]
+            if not item["signals"][signal_index]:
                 continue
-            stop_pct = cfg.get("stop_loss", v24.STOP_LOSS)
-            target_pct = cfg.get("take_profit", v24.TAKE_PROFIT)
-            stop = raw * (1 - stop_pct)
-            target = raw * (1 + target_pct) if target_pct is not None else None
+            if symbol in positions or len(positions) >= MAX_OPEN_POSITIONS or cash <= 0:
+                continue
+            params = _entry_exit_parameters(
+                item["candles"], signal_index, cfg, item["atr"], item["exit_ema"]
+            )
+            if params is None:
+                continue
+            raw = params["entry_raw"]
             entry_fill = raw * (1 + slippage) * (1 + fee)
-            exit_stop_fill = stop * (1 - slippage) * (1 - fee)
-            per_unit_risk = max(entry_fill - exit_stop_fill, entry_fill * 0.0001)
-            equity_now = cash + sum(p["qty"] * p["last_close"] * (1 - fee - slippage)
-                                    for p in positions.values())
+            stop_fill = params["stop"] * (1 - slippage) * (1 - fee)
+            per_unit_risk = max(entry_fill - stop_fill, entry_fill * 0.0001)
+            equity_now = close_equity
             risk_budget = equity_now * RISK_FRACTION
             qty_risk = risk_budget / per_unit_risk
             qty_cap = equity_now * MAX_POSITION_FRACTION / entry_fill
             qty_cash = cash / entry_fill
             qty = min(qty_risk, qty_cap, qty_cash)
-            if qty <= 0:
+            if not math.isfinite(qty) or qty <= 0:
                 continue
             cash -= qty * entry_fill
-            positions[symbol] = {"qty": qty, "entry_fill": entry_fill, "entry_time": timestamp,
-                                 "stop": stop, "target": target,
-                                 "max_hold": int(cfg.get("max_hold_bars", v24.MAX_HOLD_BARS)),
-                                 "age": 0, "last_close": bar["c"]}
+            positions[symbol] = {
+                "qty": qty, "entry_fill": entry_fill, "entry_raw": raw,
+                "entry_time": timestamp, "entry_atr": params["entry_atr"],
+                "stop": params["stop"], "target": params["target"],
+                "max_hold": params["max_hold"], "age": 0,
+                "highest_high": raw,
+                "trailing_activation": cfg.get("trailing_activation"),
+                "trailing_distance": cfg.get("trailing_distance"),
+                "atr_trailing_multiple": cfg.get("atr_trailing_multiple"),
+                "break_even_r": cfg.get("break_even_r"),
+                "exit_ema": item["exit_ema"],
+                "exit_below_ema": cfg.get("exit_below_ema"),
+                "exit_above_ema": cfg.get("exit_above_ema"),
+            }
+            accepted_entries += 1
+            max_open_seen = max(max_open_seen, len(positions))
 
-    # Liquidate remaining positions at their final observed close, including costs.
-    for symbol, p in list(positions.items()):
-        bar = prepared[symbol]["candles"][-1]
-        fill = bar["c"] * (1 - slippage) * (1 - fee)
-        pnl = p["qty"] * (fill - p["entry_fill"])
-        cash += p["qty"] * fill
-        trades.append({"symbol": symbol, "entry_time": p["entry_time"],
-                       "exit_time": bar["t"], "pnl": pnl, "reason": "FINAL_LIQUIDATION"})
+        exposure = sum(
+            p["qty"] * bars[s]["c"] for s, p in positions.items()
+        )
+        if close_equity > 0:
+            max_exposure_seen = max(max_exposure_seen, exposure / close_equity * 100)
+
+    # Liquidate at the final common timestamp, never at per-market unsynchronized closes.
+    final_time = timeline[-1]
+    for symbol in sorted(list(positions)):
+        p = positions.pop(symbol)
+        final_bar = prepared[symbol]["candles"][-1]
+        exit_fill = final_bar["c"] * (1 - slippage) * (1 - fee)
+        pnl = p["qty"] * (exit_fill - p["entry_fill"])
+        cash += p["qty"] * exit_fill
+        trades.append({
+            "symbol": symbol, "entry_time": p["entry_time"],
+            "exit_time": final_time, "pnl": pnl, "reason": "FINAL_LIQUIDATION",
+        })
 
     wins = [x["pnl"] for x in trades if x["pnl"] > 0]
     losses = [-x["pnl"] for x in trades if x["pnl"] < 0]
     gross_profit, gross_loss = sum(wins), sum(losses)
     return {
-        "markets": len(prepared), "trades": len(trades),
+        "markets": len(prepared), "synchronized_bars": n,
+        "common_timestamp_coverage_pct": round(common_coverage * 100, 3),
+        "trades": len(trades), "accepted_entries": accepted_entries,
         "net_pnl": round(cash - START_CASH, 4),
         "return_pct": round((cash / START_CASH - 1) * 100, 4),
         "profit_factor": round(gross_profit / gross_loss, 4) if gross_loss else (None if not gross_profit else 999.0),
         "win_rate_pct": round(len(wins) / len(trades) * 100, 3) if trades else 0.0,
-        "max_drawdown_pct": round(max_dd, 4),
+        "max_drawdown_pct": round(max_drawdown, 4),
+        "max_open_positions_seen": max_open_seen,
+        "max_exposure_pct": round(max_exposure_seen, 4),
         "ending_equity": round(cash, 4),
     }
 
@@ -136,59 +299,102 @@ def main():
     raw_markets = v24.fetch_markets()
     selected = v24.select_markets(raw_markets)[:v24.MAX_MARKETS]
     valid, rejected = [], []
-    for market in selected:
+    for index, market in enumerate(selected):
         symbol = market if isinstance(market, str) else (market.get("symbol") or market.get("s"))
         if not symbol:
             continue
         try:
             status, candles, detail = v24.fetch_ohlc(symbol)
-            if status == "OK" and len(candles) >= v24.MIN_CANDLES:
-                valid.append((symbol, candles))
+            if status != "OK" or len(candles) < v24.MIN_CANDLES:
+                rejected.append({
+                    "symbol": symbol,
+                    "reason": status if status != "OK" else "insufficient_history",
+                    "candles": len(candles), "detail": detail,
+                })
+                continue
+            span_seconds = candles[-1]["t"] - candles[0]["t"]
+            coverage_days = span_seconds / 86400
+            expected_bars = max(1, int(span_seconds // v24.BAR_SECONDS) + 1)
+            density = len(candles) / expected_bars
+            max_gap_hours = max(
+                ((candles[i]["t"] - candles[i - 1]["t"]) / 3600 for i in range(1, len(candles))),
+                default=0.0,
+            )
+            failures = []
+            if coverage_days < v24.MIN_COVERAGE_DAYS:
+                failures.append("coverage")
+            if density < v24.MIN_CANDLE_DENSITY:
+                failures.append("density")
+            if max_gap_hours > v24.MAX_GAP_HOURS:
+                failures.append("gap")
+            if failures:
+                rejected.append({
+                    "symbol": symbol, "reason": ",".join(failures),
+                    "coverage_days": round(coverage_days, 2),
+                    "density_pct": round(density * 100, 2),
+                    "max_gap_hours": round(max_gap_hours, 2),
+                })
             else:
-                rejected.append({"symbol": symbol, "reason": status if status != "OK" else "insufficient_history",
-                                 "candles": len(candles), "detail": detail})
+                valid.append((symbol, candles))
         except Exception as exc:
             rejected.append({"symbol": symbol, "reason": type(exc).__name__})
-    if len(valid) < MIN_MARKETS:
-        raise SystemExit(f"Fail closed: only {len(valid)} valid markets; need {MIN_MARKETS}")
+        if index < len(selected) - 1:
+            time.sleep(v24.PAUSE)
 
+    if len(valid) < MIN_MARKETS:
+        raise SystemExit(f"Fail closed: only {len(valid)} quality markets; need {MIN_MARKETS}")
+
+    # Validate the common panel once before evaluating any strategy.
+    timeline, aligned, coverage = synchronize_markets(valid)
+    synchronized = [(symbol, candles) for symbol, candles in aligned.items()]
     results = []
     for cfg in v24.CANDIDATES:
-        result = simulate_portfolio(valid, cfg)
+        result = simulate_portfolio(synchronized, cfg)
         results.append({"candidate": cfg["name"], **result})
-        print("V28 PORTFOLIO", cfg["name"], json.dumps(result, sort_keys=True))
-    results.sort(key=lambda x: (x["profit_factor"] or 0, x["return_pct"]), reverse=True)
+        print("V28 PORTFOLIO", cfg["name"], json.dumps(result, sort_keys=True), flush=True)
+    results.sort(
+        key=lambda x: (x["profit_factor"] or 0, x["return_pct"]),
+        reverse=True,
+    )
     report = {
         "version": 28, "generated_utc": datetime.now(timezone.utc).isoformat(),
         "status": "BLOCKED", "research_only": True,
         "portfolio_model": {
-            "synchronized_timestamps": True, "shared_cash": True,
+            "synchronized_timestamps": True, "synchronization": "exact timestamp intersection; all assets share each simulated bar",
+            "common_timestamp_coverage_pct": round(coverage * 100, 3),
+            "synchronized_bars": len(timeline), "shared_cash": True,
             "starting_cash": START_CASH, "fee_per_side": FEE,
             "slippage_per_side": SLIPPAGE, "risk_per_trade_pct": RISK_FRACTION * 100,
             "max_position_equity_pct": MAX_POSITION_FRACTION * 100,
             "max_open_positions": MAX_OPEN_POSITIONS,
-            "simultaneous_entry_order": "alphabetical symbol; cash checked before every entry",
+            "simultaneous_entry_order": "alphabetical symbol; cash and risk checked before every entry",
             "ambiguous_ohlc_fill": "stop before target; conservative",
-            "scope": "Each candidate is independently tested as one synchronized portfolio over the same selected markets and chronological 30% OOS period."
+            "candidate_exit_semantics": "V24 ATR stop/target, ATR trailing, percentage trailing, cost-aware break-even, EMA exits, max hold, and entry-gap filter are modeled.",
+            "scope": "Each candidate is independently tested as one shared-cash portfolio over the same exact common timestamps and chronological 30% OOS period.",
         },
         "valid_markets": len(valid), "rejected_markets": rejected,
         "candidate_results": results,
         "qualification": {x["candidate"]: False for x in results},
-        "execution": {"entries_enabled": False, "paper_orders": False,
-                      "real_trading": False, "withdrawals": False, "risk_lock": True},
+        "execution": {
+            "entries_enabled": False, "paper_orders": False,
+            "real_trading": False, "withdrawals": False, "risk_lock": True,
+        },
         "limitations": [
             "Current-market selection may contain survivorship bias; delisted assets are not included.",
-            "OHLC stop/target ordering is ambiguous; conservative stop-first ordering is used.",
-            "This is a research simulator, not a production execution or liquidity model.",
+            "OHLC stop/target ordering is ambiguous; stop-first ordering is conservative.",
+            "The model does not reproduce exchange queue position, order-book liquidity, or partial fills.",
             "No candidate is qualified by V28; V24 qualification remains mandatory.",
-            "Candidate-specific ATR exits, trailing exits and EMA exits are not modeled in V28; V28 uses fixed stop/target defaults or candidate stop/target percentages."
-        ]
+            "Exact timestamp intersection can reduce the market universe; rejected markets and overlap coverage are reported.",
+        ],
     }
     OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps({"version": 28, "status": "BLOCKED", "valid_markets": len(valid),
-                      "candidates": len(results), "best_candidate": results[0] if results else None,
-                      "execution": report["execution"]}, ensure_ascii=False, indent=2))
-    print("V28 RESEARCH ONLY. ALL EXECUTION LOCKED.")
+    print(json.dumps({
+        "version": 28, "status": "BLOCKED", "valid_markets": len(valid),
+        "synchronized_bars": len(timeline), "common_coverage_pct": round(coverage * 100, 3),
+        "candidates": len(results), "best_candidate": results[0] if results else None,
+        "execution": report["execution"],
+    }, ensure_ascii=False, indent=2), flush=True)
+    print("V28 RESEARCH ONLY. ALL EXECUTION LOCKED.", flush=True)
 
 
 if __name__ == "__main__":
