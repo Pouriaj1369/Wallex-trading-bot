@@ -46,8 +46,8 @@ def synchronize_markets(market_candles, min_common_coverage=MIN_COMMON_COVERAGE)
         raise ValueError("No markets have enough candles to synchronize")
     common = set.intersection(*(set(x) for x in maps.values()))
     timeline = sorted(common)
-    min_length = min(len(x) for x in maps.values())
-    coverage = len(timeline) / min_length if min_length else 0.0
+    max_length = max(len(x) for x in maps.values())
+    coverage = len(timeline) / max_length if max_length else 0.0
     if len(timeline) < 200 or coverage < min_common_coverage:
         raise ValueError(
             f"Fail closed: common timestamp coverage {coverage:.1%} "
@@ -144,6 +144,7 @@ def simulate_portfolio(
         bars = {s: item["candles"][bar_index] for s, item in prepared.items()}
 
         # Exit existing positions first. Stop has priority over target on ambiguous OHLC bars.
+        exit_adverse_adjustment = 0.0
         for symbol in sorted(list(positions)):
             p = positions[symbol]
             bar = bars[symbol]
@@ -196,6 +197,9 @@ def simulate_portfolio(
                 exit_fill = exit_raw * (1 - slippage) * (1 - fee)
                 pnl = p["qty"] * (exit_fill - p["entry_fill"])
                 cash += p["qty"] * exit_fill
+                if reason not in ("STOP", "TRAIL_STOP", "BREAKEVEN_STOP"):
+                    low_fill = bar["l"] * (1 - slippage) * (1 - fee)
+                    exit_adverse_adjustment += p["qty"] * (low_fill - exit_fill)
                 trades.append({
                     "symbol": symbol, "entry_time": p["entry_time"],
                     "exit_time": timestamp, "pnl": pnl, "reason": reason,
@@ -207,7 +211,7 @@ def simulate_portfolio(
 
         # Mark all open positions at liquidation value. Drawdown uses the adverse intrabar low.
         close_equity = cash
-        low_equity = cash
+        low_equity = cash + exit_adverse_adjustment
         for symbol, p in positions.items():
             bar = bars[symbol]
             close_equity += p["qty"] * bar["c"] * (1 - slippage) * (1 - fee)
@@ -232,7 +236,10 @@ def simulate_portfolio(
             entry_fill = raw * (1 + slippage) * (1 + fee)
             stop_fill = params["stop"] * (1 - slippage) * (1 - fee)
             per_unit_risk = max(entry_fill - stop_fill, entry_fill * 0.0001)
-            equity_now = close_equity
+            equity_now = cash + sum(
+                p["qty"] * bars[s]["c"] * (1 - slippage) * (1 - fee)
+                for s, p in positions.items()
+            )
             risk_budget = equity_now * RISK_FRACTION
             qty_risk = risk_budget / per_unit_risk
             qty_cap = equity_now * MAX_POSITION_FRACTION / entry_fill
@@ -257,6 +264,17 @@ def simulate_portfolio(
             }
             accepted_entries += 1
             max_open_seen = max(max_open_seen, len(positions))
+
+        # Re-mark after entries so the entry candle contributes to adverse drawdown.
+        close_equity = cash
+        low_equity = cash + exit_adverse_adjustment
+        for symbol, p in positions.items():
+            bar = bars[symbol]
+            close_equity += p["qty"] * bar["c"] * (1 - slippage) * (1 - fee)
+            low_equity += p["qty"] * bar["l"] * (1 - slippage) * (1 - fee)
+        peak_equity = max(peak_equity, close_equity)
+        if peak_equity > 0:
+            max_drawdown = max(max_drawdown, (peak_equity - low_equity) / peak_equity * 100)
 
         exposure = sum(
             p["qty"] * bars[s]["c"] for s, p in positions.items()
