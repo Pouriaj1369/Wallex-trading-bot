@@ -2,6 +2,13 @@ name: Wallex V28 Synchronized Portfolio Research
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'auto_trader_v24.py'
+      - 'auto_trader_v28_portfolio.py'
+      - 'tests/**'
+      - '.github/workflows/AutoTraderV28Portfolio.yml'
   push:
     branches: [main]
     paths:
