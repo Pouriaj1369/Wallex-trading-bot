@@ -1,12 +1,12 @@
 {
   "version": 10,
-  "generated_utc": "2026-12-27T08:29:32.983672+00:00",
+  "generated_utc": "2026-12-29T09:59:43.193019+00:00",
   "lookback_days": 90,
   "train_fraction": 0.7,
-  "markets_selected": 20,
-  "valid_markets": 20,
+  "markets_selected": 34,
+  "valid_markets": 34,
   "history_status_counts": {
-    "OK": 20
+    "OK": 34
   },
   "costs": {
     "fee_per_side": 0.003,
@@ -20,44 +20,44 @@
   },
   "summaries": {
     "EMA_CROSS_RSI": {
-      "markets_tested": 20,
-      "markets_with_oos_trades": 20,
-      "oos_trades": 74,
-      "oos_win_rate_pct": 48.65,
-      "profitable_oos_markets": 8,
-      "average_oos_market_return_pct": 0.133,
-      "median_oos_market_return_pct": -0.15,
-      "average_oos_profit_factor": 16.667,
-      "average_oos_max_drawdown_pct": 1.539,
-      "average_buy_hold_return_pct": 7.963
+      "markets_tested": 34,
+      "markets_with_oos_trades": 34,
+      "oos_trades": 131,
+      "oos_win_rate_pct": 36.64,
+      "profitable_oos_markets": 10,
+      "average_oos_market_return_pct": -0.895,
+      "median_oos_market_return_pct": -0.625,
+      "average_oos_profit_factor": 0.913,
+      "average_oos_max_drawdown_pct": 2.081,
+      "average_buy_hold_return_pct": 3.116
     },
     "TREND_PULLBACK": {
-      "markets_tested": 20,
-      "markets_with_oos_trades": 20,
-      "oos_trades": 93,
-      "oos_win_rate_pct": 30.11,
-      "profitable_oos_markets": 1,
-      "average_oos_market_return_pct": -1.785,
-      "median_oos_market_return_pct": -1.599,
-      "average_oos_profit_factor": 0.87,
-      "average_oos_max_drawdown_pct": 2.425,
-      "average_buy_hold_return_pct": 7.963
+      "markets_tested": 34,
+      "markets_with_oos_trades": 33,
+      "oos_trades": 126,
+      "oos_win_rate_pct": 30.16,
+      "profitable_oos_markets": 3,
+      "average_oos_market_return_pct": -1.299,
+      "median_oos_market_return_pct": -1.312,
+      "average_oos_profit_factor": 3.53,
+      "average_oos_max_drawdown_pct": 2.131,
+      "average_buy_hold_return_pct": 3.116
     },
     "DONCHIAN_BREAKOUT": {
-      "markets_tested": 20,
-      "markets_with_oos_trades": 19,
-      "oos_trades": 65,
-      "oos_win_rate_pct": 44.62,
-      "profitable_oos_markets": 8,
-      "average_oos_market_return_pct": -0.413,
-      "median_oos_market_return_pct": -0.724,
-      "average_oos_profit_factor": 11.514,
-      "average_oos_max_drawdown_pct": 1.683,
-      "average_buy_hold_return_pct": 7.963
+      "markets_tested": 34,
+      "markets_with_oos_trades": 34,
+      "oos_trades": 120,
+      "oos_win_rate_pct": 33.33,
+      "profitable_oos_markets": 7,
+      "average_oos_market_return_pct": -1.15,
+      "median_oos_market_return_pct": -1.196,
+      "average_oos_profit_factor": 9.368,
+      "average_oos_max_drawdown_pct": 2.192,
+      "average_buy_hold_return_pct": 3.116
     }
   },
   "qualification": {
-    "EMA_CROSS_RSI": true,
+    "EMA_CROSS_RSI": false,
     "TREND_PULLBACK": false,
     "DONCHIAN_BREAKOUT": false
   },
