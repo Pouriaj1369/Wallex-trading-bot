@@ -41,6 +41,23 @@ class V28PortfolioTests(unittest.TestCase):
         self.assertLessEqual(result["peak_gross_exposure_pct"], 80.0 + 1e-6)
         self.assertGreater(result["ending_equity"], 0)
 
+
+    def test_zero_trade_candidates_are_not_ranked_as_leaders(self):
+        def row(trades, base, moderate, stress, pf):
+            return {
+                "BASE": {"trades": trades, "return_pct": base, "profit_factor": pf},
+                "MODERATE": {"trades": trades, "return_pct": moderate, "profit_factor": pf},
+                "STRESS": {"trades": trades, "return_pct": stress, "profit_factor": pf},
+            }
+        ranked, zero = v28.rank_candidate_results({
+            "NO_TRADES": row(0, 0.0, 0.0, 0.0, None),
+            "LOSING_ACTIVE": row(45, -2.0, -4.0, -6.0, 0.7),
+            "LESS_BAD_ACTIVE": row(35, -1.0, -2.0, -3.0, 0.9),
+        })
+        self.assertEqual([x["name"] for x in ranked], ["LESS_BAD_ACTIVE", "LOSING_ACTIVE"])
+        self.assertEqual(zero, ["NO_TRADES"])
+        self.assertTrue(all(x["base"]["trades"] > 0 for x in ranked))
+
     def test_no_signal_returns_no_trades(self):
         with patch.object(v28.v24, "get_signal_series", return_value=[False] * 100):
             result = v28.run_shared_cash_portfolio(
