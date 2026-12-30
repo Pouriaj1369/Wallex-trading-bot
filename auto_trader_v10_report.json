@@ -1,6 +1,6 @@
 {
   "version": 10,
-  "generated_utc": "2026-12-29T09:59:43.193019+00:00",
+  "generated_utc": "2026-12-30T09:51:29.461054+00:00",
   "lookback_days": 90,
   "train_fraction": 0.7,
   "markets_selected": 34,
@@ -21,39 +21,39 @@
   "summaries": {
     "EMA_CROSS_RSI": {
       "markets_tested": 34,
-      "markets_with_oos_trades": 34,
-      "oos_trades": 131,
-      "oos_win_rate_pct": 36.64,
-      "profitable_oos_markets": 10,
-      "average_oos_market_return_pct": -0.895,
-      "median_oos_market_return_pct": -0.625,
-      "average_oos_profit_factor": 0.913,
-      "average_oos_max_drawdown_pct": 2.081,
-      "average_buy_hold_return_pct": 3.116
+      "markets_with_oos_trades": 33,
+      "oos_trades": 137,
+      "oos_win_rate_pct": 37.96,
+      "profitable_oos_markets": 11,
+      "average_oos_market_return_pct": -1.11,
+      "median_oos_market_return_pct": -1.142,
+      "average_oos_profit_factor": 3.941,
+      "average_oos_max_drawdown_pct": 2.289,
+      "average_buy_hold_return_pct": 10.204
     },
     "TREND_PULLBACK": {
       "markets_tested": 34,
-      "markets_with_oos_trades": 33,
-      "oos_trades": 126,
-      "oos_win_rate_pct": 30.16,
-      "profitable_oos_markets": 3,
-      "average_oos_market_return_pct": -1.299,
-      "median_oos_market_return_pct": -1.312,
-      "average_oos_profit_factor": 3.53,
-      "average_oos_max_drawdown_pct": 2.131,
-      "average_buy_hold_return_pct": 3.116
+      "markets_with_oos_trades": 32,
+      "oos_trades": 138,
+      "oos_win_rate_pct": 31.16,
+      "profitable_oos_markets": 5,
+      "average_oos_market_return_pct": -1.465,
+      "median_oos_market_return_pct": -1.232,
+      "average_oos_profit_factor": 0.642,
+      "average_oos_max_drawdown_pct": 2.378,
+      "average_buy_hold_return_pct": 10.204
     },
     "DONCHIAN_BREAKOUT": {
       "markets_tested": 34,
-      "markets_with_oos_trades": 34,
-      "oos_trades": 120,
+      "markets_with_oos_trades": 33,
+      "oos_trades": 129,
       "oos_win_rate_pct": 33.33,
       "profitable_oos_markets": 7,
-      "average_oos_market_return_pct": -1.15,
-      "median_oos_market_return_pct": -1.196,
-      "average_oos_profit_factor": 9.368,
-      "average_oos_max_drawdown_pct": 2.192,
-      "average_buy_hold_return_pct": 3.116
+      "average_oos_market_return_pct": -1.466,
+      "median_oos_market_return_pct": -1.214,
+      "average_oos_profit_factor": 6.6,
+      "average_oos_max_drawdown_pct": 2.5,
+      "average_buy_hold_return_pct": 10.204
     }
   },
   "qualification": {
