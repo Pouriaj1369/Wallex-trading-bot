@@ -1,6 +1,14 @@
 name: Wallex Safety Audit
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'wallex_safety_audit.py'
+      - 'risk_config.json'
+      - 'auto_trader_v4_state.json'
+      - 'auto_trader_v9_state.json'
+      - '.github/workflows/WallexSafetyAudit.yml'
   workflow_dispatch:
   schedule:
     - cron: "41 */6 * * *"
