@@ -10,7 +10,8 @@ def sample():
     return {
         "version": 24, "generated_utc": "2026-01-01T00:00:00Z",
         "entries_enabled": False, "paper_orders": False, "real_trading": False, "withdrawals": False,
-        "markets_selected": 25, "valid_markets": 25, "history_quality": {},
+        "markets_selected": 25, "valid_markets": 24, "history_quality": {"AAA": {"candles": 2000, "coverage_days": 360, "bar_density_pct": 98.0, "max_gap_hours": 4}},
+        "rejected_markets": {"BADTMN": "coverage<350d, gap>24h"},
         "candidate_parameters": [{"name": "T", "kind": "trend"}],
         "base_cost_summaries": {"T": {"regime_windows": {
             "BULL": {"windows": 10, "total_trades": 40, "average_strategy_return_pct": 1.0, "average_buy_hold_pct": 0.5},
@@ -42,6 +43,9 @@ class V27Tests(unittest.TestCase):
             self.assertFalse(result["execution"]["real_trading"])
             self.assertFalse(result["execution"]["paper_orders"])
             self.assertTrue(result["execution"]["risk_lock"])
+            self.assertEqual(result["data_quality"]["excluded_markets"], 1)
+            self.assertEqual(result["data_quality"]["excluded_market_details"]["BADTMN"], "coverage<350d, gap>24h")
+            self.assertTrue(any("BADTMN excluded" in warning for warning in result["data_quality_warnings"]))
 
     def test_nonlocked_source_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
