@@ -292,7 +292,7 @@ def main():
 
     ranked, zero_trade_candidates = rank_candidate_results(results)
     ranked_min_30_trades = [x for x in ranked if x["base"]["trades"] >= 30]
-    zero_trade_candidates = sorted(x["name"] for x in ranked_all if x["base"]["trades"] == 0)
+    # Zero-trade names are returned by the ranking helper and never promoted.
     report = {
         "version": 28, "generated_utc": datetime.now(timezone.utc).isoformat(),
         "status": "BLOCKED", "research_only": True, "markets": len(candles),
