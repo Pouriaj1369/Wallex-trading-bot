@@ -233,12 +233,41 @@ def run_shared_cash_portfolio(candles_by_symbol, cfg, fee, slippage, train_fract
     gross_profit = sum(t["pnl"] for t in wins)
     gross_loss = abs(sum(t["pnl"] for t in losses))
     net_pnl = sum(t["pnl"] for t in trades)
+
+    # Equal-weight passive benchmark over the same per-market OOS window.
+    benchmark_returns = []
+    for symbol, market in markets.items():
+        first_oos = market["candles"][market["split"] + 1]
+        final_bar = market["candles"][-1]
+        entry_cost = first_oos["o"] * (1 + slippage) * (1 + fee)
+        exit_value = final_bar["c"] * (1 - slippage) * (1 - fee)
+        if entry_cost > 0:
+            benchmark_returns.append(exit_value / entry_cost - 1)
+    buy_hold_return_pct = (
+        round(sum(benchmark_returns) / len(benchmark_returns) * 100, 3)
+        if benchmark_returns else None
+    )
+
+    market_trade_summary = {}
+    for symbol in sorted(markets):
+        rows = [trade for trade in trades if trade["symbol"] == symbol]
+        market_wins = sum(1 for trade in rows if trade["pnl"] > 0)
+        market_trade_summary[symbol] = {
+            "trades": len(rows),
+            "wins": market_wins,
+            "net_pnl": round(sum(trade["pnl"] for trade in rows), 2),
+            "win_rate_pct": round(market_wins / len(rows) * 100, 2) if rows else 0.0,
+            "average_trade_pnl": round(sum(trade["pnl"] for trade in rows) / len(rows), 2) if rows else 0.0,
+        }
     return {
         "markets": len(markets), "trades": len(trades), "wins": len(wins),
         "win_rate_pct": round(len(wins) / len(trades) * 100, 2) if trades else 0.0,
         "profit_factor": round(gross_profit / gross_loss, 3) if gross_loss else (None if not trades else "infinite"),
         "gross_profit": round(gross_profit, 2), "gross_loss": round(gross_loss, 2),
         "net_pnl": round(net_pnl, 2), "return_pct": round((cash / START_EQUITY - 1) * 100, 3),
+        "buy_hold_equal_weight_return_pct": buy_hold_return_pct,
+        "excess_vs_buy_hold_pct": round((cash / START_EQUITY - 1) * 100 - buy_hold_return_pct, 3) if buy_hold_return_pct is not None else None,
+        "market_trade_summary": market_trade_summary,
         "ending_equity": round(cash, 2), "max_drawdown_pct": round(max_dd, 3),
         "max_open_positions": observed_max_positions, "peak_gross_exposure_pct": round(peak_gross_exposure, 2),
         "capacity_rejections": capacity_rejections,
