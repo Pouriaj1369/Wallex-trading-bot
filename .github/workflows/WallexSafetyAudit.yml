@@ -1,0 +1,42 @@
+name: Wallex Safety Audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 */6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wallex-safety-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile safety audit
+        run: python -m py_compile wallex_safety_audit.py
+
+      - name: Run fail-closed safety audit
+        run: python wallex_safety_audit.py
+
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: wallex-safety-audit-report
+          path: wallex_safety_audit_report.json
+          if-no-files-found: error
+          retention-days: 30
