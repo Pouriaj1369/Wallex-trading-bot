@@ -39,4 +39,15 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add auto_trader_v13_report.json
           git diff --cached --quiet || git commit -m "Update V13 long-history research report"
-          git push
+          # Other workflows may update main while this research job is running.
+          # Rebase the report-only commit and retry bounded pushes on non-fast-forward.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          echo "Unable to publish research report after 5 retries" >&2
+          exit 1
