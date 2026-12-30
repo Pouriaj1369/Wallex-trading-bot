@@ -40,6 +40,10 @@ class V28PortfolioTests(unittest.TestCase):
         self.assertLessEqual(result["max_open_positions"], v28.MAX_OPEN_POSITIONS)
         self.assertLessEqual(result["peak_gross_exposure_pct"], 80.0 + 1e-6)
         self.assertGreater(result["ending_equity"], 0)
+        self.assertIn("buy_hold_equal_weight_return_pct", result)
+        self.assertIn("excess_vs_buy_hold_pct", result)
+        self.assertEqual(set(result["market_trade_summary"]), {"AAA", "BBB"})
+        self.assertEqual(result["market_trade_summary"]["AAA"]["trades"], 1)
 
 
     def test_zero_trade_candidates_are_not_ranked_as_leaders(self):
