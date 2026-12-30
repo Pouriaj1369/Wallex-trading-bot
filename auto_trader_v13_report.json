@@ -1,6 +1,6 @@
 {
   "version": 13,
-  "generated_utc": "2026-12-30T11:08:29.500107+00:00",
+  "generated_utc": "2026-12-30T11:19:16.735828+00:00",
   "lookback_days_requested": 365,
   "train_fraction": 0.7,
   "markets_selected": 20,
@@ -63,17 +63,17 @@
       "hourly_density_pct": 99.97,
       "max_gap_hours": 3.0
     },
-    "XRPTMN": {
-      "candles": 8756,
-      "coverage_days": 364.92,
-      "hourly_density_pct": 99.97,
-      "max_gap_hours": 3.0
-    },
     "SOLTMN": {
       "candles": 8755,
       "coverage_days": 364.92,
       "hourly_density_pct": 99.95,
       "max_gap_hours": 4.0
+    },
+    "XRPTMN": {
+      "candles": 8756,
+      "coverage_days": 364.92,
+      "hourly_density_pct": 99.97,
+      "max_gap_hours": 3.0
     },
     "STRKTMN": {
       "candles": 8730,
@@ -140,8 +140,8 @@
     "ETHTMN": 364.92,
     "TRXTMN": 364.92,
     "XAUTTMN": 364.92,
-    "XRPTMN": 364.92,
     "SOLTMN": 364.92,
+    "XRPTMN": 364.92,
     "DOGETMN": 364.92,
     "BNBTMN": 364.92,
     "DASHTMN": 364.92,
