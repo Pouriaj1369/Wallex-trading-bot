@@ -148,16 +148,18 @@ def select_markets(raw):
 
 
 def fetch_ohlc(symbol):
-    # Wallex UDF may cap each response to roughly 695 hourly bars.
-    # Request overlapping chunks and merge by timestamp to build the full history.
+    # Use overlapping windows so an API boundary cannot silently drop an hourly bar.
+    # A bounded retry handles transient rate limits/network failures without fabricating data.
     end_time = int(time.time())
     start_time = end_time - LOOKBACK_DAYS * 86400
     chunk_seconds = 600 * RAW_BAR_SECONDS
+    chunk_step = chunk_seconds - 2 * RAW_BAR_SECONDS
     candles_by_time = {}
     errors = []
     cursor = start_time
-    chunk_total = (LOOKBACK_DAYS * 86400 + chunk_seconds - 1) // chunk_seconds
+    chunk_total = (LOOKBACK_DAYS * 86400 + chunk_step - 1) // chunk_step
     chunk_index = 0
+
     while cursor < end_time:
         chunk_end = min(cursor + chunk_seconds, end_time)
         params = urllib.parse.urlencode({
@@ -166,47 +168,68 @@ def fetch_ohlc(symbol):
             "from": cursor,
             "to": chunk_end
         })
+        url = HISTORY_URL + "?" + params
         chunk_index += 1
         print(f"HISTORY PROGRESS {symbol}: chunk {chunk_index}/{chunk_total}", flush=True)
-        try:
-            data = request_json(HISTORY_URL + "?" + params)
-            if data.get("s") == "ok":
-                fields = [data.get(k) or [] for k in ("t", "o", "h", "l", "c")]
+
+        data = None
+        for attempt in range(1, 4):
+            try:
+                candidate = request_json(url)
+                if not isinstance(candidate, dict):
+                    raise RuntimeError("Malformed history response")
+                if candidate.get("s") not in ("ok", "no_data", None):
+                    raise RuntimeError(str(candidate.get("errmsg", candidate.get("s", "history API error")))[:100])
+                data = candidate
+                break
+            except urllib.error.HTTPError as exc:
+                errors.append(f"chunk {chunk_index} HTTP {exc.code} attempt {attempt}/3")
+            except Exception as exc:
+                errors.append(f"chunk {chunk_index} {str(exc)[:80]} attempt {attempt}/3")
+            if attempt < 3:
+                time.sleep(attempt * 0.5)
+
+        if data and data.get("s") == "ok":
+            fields = [data.get(k) or [] for k in ("t", "o", "h", "l", "c")]
+            if not all(isinstance(values, list) for values in fields):
+                errors.append(f"chunk {chunk_index} malformed OHLC arrays")
+            else:
                 for values in zip(*fields):
-                    stamp, opn, high, low, close = values
-                    stamp = int(stamp)
-                    opn, high, low, close = map(float, (opn, high, low, close))
+                    try:
+                        stamp, opn, high, low, close = values
+                        stamp = int(stamp)
+                        opn, high, low, close = map(float, (opn, high, low, close))
+                    except (TypeError, ValueError):
+                        errors.append(f"chunk {chunk_index} invalid candle")
+                        continue
                     if stamp + RAW_BAR_SECONDS > end_time or min(opn, high, low, close) <= 0:
                         continue
                     if high < max(opn, close, low) or low > min(opn, close, high):
+                        errors.append(f"chunk {chunk_index} invalid OHLC range")
                         continue
                     candles_by_time[stamp] = {"t": stamp, "o": opn, "h": high, "l": low, "c": close}
-            elif data.get("s") not in (None, "no_data"):
-                errors.append(str(data.get("errmsg", data.get("s", "unknown")))[:100])
-        except urllib.error.HTTPError as exc:
-            errors.append(f"HTTP {exc.code}")
-        except Exception as exc:
-            errors.append(str(exc)[:100])
-        cursor = chunk_end
+
+        cursor = min(cursor + chunk_step, end_time)
         print(f"HISTORY CHUNK DONE {symbol}: {chunk_index}/{chunk_total}; candles={len(candles_by_time)}; errors={len(errors)}", flush=True)
         if cursor < end_time:
-            time.sleep(0.04)
+            time.sleep(PAUSE)
 
     hourly = [candles_by_time[t] for t in sorted(candles_by_time)]
     if not hourly:
-        return "FETCH_ERROR", [], "; ".join(errors[:3])
+        return "FETCH_ERROR", [], "; ".join(errors[:5]) or "No hourly candles returned"
 
-    # Aggregate completed UTC-aligned 1h candles into genuine 4h OHLC bars.
+    # Aggregate only complete UTC-aligned 4h bars; never synthesize missing OHLC.
     buckets = {}
     for bar in hourly:
         bucket = (bar["t"] // BAR_SECONDS) * BAR_SECONDS
         buckets.setdefault(bucket, []).append(bar)
     candles = []
+    incomplete_buckets = 0
     for bucket in sorted(buckets):
         group = sorted(buckets[bucket], key=lambda x: x["t"])
-        if len(group) != 4:
-            continue
-        if any(group[i]["t"] - group[i - 1]["t"] != RAW_BAR_SECONDS for i in range(1, 4)):
+        expected = [bucket + i * RAW_BAR_SECONDS for i in range(4)]
+        if len(group) != 4 or [x["t"] for x in group] != expected:
+            incomplete_buckets += 1
             continue
         candles.append({
             "t": bucket,
@@ -216,10 +239,13 @@ def fetch_ohlc(symbol):
             "c": group[-1]["c"],
         })
     if not candles:
-        return "FETCH_ERROR", [], "No complete 4-hour bars after aggregation; " + "; ".join(errors[:3])
-    print(f"HISTORY AGGREGATED {symbol}: hourly={len(hourly)}; four_hour={len(candles)}", flush=True)
-    return "OK", candles, ("; ".join(errors[:3]) if errors else "")
-
+        detail = f"No complete 4-hour bars; hourly={len(hourly)}; incomplete_buckets={incomplete_buckets}"
+        return "FETCH_ERROR", [], detail + ("; " + "; ".join(errors[:3]) if errors else "")
+    print(f"HISTORY AGGREGATED {symbol}: hourly={len(hourly)}; four_hour={len(candles)}; incomplete_buckets={incomplete_buckets}; errors={len(errors)}", flush=True)
+    detail = f"hourly={len(hourly)}; incomplete_4h_buckets={incomplete_buckets}"
+    if errors:
+        detail += "; fetch_warnings=" + "; ".join(errors[:3])
+    return "OK", candles, detail
 
 def ema(values, period):
     if len(values) < period:
