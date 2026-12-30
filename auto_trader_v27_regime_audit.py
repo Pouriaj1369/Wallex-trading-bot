@@ -100,15 +100,28 @@ def main():
 
     valid_markets = int(number(data.get("valid_markets")) or 0)
     selected_markets = int(number(data.get("markets_selected")) or 0)
+    history_quality = data.get("history_quality") if isinstance(data.get("history_quality"), dict) else {}
+    rejected_markets = data.get("rejected_markets") if isinstance(data.get("rejected_markets"), dict) else {}
+    rejection_reason_counts = {}
+    for symbol, reason in rejected_markets.items():
+        reason_text = str(reason)
+        category = reason_text.split(";", 1)[0].strip() or "unspecified"
+        rejection_reason_counts[category] = rejection_reason_counts.get(category, 0) + 1
+        data_warnings.append(f"{symbol} excluded: {reason_text}")
     if valid_markets < selected_markets:
         data_warnings.append(f"{selected_markets - valid_markets} selected markets were excluded from valid history.")
     if valid_markets < 20:
         data_warnings.append("Fewer than 20 valid markets; cross-market conclusions are weak.")
-    for name, quality in (data.get("history_quality") or {}).items():
-        if number(quality.get("bar_density_pct")) is not None and quality["bar_density_pct"] < 95:
-            data_warnings.append(f"{name}: bar density below 95%.")
-        if number(quality.get("max_gap_hours")) is not None and quality["max_gap_hours"] > 24:
-            data_warnings.append(f"{name}: history gap exceeds 24 hours.")
+    for name, quality in history_quality.items():
+        if not isinstance(quality, dict):
+            data_warnings.append(f"{name}: malformed history-quality record.")
+            continue
+        density = number(quality.get("bar_density_pct"))
+        max_gap = number(quality.get("max_gap_hours"))
+        if density is not None and density < 95:
+            data_warnings.append(f"{name}: bar density below 95% ({density:.2f}%).")
+        if max_gap is not None and max_gap > 24:
+            data_warnings.append(f"{name}: history gap exceeds 24 hours ({max_gap:.2f}h).")
 
     report = {
         "version": 27,
@@ -119,6 +132,14 @@ def main():
         "research_only": True,
         "candidate_count": len(results),
         "valid_markets": valid_markets,
+        "data_quality": {
+            "selected_markets": selected_markets,
+            "valid_markets": valid_markets,
+            "excluded_markets": len(rejected_markets),
+            "rejection_reason_counts": rejection_reason_counts,
+            "excluded_market_details": rejected_markets,
+            "per_market_history_quality": history_quality,
+        },
         "data_quality_warnings": sorted(set(data_warnings)),
         "methodology": {
             "oos_regime_windows": "V24 labels completed OOS windows by their realized price move; descriptive only, not a tradable signal.",
@@ -138,7 +159,9 @@ def main():
             "Investigate only regime/candidate combinations with sufficient window and trade counts; require a new untouched holdout.",
             "Build a synchronized portfolio simulator with shared cash, simultaneous signals, exposure caps, realistic spread/fees, and conservative fill ordering.",
             "Add historical inactive/delisted markets where reliable data exists.",
-            "Keep the original V24 thresholds unchanged; do not optimize on the final holdout."
+            "Keep the original V24 thresholds unchanged; do not optimize on the final holdout.",
+            "Retry transient hourly-history requests with overlapping time windows; keep incomplete 4h buckets excluded rather than synthesizing candles.",
+            "Use the per-market exclusion details to distinguish API fetch failures from genuine sparse or incomplete market history."
         ],
         "execution": {
             "entries_enabled": False,
