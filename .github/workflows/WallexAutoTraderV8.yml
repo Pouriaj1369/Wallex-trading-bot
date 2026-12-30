@@ -38,4 +38,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add auto_trader_v8_state.json
           git diff --cached --quiet || git commit -m "Update V8 diagnostic paper state"
-          git push
+          # Other paper workflows may update main while this scan is running.
+          # Rebase the state-only commit onto the latest main and retry a bounded
+          # number of times instead of failing on a non-fast-forward push.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          echo "Unable to publish V8 state after 5 retries" >&2
+          exit 1
