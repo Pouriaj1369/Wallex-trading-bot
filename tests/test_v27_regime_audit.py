@@ -43,7 +43,7 @@ class V27Tests(unittest.TestCase):
             self.assertFalse(result["execution"]["real_trading"])
             self.assertFalse(result["execution"]["paper_orders"])
             self.assertTrue(result["execution"]["risk_lock"])
-            self.assertEqual(result["data_quality"]["excluded_markets"], 1)
+            self.assertEqual(result["data_quality"]["excluded_markets"], 2)
             self.assertEqual(result["data_quality"]["excluded_market_details"]["BADTMN"], "OK; candles=1756; hourly=7030; incomplete_4h_buckets=2")
             self.assertEqual(result["data_quality"]["rejection_reason_counts"]["INSUFFICIENT_CANDLES"], 1)
             self.assertEqual(result["data_quality"]["rejection_reason_counts"]["INSUFFICIENT_HISTORY"], 1)
