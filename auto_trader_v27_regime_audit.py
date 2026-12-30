@@ -105,9 +105,23 @@ def main():
     rejection_reason_counts = {}
     for symbol, reason in rejected_markets.items():
         reason_text = str(reason)
-        category = reason_text.split(";", 1)[0].strip() or "unspecified"
+        if reason_text.startswith("API_FETCH_ERROR:"):
+            category = "API_FETCH_ERROR"
+        elif reason_text.startswith("INSUFFICIENT_HISTORY:"):
+            category = "INSUFFICIENT_HISTORY"
+        elif reason_text.startswith("QUALITY:"):
+            category = "QUALITY"
+        elif reason_text.startswith("OK;") and "candles=" in reason_text:
+            # Backward-compatible classification for reports generated before V28.
+            category = "INSUFFICIENT_CANDLES"
+        elif "gap>" in reason_text:
+            category = "GAP"
+        elif "coverage<" in reason_text:
+            category = "COVERAGE"
+        else:
+            category = reason_text.split(":", 1)[0].split(";", 1)[0].strip() or "UNSPECIFIED"
         rejection_reason_counts[category] = rejection_reason_counts.get(category, 0) + 1
-        data_warnings.append(f"{symbol} excluded: {reason_text}")
+        data_warnings.append(f"{symbol} excluded [{category}]: {reason_text}")
     if valid_markets < selected_markets:
         data_warnings.append(f"{selected_markets - valid_markets} selected markets were excluded from valid history.")
     if valid_markets < 20:
@@ -137,6 +151,8 @@ def main():
             "valid_markets": valid_markets,
             "excluded_markets": len(rejected_markets),
             "rejection_reason_counts": rejection_reason_counts,
+            "history_status_counts": data.get("history_status_counts", {}),
+            "history_quality_thresholds": data.get("history_quality_thresholds", {}),
             "excluded_market_details": rejected_markets,
             "per_market_history_quality": history_quality,
         },
