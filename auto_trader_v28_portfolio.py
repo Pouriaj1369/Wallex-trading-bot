@@ -254,6 +254,25 @@ def run_shared_cash_portfolio(candles_by_symbol, cfg, fee, slippage, train_fract
     }
 
 
+
+def rank_candidate_results(results):
+    """Rank only candidates with executed trades; return zero-trade diagnostics separately."""
+    all_rows = [
+        {"name": name, "base": costs["BASE"], "moderate": costs["MODERATE"], "stress": costs["STRESS"]}
+        for name, costs in results.items()
+    ]
+    active = sorted(
+        [x for x in all_rows if x["base"]["trades"] > 0],
+        key=lambda x: (
+            x["stress"]["return_pct"], x["moderate"]["return_pct"], x["base"]["return_pct"],
+            x["stress"]["profit_factor"] if isinstance(x["stress"]["profit_factor"], (int, float)) else -1,
+        ),
+        reverse=True,
+    )
+    return active, [x["name"] for x in all_rows if x["base"]["trades"] == 0]
+
+
+
 def main():
     if not CACHE.exists():
         raise SystemExit("Missing V24 candle cache; V28 must run after V24 in the same workflow.")
@@ -271,22 +290,7 @@ def main():
             results[cfg["name"]][scenario["name"]] = result
         print("V28 PORTFOLIO", cfg["name"], json.dumps(results[cfg["name"]], sort_keys=True), flush=True)
 
-    ranked_all = [
-        {"name": name, "base": costs["BASE"], "moderate": costs["MODERATE"], "stress": costs["STRESS"]}
-        for name, costs in results.items()
-    ]
-    # Zero-trade candidates are diagnostics, not leaders. Keep them in a separate list
-    # so they cannot appear above strategies that actually executed trades.
-    ranked = sorted(
-        [x for x in ranked_all if x["base"]["trades"] > 0],
-        key=lambda x: (
-            x["stress"]["return_pct"],
-            x["moderate"]["return_pct"],
-            x["base"]["return_pct"],
-            x["stress"]["profit_factor"] if isinstance(x["stress"]["profit_factor"], (int, float)) else -1,
-        ),
-        reverse=True,
-    )
+    ranked, zero_trade_candidates = rank_candidate_results(results)
     ranked_min_30_trades = [x for x in ranked if x["base"]["trades"] >= 30]
     zero_trade_candidates = sorted(x["name"] for x in ranked_all if x["base"]["trades"] == 0)
     report = {
