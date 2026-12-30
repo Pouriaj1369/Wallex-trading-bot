@@ -2,6 +2,10 @@ name: Wallex Auto Trader V8 Diagnostic Paper
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/WallexAutoTraderV8.yml"
+      - "auto_trader_v8.py"
   schedule:
     - cron: "7 * * * *"
 
