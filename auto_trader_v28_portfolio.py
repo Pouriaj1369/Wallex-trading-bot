@@ -271,16 +271,29 @@ def main():
             results[cfg["name"]][scenario["name"]] = result
         print("V28 PORTFOLIO", cfg["name"], json.dumps(results[cfg["name"]], sort_keys=True), flush=True)
 
+    ranked_all = [
+        {"name": name, "base": costs["BASE"], "moderate": costs["MODERATE"], "stress": costs["STRESS"]}
+        for name, costs in results.items()
+    ]
+    # Zero-trade candidates are diagnostics, not leaders. Keep them in a separate list
+    # so they cannot appear above strategies that actually executed trades.
     ranked = sorted(
-        [{"name": name, "base": costs["BASE"], "moderate": costs["MODERATE"], "stress": costs["STRESS"]}
-         for name, costs in results.items()],
-        key=lambda x: (x["base"]["return_pct"], x["base"]["profit_factor"] if isinstance(x["base"]["profit_factor"], (int, float)) else -1),
+        [x for x in ranked_all if x["base"]["trades"] > 0],
+        key=lambda x: (
+            x["stress"]["return_pct"],
+            x["moderate"]["return_pct"],
+            x["base"]["return_pct"],
+            x["stress"]["profit_factor"] if isinstance(x["stress"]["profit_factor"], (int, float)) else -1,
+        ),
         reverse=True,
     )
+    ranked_min_30_trades = [x for x in ranked if x["base"]["trades"] >= 30]
+    zero_trade_candidates = sorted(x["name"] for x in ranked_all if x["base"]["trades"] == 0)
     report = {
         "version": 28, "generated_utc": datetime.now(timezone.utc).isoformat(),
         "status": "BLOCKED", "research_only": True, "markets": len(candles),
-        "candidate_count": len(results), "train_fraction": TRAIN_FRACTION,
+        "candidate_count": len(results), "nonzero_trade_candidate_count": len(ranked),
+        "min_30_trade_candidate_count": len(ranked_min_30_trades), "train_fraction": TRAIN_FRACTION,
         "portfolio_model": {
             "initial_shared_cash": START_EQUITY, "max_open_positions": MAX_OPEN_POSITIONS,
             "max_position_equity_pct": MAX_POSITION_EQUITY_FRACTION * 100,
@@ -289,6 +302,9 @@ def main():
             "synchronized_timestamps": True, "one_shared_cash_pool": True,
         },
         "results": results, "ranked_for_research_only": ranked[:15],
+        "ranked_min_30_trades_for_research_only": ranked_min_30_trades[:15],
+        "zero_trade_candidate_count": len(zero_trade_candidates),
+        "zero_trade_candidates": zero_trade_candidates,
         "limitations": [
             "This is a synchronized portfolio diagnostic, not a qualification gate.",
             "Candidate selection and thresholds have already been explored on related history; a new untouched holdout is required.",
@@ -301,6 +317,7 @@ def main():
     }
     OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"version": 28, "status": "BLOCKED", "markets": len(candles), "candidates": len(results),
+                      "nonzero_trade_candidates": len(ranked), "zero_trade_candidates": len(zero_trade_candidates),
                       "top_research_only": [{"name": x["name"], "base_return_pct": x["base"]["return_pct"],
                                              "stress_return_pct": x["stress"]["return_pct"],
                                              "stress_pf": x["stress"]["profit_factor"]} for x in ranked[:5]],
