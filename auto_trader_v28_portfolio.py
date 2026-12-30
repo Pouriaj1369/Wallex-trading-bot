@@ -211,6 +211,8 @@ def run_shared_cash_portfolio(candles_by_symbol, cfg, fee, slippage, train_fract
                 if immediate_reason:
                     cash = _close_position(symbol, pos, immediate_raw, immediate_reason, timestamp, cash, fee, slippage, trades)
                     del positions[symbol]
+                else:
+                    pos["highest_high"] = max(pos["highest_high"], bar["h"])
             observed_max_positions = max(observed_max_positions, len(positions))
 
         equity = _equity(cash, positions, fee, slippage)
