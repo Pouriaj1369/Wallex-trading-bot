@@ -1017,12 +1017,12 @@ def main():
     for idx, symbol in enumerate(markets, 1):
         status, candles, error = fetch_ohlc(symbol)
         status_counts[status] = status_counts.get(status, 0) + 1
-        if status != "OK" or len(candles) < MIN_CANDLES:
-            reason = f"{status}; candles={len(candles)}; {error}"
+        if status != "OK":
+            reason = f"API_FETCH_ERROR: {status}; {error}; candles={len(candles)}"
             rejected_markets[symbol] = reason
             print(f"SKIP {symbol}: {reason}")
         else:
-            span_seconds = candles[-1]["t"] - candles[0]["t"]
+            span_seconds = candles[-1]["t"] - candles[0]["t"] if len(candles) > 1 else 0
             coverage_days = span_seconds / 86400
             expected_bars = max(1, int(span_seconds // BAR_SECONDS) + 1)
             density = len(candles) / expected_bars
@@ -1038,6 +1038,8 @@ def main():
             }
             history_quality[symbol] = quality
             failures = []
+            if len(candles) < MIN_CANDLES:
+                failures.append(f"candles<{MIN_CANDLES}")
             if coverage_days < MIN_COVERAGE_DAYS:
                 failures.append(f"coverage<{MIN_COVERAGE_DAYS}d")
             if density < MIN_CANDLE_DENSITY:
@@ -1045,7 +1047,7 @@ def main():
             if max_gap_hours > MAX_GAP_HOURS:
                 failures.append(f"gap>{MAX_GAP_HOURS}h")
             if failures:
-                reason = ", ".join(failures)
+                reason = "INSUFFICIENT_HISTORY: " + ", ".join(failures)
                 rejected_markets[symbol] = reason
                 print(f"SKIP {symbol}: {reason}; quality={json.dumps(quality, sort_keys=True)}")
             else:
@@ -1059,6 +1061,19 @@ def main():
     print("REJECTED MARKETS:", json.dumps(rejected_markets, sort_keys=True))
     if not valid:
         raise RuntimeError("No markets met the 365-day history requirement")
+
+    # Persist the exact validated candle set for the synchronized shared-cash
+    # portfolio pass later in this same workflow. This file is an artifact only.
+    cache_payload = {
+        "version": 1,
+        "source_report_version": 24,
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "symbols": {symbol: candles for symbol, candles in valid}
+    }
+    Path("auto_trader_v24_candles.json").write_text(
+        json.dumps(cache_payload, separators=(",", ":")), encoding="utf-8"
+    )
+    print("VALIDATED CANDLE CACHE SAVED:", len(valid), "markets")
 
     split_by_symbol = {symbol: int(len(candles) * TRAIN_FRACTION) for symbol, candles in valid}
     base_results = {cfg["name"]: [] for cfg in CANDIDATES}
