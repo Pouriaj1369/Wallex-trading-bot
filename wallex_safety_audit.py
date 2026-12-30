@@ -52,12 +52,21 @@ def main():
     max_order = finite_number(config.get("max_order_tmn"), "max_order_tmn")
     max_positions = finite_number(config.get("max_open_positions"), "max_open_positions")
     max_drawdown = finite_number(config.get("paper_max_total_drawdown_tmn"), "paper_max_total_drawdown_tmn")
+    daily_loss = finite_number(config.get("max_daily_loss_tmn"), "max_daily_loss_tmn")
+    stop_loss_pct = finite_number(config.get("stop_loss_percent"), "stop_loss_percent")
+    entry_pause = finite_number(config.get("paper_entry_pause_drawdown_tmn"), "paper_entry_pause_drawdown_tmn")
     if max_order > 100000:
         failures.append("max_order_tmn exceeds 100,000 TMN")
     if max_positions > 1:
         failures.append("max_open_positions exceeds 1")
     if max_drawdown <= 0:
         failures.append("paper_max_total_drawdown_tmn must be positive")
+    if daily_loss <= 0:
+        failures.append("max_daily_loss_tmn must be positive")
+    if not 0 < stop_loss_pct <= 10:
+        failures.append("stop_loss_percent must be greater than 0 and no more than 10")
+    if not 0 < entry_pause <= max_drawdown:
+        failures.append("paper_entry_pause_drawdown_tmn must be positive and no greater than the hard drawdown limit")
 
     initial = finite_number(v4.get("initial_tmn"), "V4 initial_tmn")
     cash = finite_number(v4.get("cash_tmn"), "V4 cash_tmn")
@@ -84,8 +93,8 @@ def main():
     if v9.get("risk_lock") is not True:
         failures.append("V9 risk_lock must remain true")
     qualifications = v9.get("strategy_qualification")
-    if not isinstance(qualifications, dict) or any(value is not False for value in qualifications.values()):
-        failures.append("V9 must not report any strategy as qualified")
+    if not isinstance(qualifications, dict) or not qualifications or any(value is not False for value in qualifications.values()):
+        failures.append("V9 must contain explicit false qualification results for every tested strategy")
 
     report = {
         "version": 1,
@@ -100,15 +109,21 @@ def main():
             "v4_equity_tmn": round(equity, 2),
             "v4_drawdown_tmn": round(drawdown, 2),
             "v4_hard_drawdown_limit_tmn": max_drawdown,
+            "daily_loss_limit_tmn": daily_loss,
+            "stop_loss_percent": stop_loss_pct,
+            "entry_pause_drawdown_tmn": entry_pause,
+            "max_order_tmn": max_order,
+            "max_open_positions": int(max_positions),
+            "v4_drawdown_limit_breached": drawdown >= max_drawdown,
             "v9_entries_disabled": v9.get("entries_enabled") is False,
-            "v9_strategies_unqualified": isinstance(qualifications, dict) and all(v is False for v in qualifications.values()),
+            "v9_strategies_unqualified": isinstance(qualifications, dict) and bool(qualifications) and all(v is False for v in qualifications.values()),
         },
         "failures": failures,
         "execution": {
             "paper_orders": False,
             "real_trading": False,
             "withdrawals": False,
-            "risk_lock": True,
+            "risk_lock": v4_locked and v9.get("risk_lock") is True,
         },
         "note": "Audit only. It does not reset risk locks or enable execution.",
     }
