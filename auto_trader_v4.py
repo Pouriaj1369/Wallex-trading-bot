@@ -16,7 +16,7 @@ INITIAL_TMN = 1_500_000.0
 INITIAL_USDT = 0.00425
 
 # Keep V4 paper risk limits aligned with risk_config.json.
-MAX_ORDER_TMN = 100_000.0
+MAX_ORDER_TMN = 25_000.0
 MAX_POSITIONS = 1
 MAX_DAILY_LOSS_TMN = 20_000.0
 TOTAL_DRAWDOWN_ENTRY_PAUSE_TMN = 45_000.0
@@ -33,7 +33,14 @@ MIN_VOLUME_USDT = 10_000
 
 MIN_24H_CHANGE = 0.5
 MAX_24H_CHANGE = 8.0
-MIN_SCAN_RISE = 0.0015
+# Require a modest, sustained move across three timed observations.
+MIN_TREND_RISE = 0.001
+MAX_TREND_RISE = 0.01
+MAX_SINGLE_SCAN_RISE = 0.005
+MIN_ENTRY_24H_CHANGE = 0.2
+MAX_ENTRY_24H_CHANGE = 5.0
+MIN_OBSERVATION_GAP_SECONDS = 300
+MAX_OBSERVATION_GAP_SECONDS = 2700
 
 EXCLUDED = {"USDT", "USDC", "DAI", "EUR", "TRY"}
 
@@ -56,6 +63,7 @@ def new_state():
         "trade_history": [],
         "cooldowns": {},
         "previous_prices": {},
+        "entry_observations": {},
         "scan_number": 0,
         "daily_date": today(),
         "daily_start_tmn": INITIAL_TMN,
@@ -80,6 +88,7 @@ def load_state():
     state.setdefault("trade_history", [])
     state.setdefault("cooldowns", {})
     state.setdefault("previous_prices", {})
+    state.setdefault("entry_observations", {})
     state.setdefault("scan_number", 0)
     state.setdefault("risk_lock", False)
     state.setdefault("price_data_incomplete", False)
@@ -170,6 +179,80 @@ def apply_price_data_guard(state, prices):
         state["price_data_incomplete"] = True
         state["risk_lock"] = True
     return missing
+
+
+def build_entry_candidates(parsed, state, scan_time=None):
+    """Require three timed, monotonic observations; reject stale or spike-like moves."""
+    scan_time = scan_time or now()
+    observations = state.setdefault("entry_observations", {})
+    candidates = []
+
+    for symbol, market in parsed.items():
+        if market.get("quote") != "TMN":
+            continue
+
+        change = market.get("change", 0)
+        if not (MIN_ENTRY_24H_CHANGE <= change <= MAX_ENTRY_24H_CHANGE):
+            observations.pop(symbol, None)
+            continue
+
+        price = market.get("price", 0)
+        if price <= 0:
+            observations.pop(symbol, None)
+            continue
+
+        history = observations.get(symbol, [])
+        valid_history = []
+        for point in history[-2:]:
+            try:
+                point_time = datetime.fromisoformat(point["time"])
+                point_price = float(point["price"])
+                age = (scan_time - point_time).total_seconds()
+                if point_price > 0 and 0 < age <= MAX_OBSERVATION_GAP_SECONDS:
+                    valid_history.append({"time": point_time.isoformat(), "price": point_price})
+            except (KeyError, TypeError, ValueError):
+                continue
+
+        if valid_history:
+            last_time = datetime.fromisoformat(valid_history[-1]["time"])
+            gap = (scan_time - last_time).total_seconds()
+            if gap < MIN_OBSERVATION_GAP_SECONDS:
+                observations[symbol] = valid_history
+                continue
+            if gap > MAX_OBSERVATION_GAP_SECONDS:
+                valid_history = []
+
+        valid_history.append({"time": scan_time.isoformat(), "price": price})
+        observations[symbol] = valid_history[-3:]
+
+        if len(valid_history) < 3:
+            continue
+
+        points = valid_history[-3:]
+        prices = [point["price"] for point in points]
+        gaps = [
+            (datetime.fromisoformat(points[i]["time"]) -
+             datetime.fromisoformat(points[i - 1]["time"])).total_seconds()
+            for i in (1, 2)
+        ]
+        if any(g < MIN_OBSERVATION_GAP_SECONDS or g > MAX_OBSERVATION_GAP_SECONDS for g in gaps):
+            continue
+        if not (prices[0] < prices[1] < prices[2]):
+            continue
+
+        total_rise = prices[2] / prices[0] - 1
+        last_rise = prices[2] / prices[1] - 1
+        if not (MIN_TREND_RISE <= total_rise <= MAX_TREND_RISE):
+            continue
+        if last_rise > MAX_SINGLE_SCAN_RISE:
+            continue
+
+        candidate = dict(market)
+        candidate["trend_rise"] = total_rise
+        candidates.append(candidate)
+
+    candidates.sort(key=lambda item: (item["trend_rise"], item["volume"]), reverse=True)
+    return candidates
 
 
 def equity_tmn(state, prices):
@@ -334,44 +417,10 @@ def main():
     print("PRICE DATA INCOMPLETE:", state["price_data_incomplete"])
     print("COOLDOWNS:", state["cooldowns"])
 
-    # فقط بازارهای تومانی با روند مثبت
-    candidates = []
-
-    for symbol, market in parsed.items():
-        if market["quote"] != "TMN":
-            continue
-
-        change = market["change"]
-
-        if not (
-            MIN_24H_CHANGE <= change <= MAX_24H_CHANGE
-        ):
-            continue
-
-        previous = state["previous_prices"].get(symbol)
-
-        # برای تأیید روند، قیمت اسکن قبلی لازم است
-        if previous is None or previous <= 0:
-            continue
-
-        scan_rise = (
-            market["price"] / previous
-        ) - 1
-
-        if scan_rise < MIN_SCAN_RISE:
-            continue
-
-        candidates.append(market)
+    # Three-observation confirmation replaces the old one-scan momentum chase.
+    candidates = build_entry_candidates(parsed, state)
 
     print("ENTRY CANDIDATES:", len(candidates))
-
-    candidates.sort(
-        key=lambda x: (
-            x["change"],
-            x["volume"]
-        ),
-        reverse=True
-    )
 
     for market in candidates[:10]:
         print(
