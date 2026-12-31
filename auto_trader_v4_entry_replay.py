@@ -116,14 +116,17 @@ def make_scan_points(bars):
 def signal_indices(points):
     """Return old one-scan and new three-observation entry signals."""
     old, new = [], []
+    point_by_time = {point["t"]: i for i, point in enumerate(points)}
     for i in range(1, len(points)):
         p, prev = points[i], points[i - 1]
-        if i >= 96:
-            change = (p["price"] / points[i - 96]["price"] - 1) * 100
-        else:
+        prior_24h_index = point_by_time.get(p["t"] - 86400)
+        if prior_24h_index is None:
             continue
+        change = (p["price"] / points[prior_24h_index]["price"] - 1) * 100
         rise = p["price"] / prev["price"] - 1
-        if OLD_MIN_CHANGE <= change <= OLD_MAX_CHANGE and rise >= OLD_MIN_SCAN_RISE:
+        if (p["t"] - prev["t"] == SCAN_SECONDS
+                and OLD_MIN_CHANGE <= change <= OLD_MAX_CHANGE
+                and rise >= OLD_MIN_SCAN_RISE):
             old.append(i)
         if i >= 2:
             a, b = points[i - 2], points[i - 1]
@@ -183,7 +186,7 @@ def simulate_market(bars, points, signal_list):
         if scan_index is not None:
             current_scan_index = scan_index
             if scan_index in signals and position is None and scan_index > cooldown_until:
-                pending_entry = True
+                pending_entry_at = completed
     if position:
         last = bars[-1]["c"]
         proceeds = position["qty"] * last * (1 - FEE)
@@ -193,8 +196,12 @@ def simulate_market(bars, points, signal_list):
                        "return_pct": round(pnl / position["cost"] * 100, 4)})
     wins = [x["pnl"] for x in trades if x["pnl"] > 0]
     losses = [-x["pnl"] for x in trades if x["pnl"] < 0]
+    gross_profit = sum(wins)
+    gross_loss = sum(losses)
     return {"trades": len(trades), "wins": len(wins),
             "win_rate_pct": round(len(wins) / len(trades) * 100, 2) if trades else 0,
+            "gross_profit_tmn": round(gross_profit, 2),
+            "gross_loss_tmn": round(gross_loss, 2),
             "net_pnl_tmn": round(sum(x["pnl"] for x in trades), 2),
             "return_on_allocated_cash_pct": round((cash / INITIAL_CASH - 1) * 100, 3),
             "profit_factor": round(sum(wins) / sum(losses), 3) if losses else (None if not trades else "infinite"),
@@ -205,9 +212,21 @@ def simulate_market(bars, points, signal_list):
 
 def summarize(rows):
     total_trades = sum(x["trades"] for x in rows)
+    total_wins = sum(x["wins"] for x in rows)
+    gross_profit = sum(x["gross_profit_tmn"] for x in rows)
+    gross_loss = sum(x["gross_loss_tmn"] for x in rows)
+    exit_reasons = {"STOP": 0, "TARGET": 0, "END_OF_TEST": 0}
+    for row in rows:
+        for reason, count in row["exit_reasons"].items():
+            exit_reasons[reason] += count
     return {"markets": len(rows), "trades": total_trades,
-            "wins": sum(x["wins"] for x in rows),
+            "wins": total_wins, "losses": total_trades - total_wins,
+            "win_rate_pct": round(total_wins / total_trades * 100, 2) if total_trades else 0,
+            "gross_profit_tmn": round(gross_profit, 2),
+            "gross_loss_tmn": round(gross_loss, 2),
+            "profit_factor": round(gross_profit / gross_loss, 3) if gross_loss else None,
             "net_pnl_tmn": round(sum(x["net_pnl_tmn"] for x in rows), 2),
+            "exit_reasons": exit_reasons,
             "market_level_results": rows}
 
 
