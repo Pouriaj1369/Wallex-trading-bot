@@ -113,10 +113,28 @@ def make_scan_points(bars):
     return points
 
 
+def ema_series(values, period):
+    """Return an EMA aligned to values; None until a full SMA seed exists."""
+    out = [None] * len(values)
+    if len(values) < period:
+        return out
+    seed = sum(values[:period]) / period
+    out[period - 1] = seed
+    alpha = 2.0 / (period + 1)
+    previous = seed
+    for i in range(period, len(values)):
+        previous = values[i] * alpha + previous * (1 - alpha)
+        out[i] = previous
+    return out
+
+
 def signal_indices(points):
-    """Return old one-scan and new three-observation entry signals."""
-    old, new = [], []
+    """Return legacy, three-observation, and trend-confirmed entry signals."""
+    old, new, trend = [], [], []
     point_by_time = {point["t"]: i for i, point in enumerate(points)}
+    prices = [point["price"] for point in points]
+    ema20 = ema_series(prices, 20)
+    ema50 = ema_series(prices, 50)
     for i in range(1, len(points)):
         p, prev = points[i], points[i - 1]
         prior_24h_index = point_by_time.get(p["t"] - 86400)
@@ -134,12 +152,19 @@ def signal_indices(points):
             total_rise = p["price"] / a["price"] - 1
             last_rise = p["price"] / b["price"] - 1
             monotonic = a["price"] < b["price"] < p["price"]
-            if (NEW_MIN_CHANGE <= change <= NEW_MAX_CHANGE and monotonic
-                    and all(300 <= gap <= 2700 for gap in gaps)
-                    and NEW_MIN_RISE <= total_rise <= NEW_MAX_RISE
-                    and last_rise <= NEW_MAX_LAST_RISE):
+            base_ok = (NEW_MIN_CHANGE <= change <= NEW_MAX_CHANGE and monotonic
+                       and all(300 <= gap <= 2700 for gap in gaps)
+                       and NEW_MIN_RISE <= total_rise <= NEW_MAX_RISE
+                       and last_rise <= NEW_MAX_LAST_RISE)
+            if base_ok:
                 new.append(i)
-    return old, new
+                # Additional trend-quality gate to reduce counter-trend/choppy entries.
+                if (ema20[i] is not None and ema50[i] is not None
+                        and ema20[i - 1] is not None
+                        and p["price"] > ema20[i] > ema50[i]
+                        and ema20[i] > ema20[i - 1]):
+                    trend.append(i)
+    return old, new, trend
 
 
 def simulate_market(bars, points, signal_list):
@@ -236,28 +261,34 @@ def main():
     selected = fetch_markets()
     if len(selected) < 10:
         raise RuntimeError(f"Only {len(selected)} liquid TMN markets; minimum 10 required")
-    old_rows, new_rows, diagnostics = [], [], []
+    old_rows, new_rows, trend_rows, diagnostics = [], [], [], []
     for index, (symbol, volume) in enumerate(selected, 1):
         print(f"REPLAY {index}/{len(selected)} {symbol}", flush=True)
         bars = fetch_history(symbol, end_time)
         points = make_scan_points(bars)
-        old_signals, new_signals = signal_indices(points)
+        old_signals, new_signals, trend_signals = signal_indices(points)
         old_result = simulate_market(bars, points, old_signals)
         new_result = simulate_market(bars, points, new_signals)
+        trend_result = simulate_market(bars, points, trend_signals)
         old_rows.append({"symbol": symbol, "quote_volume_tmn": volume, **old_result})
         new_rows.append({"symbol": symbol, "quote_volume_tmn": volume, **new_result})
+        trend_rows.append({"symbol": symbol, "quote_volume_tmn": volume, **trend_result})
         diagnostics.append({"symbol": symbol, "one_minute_bars": len(bars),
                             "complete_15m_scans": len(points),
-                            "old_signals": len(old_signals), "new_signals": len(new_signals)})
+                            "old_signals": len(old_signals), "new_signals": len(new_signals),
+                            "trend_signals": len(trend_signals)})
     old_summary, new_summary = summarize(old_rows), summarize(new_rows)
+    trend_summary = summarize(trend_rows)
     report = {
-        "version": 2, "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "version": 3, "generated_utc": datetime.now(timezone.utc).isoformat(),
         "status": "RESEARCH_ONLY_NOT_QUALIFIED",
         "period_days": LOOKBACK_DAYS, "markets_requested": len(selected),
         "old_filter": {"logic": "24h change 0.5%-8%; one-scan rise >=0.15%",
                        "summary": old_summary},
         "new_filter": {"logic": "24h change 0.2%-5%; 3 monotonic 15m observations; total rise 0.1%-1%; last rise <=0.5%",
                        "summary": new_summary},
+        "trend_confirmed_filter": {"logic": "new_filter plus close > EMA20 > EMA50 and rising EMA20; EMA values use only prior/current completed 15m closes",
+                                  "summary": trend_summary},
         "diagnostics": diagnostics,
         "methodology": {
             "source_candles": "1-minute public OHLC candles from Wallex UDF history (resolution=1)",
@@ -279,7 +310,8 @@ def main():
     with open(REPORT, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     print(json.dumps({"status": report["status"], "old": old_summary,
-                      "new": new_summary, "execution": report["execution"]},
+                      "new": new_summary, "trend_confirmed": trend_summary,
+                      "execution": report["execution"]},
                      ensure_ascii=False, indent=2), flush=True)
 
 
