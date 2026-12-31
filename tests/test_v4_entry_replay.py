@@ -28,18 +28,36 @@ class EntryReplayTests(unittest.TestCase):
         points[94]["price"] = 103.80
         points[95]["price"] = 103.87
         points[96]["price"] = 103.94
-        _, new = signal_indices(points)
+        _, new, _ = signal_indices(points)
         self.assertGreater(len(new), 0)
         self.assertTrue(all(i >= 2 for i in new))
         self.assertTrue(all(points[i-2]["price"] < points[i-1]["price"] < points[i]["price"]
                             for i in new))
+
+
+    def test_trend_filter_requires_price_above_rising_ema_stack(self):
+        start = 1_800_000_000
+        points = [{"t": start + i * 900, "price": 100 + i * 0.02,
+                   "open": 100, "high": 101, "low": 99, "close": 100}
+                  for i in range(100)]
+        # Keep the 24h change in range and create a small, monotonic final push.
+        points[97]["price"] = 101.94
+        points[98]["price"] = 102.04
+        points[99]["price"] = 102.14
+        _, base, trend = signal_indices(points)
+        self.assertIn(99, base)
+        self.assertIn(99, trend)
+        # A counter-trend close must not pass the EMA stack.
+        points[99]["price"] = 101.70
+        _, _, trend_after_reversal = signal_indices(points)
+        self.assertNotIn(99, trend_after_reversal)
 
     def test_missing_exact_24h_anchor_skips_signal(self):
         points = [{"t": i * 900, "price": 100 + i * 0.05,
                    "open": 100, "high": 101, "low": 99, "close": 100}
                   for i in range(100)]
         del points[0]
-        _, new = signal_indices(points)
+        _, new, _ = signal_indices(points)
         self.assertNotIn(86_400, [points[i]["t"] for i in new])
 
     def test_spike_is_rejected_by_new_filter(self):
@@ -47,7 +65,7 @@ class EntryReplayTests(unittest.TestCase):
                    "open": 100, "high": 101, "low": 99, "close": 100}
                   for i in range(100)]
         points[-3]["price"], points[-2]["price"], points[-1]["price"] = 100, 100.1, 101
-        _, new = signal_indices(points)
+        _, new, _ = signal_indices(points)
         self.assertNotIn(99, new)
 
     def test_entry_fills_at_next_one_minute_open_not_signal_close(self):
