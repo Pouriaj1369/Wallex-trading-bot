@@ -1,0 +1,53 @@
+name: Wallex V4 Entry Filter Historical Replay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "auto_trader_v4_entry_replay.py"
+      - "tests/test_v4_entry_replay.py"
+      - ".github/workflows/WallexV4EntryReplay.yml"
+permissions:
+  contents: write
+concurrency:
+  group: wallex-v4-entry-replay
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile replay
+        run: python -m py_compile auto_trader_v4_entry_replay.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_v4_entry_replay.py' -v
+      - name: Run 30-day historical comparison
+        run: python -u auto_trader_v4_entry_replay.py
+      - name: Save research report
+        if: always()
+        run: |
+          if [ ! -f auto_trader_v4_entry_replay_report.json ]; then
+            echo "No report produced; inspect replay logs."
+            exit 0
+          fi
+          REPORT_TMP="$(mktemp)"
+          cp auto_trader_v4_entry_replay_report.json "$REPORT_TMP"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp "$REPORT_TMP" auto_trader_v4_entry_replay_report.json
+            git add auto_trader_v4_entry_replay_report.json
+            git diff --cached --quiet && exit 0
+            git commit -m "Save V4 entry filter historical replay report"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          echo "Could not publish replay report after retries."
+          exit 1
