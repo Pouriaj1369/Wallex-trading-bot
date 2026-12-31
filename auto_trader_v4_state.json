@@ -749,85 +749,262 @@
   ],
   "cooldowns": {},
   "previous_prices": {
-    "XLMTMN": 33066.0,
-    "MMTTMN": 42100.0,
+    "XLMTMN": 32884.0,
+    "MMTTMN": 43621.0,
     "SANDTMN": 8756.0,
-    "BNBUSDT": 474.3335,
-    "SLVONTMN": 11468533.0,
-    "MOGTMN": 0.0153,
-    "TRXUSDT": 0.28695,
-    "PEPETMN": 1.176,
-    "MAGICTMN": 25156.0,
-    "TURBOTMN": 170.0,
+    "BNBUSDT": 474.5527,
+    "SLVONTMN": 11546144.0,
+    "MOGTMN": 0.0151,
+    "TRXUSDT": 0.28751,
+    "PEPETMN": 1.1772,
+    "MAGICTMN": 25666.0,
+    "TURBOTMN": 172.0,
     "WLDTMN": 77246.0,
-    "DASHUSDT": 35.61,
-    "XAUTTMN": 1074726483.0,
-    "XRPTMN": 229106.0,
-    "APETMN": 14596.0,
-    "USOONTMN": 40897960.0,
-    "DOGETMN": 14482.0,
-    "NEARTMN": 796151.0,
-    "ELONTMN": 0.0032,
-    "ETHTMN": 492486594.0,
+    "DASHUSDT": 35.8,
+    "XAUTTMN": 1077742457.0,
+    "XRPTMN": 231071.0,
+    "APETMN": 14552.0,
+    "USOONTMN": 41202160.0,
+    "DOGETMN": 14542.0,
+    "NEARTMN": 786173.0,
+    "ELONTMN": 0.00321,
+    "ETHTMN": 496292095.0,
     "HMSTRTMN": 29.0,
-    "PENGUTMN": 1100.0,
-    "BTCTMN": 15328474353.0,
-    "ENJUSDT": 0.02187,
+    "PENGUTMN": 1112.0,
+    "BTCTMN": 15445555886.0,
+    "ENJUSDT": 0.0222,
     "MEMETMN": 120.0,
-    "ZECUSDT": 1040.48,
-    "TNSRTMN": 3775.0,
-    "POLTMN": 17311.0,
-    "ARBTMN": 29981.0,
-    "BNBTMN": 142883677.0,
-    "TOSHITMN": 21.711,
-    "ENJTMN": 6700.0,
-    "AVAXTMN": 1708987.0,
-    "GRAMTMN": 211932.0,
-    "SLVONUSDT": 38.03,
-    "STRKUSDT": 0.07885,
-    "FLOKITMN": 4.5551,
-    "PUMPUSDT": 0.003615,
-    "CAKETMN": 458742.0,
-    "SOLUSDT": 60.45,
-    "XRPUSDT": 0.76225,
-    "DASHTMN": 10725552.0,
-    "PUMPTMN": 1093.0,
-    "STRKTMN": 23935.0,
-    "NOTTMN": 85.6,
-    "ZECTMN": 314334498.0,
-    "ATMN": 17111.0,
-    "ENATMN": 38279.0,
-    "TRXTMN": 87090.0,
+    "ZECUSDT": 1052.03,
+    "TNSRTMN": 3780.0,
+    "POLTMN": 17369.0,
+    "ARBTMN": 30084.0,
+    "BNBTMN": 143641043.0,
+    "TOSHITMN": 21.549,
+    "ENJTMN": 6817.0,
+    "AVAXTMN": 1727492.0,
+    "GRAMTMN": 214164.0,
+    "COPXONTMN": 19998499.0,
+    "SLVONUSDT": 38.29,
+    "STRKUSDT": 0.0785,
+    "FLOKITMN": 4.5529,
+    "PUMPUSDT": 0.003601,
+    "CAKETMN": 460764.0,
+    "SOLUSDT": 60.68,
+    "XRPUSDT": 0.76046,
+    "DASHTMN": 10859975.0,
+    "PUMPTMN": 1094.0,
+    "STRKTMN": 24099.0,
+    "NOTTMN": 86.1,
+    "ZECTMN": 318546416.0,
+    "ATMN": 17020.0,
+    "ENATMN": 38406.0,
+    "TRXTMN": 87400.0,
     "SUITMN": 170770.0,
-    "BCHTMN": 57153630.0,
+    "BCHTMN": 57318345.0,
     "TAOTMN": 45879279.0,
-    "ETHUSDT": 1632.57,
+    "ETHUSDT": 1635.28,
     "CATITMN": 12210.0,
-    "LTCTMN": 12513725.0,
-    "UNGONTMN": 2600110.0,
-    "PAXGUSDT": 3530.52,
-    "HYPETMN": 20950268.0,
-    "XAUTUSDT": 3557.61,
-    "UNITMN": 1485646.0,
-    "ARBUSDT": 0.0993,
-    "ADATMN": 39114.0,
-    "BANKTMN": 4545.0,
-    "SOLTMN": 18265686.0,
-    "SHIBTMN": 0.9206,
-    "DOTTMN": 165001.0,
-    "USOONUSDT": 135.0,
-    "PEPEUSDT": 3.89e-06,
-    "BTCUSDT": 50724.63,
+    "LTCTMN": 12504257.0,
+    "UNGONTMN": 2697999.0,
+    "PAXGUSDT": 3537.17,
+    "HYPETMN": 21208042.0,
+    "XAUTUSDT": 3559.75,
+    "UNITMN": 1495471.0,
+    "ARBUSDT": 0.0988,
+    "ADATMN": 38942.0,
+    "BANKTMN": 4721.0,
+    "SOLTMN": 18432408.0,
+    "SHIBTMN": 0.9192,
+    "DOTTMN": 166762.0,
+    "USOONUSDT": 135.5,
+    "PEPEUSDT": 3.87e-06,
+    "BTCUSDT": 50850.0,
     "ONETMN": 259.0,
-    "LINKTMN": 2325328.0,
-    "STMN": 7920.0,
+    "LINKTMN": 2317700.0,
+    "STMN": 7894.0,
     "ALGOTMN": 35577.0,
-    "FILTMN": 138500.0,
+    "FILTMN": 139100.0,
     "AAVETMN": 29218403.0
   },
-  "scan_number": 123,
+  "scan_number": 124,
   "daily_date": "2026-12-31",
   "daily_start_tmn": 1370256.288840082,
   "risk_lock": true,
-  "price_data_incomplete": false
+  "price_data_incomplete": false,
+  "entry_observations": {
+    "XLMTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 32884.0
+      }
+    ],
+    "SANDTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 8756.0
+      }
+    ],
+    "SLVONTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 11546144.0
+      }
+    ],
+    "MOGTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 0.0151
+      }
+    ],
+    "PEPETMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 1.1772
+      }
+    ],
+    "WLDTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 77246.0
+      }
+    ],
+    "XAUTTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 1077742457.0
+      }
+    ],
+    "XRPTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 231071.0
+      }
+    ],
+    "APETMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 14552.0
+      }
+    ],
+    "USOONTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 41202160.0
+      }
+    ],
+    "DOGETMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 14542.0
+      }
+    ],
+    "HMSTRTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 29.0
+      }
+    ],
+    "PENGUTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 1112.0
+      }
+    ],
+    "MEMETMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 120.0
+      }
+    ],
+    "TNSRTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 3780.0
+      }
+    ],
+    "POLTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 17369.0
+      }
+    ],
+    "TOSHITMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 21.549
+      }
+    ],
+    "AVAXTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 1727492.0
+      }
+    ],
+    "GRAMTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 214164.0
+      }
+    ],
+    "FLOKITMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 4.5529
+      }
+    ],
+    "CAKETMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 460764.0
+      }
+    ],
+    "ATMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 17020.0
+      }
+    ],
+    "ENATMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 38406.0
+      }
+    ],
+    "TRXTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 87400.0
+      }
+    ],
+    "SUITMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 170770.0
+      }
+    ],
+    "SOLTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 18432408.0
+      }
+    ],
+    "SHIBTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 0.9192
+      }
+    ],
+    "DOTTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 166762.0
+      }
+    ],
+    "LINKTMN": [
+      {
+        "time": "2026-12-31T10:20:53.905772+00:00",
+        "price": 2317700.0
+      }
+    ]
+  }
 }
