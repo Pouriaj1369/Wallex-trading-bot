@@ -46,6 +46,7 @@ jobs:
         run: python wallex_safety_audit.py
 
       - name: Upload audit report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: wallex-safety-audit-report
