@@ -1,0 +1,257 @@
+import json
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+
+MARKETS_URL = "https://api.wallex.ir/v1/markets"
+HISTORY_URL = "https://api.wallex.ir/v1/udf/history"
+REPORT = "auto_trader_v4_entry_replay_report.json"
+LOOKBACK_DAYS = 30
+RESOLUTION = "5"
+BAR_SECONDS = 300
+SCAN_SECONDS = 900
+MAX_MARKETS = 20
+MIN_VOLUME_TMN = 500_000_000
+EXCLUDED = {"USDT", "USDC", "DAI", "EUR", "TRY"}
+INITIAL_CASH = 1_000_000.0
+ORDER_TMN = 25_000.0
+FEE = 0.001
+STOP_LOSS = 0.015
+TAKE_PROFIT = 0.02
+COOLDOWN_SCANS = 4
+OLD_MIN_CHANGE, OLD_MAX_CHANGE, OLD_MIN_SCAN_RISE = 0.5, 8.0, 0.0015
+NEW_MIN_CHANGE, NEW_MAX_CHANGE = 0.2, 5.0
+NEW_MIN_RISE, NEW_MAX_RISE, NEW_MAX_LAST_RISE = 0.001, 0.01, 0.005
+
+
+def request_json(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": "Wallex-V4-Entry-Replay/1.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def fetch_markets():
+    data = request_json(MARKETS_URL, 60)
+    if not data.get("success"):
+        raise RuntimeError("Wallex market endpoint returned success=false")
+    rows = []
+    for symbol, item in (data.get("result", {}).get("symbols") or {}).items():
+        if not symbol.endswith("TMN") or symbol[:-3] in EXCLUDED:
+            continue
+        stats = item.get("stats") or {}
+        try:
+            price = float(stats.get("lastPrice") or 0)
+            volume = float(stats.get("24h_quoteVolume") or 0)
+        except (TypeError, ValueError):
+            continue
+        if price > 0 and volume >= MIN_VOLUME_TMN:
+            rows.append((symbol, volume))
+    rows.sort(key=lambda x: x[1], reverse=True)
+    return rows[:MAX_MARKETS]
+
+
+def fetch_history(symbol, end_time):
+    start_time = end_time - LOOKBACK_DAYS * 86400
+    chunk_seconds = 600 * BAR_SECONDS
+    step = chunk_seconds - BAR_SECONDS
+    by_time = {}
+    cursor = start_time
+    while cursor < end_time:
+        chunk_end = min(cursor + chunk_seconds, end_time)
+        params = urllib.parse.urlencode({"symbol": symbol, "resolution": RESOLUTION,
+                                         "from": cursor, "to": chunk_end})
+        url = HISTORY_URL + "?" + params
+        last_error = None
+        for attempt in range(3):
+            try:
+                data = request_json(url)
+                if data.get("s") not in ("ok", "no_data", None):
+                    raise RuntimeError(str(data.get("errmsg", data.get("s"))))
+                if data.get("s") == "ok":
+                    for values in zip(data.get("t", []), data.get("o", []),
+                                      data.get("h", []), data.get("l", []), data.get("c", [])):
+                        stamp, opn, high, low, close = values
+                        stamp = int(stamp)
+                        opn, high, low, close = map(float, (opn, high, low, close))
+                        if min(opn, high, low, close) <= 0 or stamp + BAR_SECONDS > end_time:
+                            continue
+                        if high < max(opn, low, close) or low > min(opn, high, close):
+                            continue
+                        by_time[stamp] = {"t": stamp, "o": opn, "h": high, "l": low, "c": close}
+                last_error = None
+                break
+            except Exception as exc:
+                last_error = exc
+                if attempt < 2:
+                    time.sleep(1 + attempt)
+        if last_error:
+            raise RuntimeError(f"{symbol} history chunk failed: {last_error}")
+        cursor = min(cursor + step, end_time)
+        time.sleep(0.08)
+    bars = [by_time[t] for t in sorted(by_time)]
+    if len(bars) < 500:
+        raise RuntimeError(f"{symbol}: insufficient 5m candles ({len(bars)})")
+    return bars
+
+
+def make_scan_points(bars):
+    """Use only completed, contiguous 15-minute groups; no synthetic candles."""
+    points = []
+    buckets = {}
+    for bar in bars:
+        bucket = (bar["t"] // SCAN_SECONDS) * SCAN_SECONDS
+        buckets.setdefault(bucket, []).append(bar)
+    for stamp, group in sorted(buckets.items()):
+        group.sort(key=lambda x: x["t"])
+        expected = [stamp, stamp + 300, stamp + 600]
+        if [x["t"] for x in group] != expected:
+            continue
+        points.append({"t": stamp + 900, "price": group[-1]["c"],
+                       "open": group[0]["o"], "high": max(x["h"] for x in group),
+                       "low": min(x["l"] for x in group), "close": group[-1]["c"]})
+    return points
+
+
+def signal_indices(points):
+    """Return old one-scan and new three-observation entry signals."""
+    old, new = [], []
+    for i in range(1, len(points)):
+        p, prev = points[i], points[i - 1]
+        if i >= 96:
+            change = (p["price"] / points[i - 96]["price"] - 1) * 100
+        else:
+            continue
+        rise = p["price"] / prev["price"] - 1
+        if OLD_MIN_CHANGE <= change <= OLD_MAX_CHANGE and rise >= OLD_MIN_SCAN_RISE:
+            old.append(i)
+        if i >= 2:
+            a, b = points[i - 2], points[i - 1]
+            gaps = (b["t"] - a["t"], p["t"] - b["t"])
+            total_rise = p["price"] / a["price"] - 1
+            last_rise = p["price"] / b["price"] - 1
+            monotonic = a["price"] < b["price"] < p["price"]
+            if (NEW_MIN_CHANGE <= change <= NEW_MAX_CHANGE and monotonic
+                    and all(300 <= gap <= 2700 for gap in gaps)
+                    and NEW_MIN_RISE <= total_rise <= NEW_MAX_RISE
+                    and last_rise <= NEW_MAX_LAST_RISE):
+                new.append(i)
+    return old, new
+
+
+def simulate_market(bars, points, signal_list):
+    """Independent per-market signal replay; conservative stop-first OHLC fills."""
+    signals = set(signal_list)
+    cash = INITIAL_CASH
+    position = None
+    cooldown_until = -1
+    trades = []
+    point_by_end = {p["t"]: i for i, p in enumerate(points)}
+    for bar in bars:
+        # Process open position using each 5-minute candle. Stop wins ambiguous bars.
+        if position:
+            reason, raw_exit = None, None
+            if bar["l"] <= position["stop"]:
+                reason, raw_exit = "STOP", min(position["stop"], bar["o"])
+            elif bar["h"] >= position["target"]:
+                reason, raw_exit = "TARGET", position["target"]
+            if reason:
+                proceeds = position["qty"] * raw_exit * (1 - FEE)
+                pnl = proceeds - position["cost"]
+                cash += proceeds
+                trades.append({"pnl": round(pnl, 4), "reason": reason,
+                               "return_pct": round(pnl / position["cost"] * 100, 4)})
+                position = None
+                cooldown_until = position_index + COOLDOWN_SCANS if "position_index" in locals() else -1
+        # A signal is evaluated only after a completed 15m point; fill at next available 5m open.
+        completed = bar["t"] + BAR_SECONDS
+        scan_index = point_by_end.get(completed)
+        if scan_index is not None:
+            position_index = scan_index
+            if scan_index in signals and position is None and scan_index > cooldown_until:
+                fill = bar["c"] * (1 + FEE)
+                qty = min(ORDER_TMN, cash) / fill
+                if qty > 0:
+                    cost = qty * fill
+                    cash -= cost
+                    position = {"qty": qty, "cost": cost,
+                                "stop": bar["c"] * (1 - STOP_LOSS),
+                                "target": bar["c"] * (1 + TAKE_PROFIT)}
+    if position:
+        last = bars[-1]["c"]
+        proceeds = position["qty"] * last * (1 - FEE)
+        pnl = proceeds - position["cost"]
+        cash += proceeds
+        trades.append({"pnl": round(pnl, 4), "reason": "END_OF_TEST",
+                       "return_pct": round(pnl / position["cost"] * 100, 4)})
+    wins = [x["pnl"] for x in trades if x["pnl"] > 0]
+    losses = [-x["pnl"] for x in trades if x["pnl"] < 0]
+    return {"trades": len(trades), "wins": len(wins),
+            "win_rate_pct": round(len(wins) / len(trades) * 100, 2) if trades else 0,
+            "net_pnl_tmn": round(sum(x["pnl"] for x in trades), 2),
+            "return_on_allocated_cash_pct": round((cash / INITIAL_CASH - 1) * 100, 3),
+            "profit_factor": round(sum(wins) / sum(losses), 3) if losses else (None if not trades else "infinite"),
+            "max_single_trade_loss_pct": min((x["return_pct"] for x in trades), default=0),
+            "exit_reasons": {reason: sum(1 for x in trades if x["reason"] == reason)
+                             for reason in ("STOP", "TARGET", "END_OF_TEST")}}
+
+
+def summarize(rows):
+    total_trades = sum(x["trades"] for x in rows)
+    return {"markets": len(rows), "trades": total_trades,
+            "wins": sum(x["wins"] for x in rows),
+            "net_pnl_tmn": round(sum(x["net_pnl_tmn"] for x in rows), 2),
+            "market_level_results": rows}
+
+
+def main():
+    end_time = int(time.time()) // BAR_SECONDS * BAR_SECONDS
+    selected = fetch_markets()
+    if len(selected) < 10:
+        raise RuntimeError(f"Only {len(selected)} liquid TMN markets; minimum 10 required")
+    old_rows, new_rows, diagnostics = [], [], []
+    for index, (symbol, volume) in enumerate(selected, 1):
+        print(f"REPLAY {index}/{len(selected)} {symbol}", flush=True)
+        bars = fetch_history(symbol, end_time)
+        points = make_scan_points(bars)
+        old_signals, new_signals = signal_indices(points)
+        old_result = simulate_market(bars, points, old_signals)
+        new_result = simulate_market(bars, points, new_signals)
+        old_rows.append({"symbol": symbol, "quote_volume_tmn": volume, **old_result})
+        new_rows.append({"symbol": symbol, "quote_volume_tmn": volume, **new_result})
+        diagnostics.append({"symbol": symbol, "five_minute_bars": len(bars),
+                            "complete_15m_scans": len(points),
+                            "old_signals": len(old_signals), "new_signals": len(new_signals)})
+    old_summary, new_summary = summarize(old_rows), summarize(new_rows)
+    report = {
+        "version": 1, "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "status": "RESEARCH_ONLY_NOT_QUALIFIED",
+        "period_days": LOOKBACK_DAYS, "markets_requested": len(selected),
+        "old_filter": {"logic": "24h change 0.5%-8%; one-scan rise >=0.15%",
+                       "summary": old_summary},
+        "new_filter": {"logic": "24h change 0.2%-5%; 3 monotonic 15m observations; total rise 0.1%-1%; last rise <=0.5%",
+                       "summary": new_summary},
+        "diagnostics": diagnostics,
+        "methodology": {
+            "candles": "5-minute public OHLC aggregated into complete UTC 15-minute scans",
+            "execution": "signal at completed scan close; paper fill at that close plus fee",
+            "exit": "1.5% stop / 2% target; stop-first on ambiguous 5m bars; 0.1% fee each side",
+            "sizing": "25,000 TMN notional per independent market replay; not a shared portfolio simulation",
+            "selection": "top 20 currently liquid TMN markets; survivorship bias remains",
+            "limitations": ["Current-market selection excludes delisted/unavailable markets.",
+                            "Independent per-market replays do not model V4's single shared position slot.",
+                            "OHLC cannot reproduce exact order-book fills, spreads, or scan-time price snapshots.",
+                            "Historical 24h change is approximated from 15m close 24 hours earlier."]
+        },
+        "execution": {"real_trading": False, "orders": False, "paper_state_modified": False,
+                      "risk_lock_modified": False, "withdrawals": False}
+    }
+    with open(REPORT, "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+    print(json.dumps({"status": report["status"], "old": old_summary,
+                      "new": new_summary, "execution": report["execution"]},
+                     ensure_ascii=False, indent=2), flush=True)
+
+
+if __name__ == "__main__":
+    main()
