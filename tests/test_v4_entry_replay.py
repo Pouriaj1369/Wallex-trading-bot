@@ -1,10 +1,12 @@
 import unittest
+
 from auto_trader_v4_entry_replay import make_scan_points, signal_indices, simulate_market
+
 
 class EntryReplayTests(unittest.TestCase):
     def bars(self, closes):
         out = []
-        start = 1_800_000_000
+        start = 1_800_000_000  # UTC-aligned 15-minute boundary
         for i, close in enumerate(closes):
             stamp = start + i * 60
             out.append({"t": stamp, "o": close, "h": close * 1.001,
@@ -20,24 +22,37 @@ class EntryReplayTests(unittest.TestCase):
         points = [{"t": i * 900, "price": 100 + i * 0.2,
                    "open": 100, "high": 101, "low": 99, "close": 100}
                   for i in range(100)]
-        old, new = signal_indices(points)
+        _, new = signal_indices(points)
         self.assertTrue(all(i >= 2 for i in new))
-        self.assertTrue(all(points[i-2]["price"] < points[i-1]["price"] < points[i]["price"] for i in new))
+        self.assertTrue(all(points[i-2]["price"] < points[i-1]["price"] < points[i]["price"]
+                            for i in new))
 
     def test_spike_is_rejected_by_new_filter(self):
         points = [{"t": i * 900, "price": 100.0,
                    "open": 100, "high": 101, "low": 99, "close": 100}
                   for i in range(100)]
         points[-3]["price"], points[-2]["price"], points[-1]["price"] = 100, 100.1, 101
-        old, new = signal_indices(points)
+        _, new = signal_indices(points)
         self.assertNotIn(99, new)
 
-    def test_replay_does_not_open_before_signal_is_known(self):
-        bars = self.bars([100] * 45)
+    def test_entry_fills_at_next_one_minute_open_not_signal_close(self):
+        bars = self.bars([100] * 15 + [110] * 15)
         points = make_scan_points(bars)
+        self.assertEqual(len(points), 2)
         result = simulate_market(bars, points, [0])
-        self.assertGreaterEqual(result["trades"], 0)
-        self.assertIn("net_pnl_tmn", result)
+        # Entry is 110 at the next 1m open, then marked at 110 at test end.
+        # The approximately 0.2% round-trip fees should create a small loss.
+        self.assertEqual(result["trades"], 1)
+        self.assertGreater(result["net_pnl_tmn"], -51)
+        self.assertLess(result["net_pnl_tmn"], -49)
+
+    def test_no_trade_when_signal_index_is_not_reached(self):
+        bars = self.bars([100] * 30)
+        points = make_scan_points(bars)
+        result = simulate_market(bars, points, [5])
+        self.assertEqual(result["trades"], 0)
+        self.assertEqual(result["net_pnl_tmn"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
