@@ -23,6 +23,7 @@ class EntryReplayTests(unittest.TestCase):
                    "open": 100, "high": 101, "low": 99, "close": 100}
                   for i in range(100)]
         _, new = signal_indices(points)
+        self.assertGreater(len(new), 0)
         self.assertTrue(all(i >= 2 for i in new))
         self.assertTrue(all(points[i-2]["price"] < points[i-1]["price"] < points[i]["price"]
                             for i in new))
