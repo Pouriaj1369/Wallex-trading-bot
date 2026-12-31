@@ -28,6 +28,14 @@ class EntryReplayTests(unittest.TestCase):
         self.assertTrue(all(points[i-2]["price"] < points[i-1]["price"] < points[i]["price"]
                             for i in new))
 
+    def test_missing_exact_24h_anchor_skips_signal(self):
+        points = [{"t": i * 900, "price": 100 + i * 0.05,
+                   "open": 100, "high": 101, "low": 99, "close": 100}
+                  for i in range(100)]
+        del points[0]
+        _, new = signal_indices(points)
+        self.assertNotIn(86_400, [points[i]["t"] for i in new])
+
     def test_spike_is_rejected_by_new_filter(self):
         points = [{"t": i * 900, "price": 100.0,
                    "open": 100, "high": 101, "low": 99, "close": 100}
