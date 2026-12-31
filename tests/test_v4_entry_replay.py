@@ -1,9 +1,23 @@
+import io
 import unittest
+import urllib.error
+from unittest.mock import patch
 
+import auto_trader_v4_entry_replay as replay
 from auto_trader_v4_entry_replay import make_scan_points, signal_indices, simulate_market
 
 
 class EntryReplayTests(unittest.TestCase):
+    def test_request_json_retries_transient_network_failure(self):
+        response = io.BytesIO(b'{"success": true}')
+        with patch.object(replay.urllib.request, "urlopen",
+                          side_effect=[urllib.error.URLError("temporary timeout"), response]) as mocked:
+            with patch.object(replay.time, "sleep") as sleeper:
+                result = replay.request_json("https://example.invalid/test", attempts=2)
+        self.assertEqual(result, {"success": True})
+        self.assertEqual(mocked.call_count, 2)
+        sleeper.assert_called_once_with(1)
+
     def bars(self, closes):
         out = []
         start = 1_800_000_000  # UTC-aligned 15-minute boundary
