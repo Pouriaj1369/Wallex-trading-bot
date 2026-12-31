@@ -150,21 +150,22 @@ def simulate_market(bars, points, signal_list):
     cooldown_until = -1
     trades = []
     point_by_end = {p["t"]: i for i, p in enumerate(points)}
-    pending_entry = False
+    pending_entry_at = None
     current_scan_index = -1
     for bar in bars:
-        # A completed scan can only trigger an entry on the at the next 1-minute bar open.
-        if pending_entry and position is None:
-            raw_entry = bar["o"]
-            fill = raw_entry * (1 + FEE)
-            qty = min(ORDER_TMN, cash) / fill
-            if qty > 0:
-                cost = qty * fill
-                cash -= cost
-                position = {"qty": qty, "cost": cost,
-                            "stop": raw_entry * (1 - STOP_LOSS),
-                            "target": raw_entry * (1 + TAKE_PROFIT)}
-            pending_entry = False
+        # Fill only on the exact next 1-minute candle; cancel if that candle is missing.
+        if pending_entry_at is not None:
+            if bar["t"] == pending_entry_at and position is None:
+                raw_entry = bar["o"]
+                fill = raw_entry * (1 + FEE)
+                qty = min(ORDER_TMN, cash) / fill
+                if qty > 0:
+                    cost = qty * fill
+                    cash -= cost
+                    position = {"qty": qty, "cost": cost,
+                                "stop": raw_entry * (1 - STOP_LOSS),
+                                "target": raw_entry * (1 + TAKE_PROFIT)}
+            pending_entry_at = None
         # Process open position using each 1-minute OHLC candle. Stop wins ambiguous bars.
         if position:
             reason, raw_exit = None, None
