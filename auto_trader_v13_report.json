@@ -1,10 +1,10 @@
 {
   "version": 13,
-  "generated_utc": "2026-12-30T11:19:16.735828+00:00",
+  "generated_utc": "2026-12-31T11:32:03.714689+00:00",
   "lookback_days_requested": 365,
   "train_fraction": 0.7,
   "markets_selected": 20,
-  "valid_markets": 14,
+  "valid_markets": 16,
   "history_status_counts": {
     "OK": 20
   },
@@ -15,22 +15,10 @@
     "maximum_gap_hours": 6
   },
   "history_quality": {
-    "PUMPTMN": {
-      "candles": 8756,
-      "coverage_days": 364.92,
-      "hourly_density_pct": 99.97,
-      "max_gap_hours": 3.0
-    },
     "BTCTMN": {
       "candles": 8756,
       "coverage_days": 364.92,
       "hourly_density_pct": 99.97,
-      "max_gap_hours": 3.0
-    },
-    "ZECTMN": {
-      "candles": 8755,
-      "coverage_days": 364.92,
-      "hourly_density_pct": 99.95,
       "max_gap_hours": 3.0
     },
     "PEPETMN": {
@@ -39,19 +27,31 @@
       "hourly_density_pct": 99.95,
       "max_gap_hours": 4.0
     },
+    "PUMPTMN": {
+      "candles": 8756,
+      "coverage_days": 364.92,
+      "hourly_density_pct": 99.97,
+      "max_gap_hours": 3.0
+    },
     "ETHTMN": {
       "candles": 8755,
       "coverage_days": 364.92,
       "hourly_density_pct": 99.95,
       "max_gap_hours": 4.0
     },
-    "BANKTMN": {
-      "candles": 8741,
+    "ZECTMN": {
+      "candles": 8755,
       "coverage_days": 364.92,
-      "hourly_density_pct": 99.79,
-      "max_gap_hours": 13.0
+      "hourly_density_pct": 99.95,
+      "max_gap_hours": 3.0
     },
     "TRXTMN": {
+      "candles": 8755,
+      "coverage_days": 364.92,
+      "hourly_density_pct": 99.95,
+      "max_gap_hours": 4.0
+    },
+    "DASHTMN": {
       "candles": 8755,
       "coverage_days": 364.92,
       "hourly_density_pct": 99.95,
@@ -63,23 +63,23 @@
       "hourly_density_pct": 99.97,
       "max_gap_hours": 3.0
     },
-    "SOLTMN": {
-      "candles": 8755,
-      "coverage_days": 364.92,
-      "hourly_density_pct": 99.95,
-      "max_gap_hours": 4.0
-    },
     "XRPTMN": {
       "candles": 8756,
       "coverage_days": 364.92,
       "hourly_density_pct": 99.97,
       "max_gap_hours": 3.0
     },
-    "STRKTMN": {
-      "candles": 8730,
+    "SOLTMN": {
+      "candles": 8755,
       "coverage_days": 364.92,
-      "hourly_density_pct": 99.67,
-      "max_gap_hours": 7.0
+      "hourly_density_pct": 99.95,
+      "max_gap_hours": 4.0
+    },
+    "ARBTMN": {
+      "candles": 8754,
+      "coverage_days": 364.92,
+      "hourly_density_pct": 99.94,
+      "max_gap_hours": 5.0
     },
     "DOGETMN": {
       "candles": 8755,
@@ -93,59 +93,65 @@
       "hourly_density_pct": 99.95,
       "max_gap_hours": 3.0
     },
-    "DASHTMN": {
+    "STRKTMN": {
+      "candles": 8730,
+      "coverage_days": 364.92,
+      "hourly_density_pct": 99.67,
+      "max_gap_hours": 7.0
+    },
+    "BANKTMN": {
+      "candles": 8741,
+      "coverage_days": 364.92,
+      "hourly_density_pct": 99.79,
+      "max_gap_hours": 13.0
+    },
+    "ENJTMN": {
+      "candles": 8707,
+      "coverage_days": 364.92,
+      "hourly_density_pct": 99.41,
+      "max_gap_hours": 20.0
+    },
+    "ADATMN": {
       "candles": 8755,
       "coverage_days": 364.92,
       "hourly_density_pct": 99.95,
       "max_gap_hours": 4.0
     },
-    "ARBTMN": {
-      "candles": 8754,
+    "SHIBTMN": {
+      "candles": 8756,
       "coverage_days": 364.92,
-      "hourly_density_pct": 99.94,
-      "max_gap_hours": 5.0
+      "hourly_density_pct": 99.97,
+      "max_gap_hours": 3.0
     },
     "LTCTMN": {
       "candles": 8753,
       "coverage_days": 364.92,
       "hourly_density_pct": 99.93,
       "max_gap_hours": 6.0
-    },
-    "MEMETMN": {
-      "candles": 8698,
-      "coverage_days": 364.92,
-      "hourly_density_pct": 99.3,
-      "max_gap_hours": 14.0
-    },
-    "CATITMN": {
-      "candles": 8659,
-      "coverage_days": 364.92,
-      "hourly_density_pct": 98.86,
-      "max_gap_hours": 23.0
     }
   },
   "rejected_markets": {
-    "BANKTMN": "gap>6h",
     "STRKTMN": "gap>6h",
-    "USOONTMN": "OK; candles=7026; ",
-    "GRAMTMN": "OK; candles=4698; ",
-    "MEMETMN": "gap>6h",
-    "CATITMN": "gap>6h"
+    "BANKTMN": "gap>6h",
+    "ENJTMN": "gap>6h",
+    "USOONTMN": "OK; candles=7050; "
   },
   "actual_history_coverage_days": {
-    "PUMPTMN": 364.92,
     "BTCTMN": 364.92,
-    "ZECTMN": 364.92,
     "PEPETMN": 364.92,
+    "PUMPTMN": 364.92,
     "ETHTMN": 364.92,
+    "ZECTMN": 364.92,
     "TRXTMN": 364.92,
+    "DASHTMN": 364.92,
     "XAUTTMN": 364.92,
-    "SOLTMN": 364.92,
     "XRPTMN": 364.92,
+    "SOLTMN": 364.92,
+    "ARBTMN": 364.92,
     "DOGETMN": 364.92,
     "BNBTMN": 364.92,
-    "DASHTMN": 364.92,
-    "ARBTMN": 364.92,
+    "ADATMN": 364.92,
+    "SHIBTMN": 364.92,
     "LTCTMN": 364.92
   },
   "candidate_parameters": [
@@ -248,282 +254,282 @@
   },
   "base_cost_summaries": {
     "EMA_8_21_RSI_45_65": {
-      "markets_tested": 14,
-      "oos_trades": 687,
-      "oos_win_rate_pct": 34.21,
-      "pooled_profit_factor": 0.47,
-      "gross_profit_tmn": 176929.14,
-      "gross_loss_tmn": 376066.98,
+      "markets_tested": 16,
+      "oos_trades": 794,
+      "oos_win_rate_pct": 33.75,
+      "pooled_profit_factor": 0.455,
+      "gross_profit_tmn": 201483.14,
+      "gross_loss_tmn": 442555.05,
       "profitable_markets": 0,
-      "average_oos_market_return_pct": -14.224,
-      "median_oos_market_return_pct": -12.615,
-      "average_fixed_exposure_buy_hold_pct": -4.637,
-      "excess_vs_fixed_exposure_buy_hold_pct": -9.587,
-      "average_oos_max_drawdown_pct": 16.494,
-      "average_train_market_return_pct": -35.611,
+      "average_oos_market_return_pct": -15.067,
+      "median_oos_market_return_pct": -11.889,
+      "average_fixed_exposure_buy_hold_pct": -2.652,
+      "excess_vs_fixed_exposure_buy_hold_pct": -12.415,
+      "average_oos_max_drawdown_pct": 17.771,
+      "average_train_market_return_pct": -37.083,
       "regime_windows": {
         "BULL": {
-          "windows": 21,
-          "average_strategy_return_pct": -2.084,
-          "average_buy_hold_pct": 10.793,
-          "total_trades": 244
+          "windows": 27,
+          "average_strategy_return_pct": -1.813,
+          "average_buy_hold_pct": 9.315,
+          "total_trades": 304
         },
         "BEAR": {
-          "windows": 25,
-          "average_strategy_return_pct": -5.801,
-          "average_buy_hold_pct": -10.733,
-          "total_trades": 343
+          "windows": 28,
+          "average_strategy_return_pct": -6.682,
+          "average_buy_hold_pct": -9.497,
+          "total_trades": 400
         },
         "SIDEWAYS": {
-          "windows": 10,
-          "average_strategy_return_pct": -2.122,
-          "average_buy_hold_pct": -0.382,
-          "total_trades": 104
+          "windows": 9,
+          "average_strategy_return_pct": -2.482,
+          "average_buy_hold_pct": -0.414,
+          "total_trades": 95
         }
       }
     },
     "EMA_9_26_RSI_48_68": {
-      "markets_tested": 14,
-      "oos_trades": 596,
-      "oos_win_rate_pct": 32.05,
-      "pooled_profit_factor": 0.439,
-      "gross_profit_tmn": 146154.83,
-      "gross_loss_tmn": 333048.09,
+      "markets_tested": 16,
+      "oos_trades": 694,
+      "oos_win_rate_pct": 31.56,
+      "pooled_profit_factor": 0.422,
+      "gross_profit_tmn": 166384.02,
+      "gross_loss_tmn": 394162.97,
       "profitable_markets": 0,
-      "average_oos_market_return_pct": -13.35,
-      "median_oos_market_return_pct": -11.993,
-      "average_fixed_exposure_buy_hold_pct": -4.637,
-      "excess_vs_fixed_exposure_buy_hold_pct": -8.712,
-      "average_oos_max_drawdown_pct": 15.995,
-      "average_train_market_return_pct": -31.04,
+      "average_oos_market_return_pct": -14.236,
+      "median_oos_market_return_pct": -12.841,
+      "average_fixed_exposure_buy_hold_pct": -2.652,
+      "excess_vs_fixed_exposure_buy_hold_pct": -11.584,
+      "average_oos_max_drawdown_pct": 16.924,
+      "average_train_market_return_pct": -31.972,
       "regime_windows": {
         "BULL": {
-          "windows": 21,
-          "average_strategy_return_pct": -1.734,
-          "average_buy_hold_pct": 10.793,
-          "total_trades": 214
+          "windows": 27,
+          "average_strategy_return_pct": -1.436,
+          "average_buy_hold_pct": 9.315,
+          "total_trades": 266
         },
         "BEAR": {
-          "windows": 25,
-          "average_strategy_return_pct": -5.756,
-          "average_buy_hold_pct": -10.733,
-          "total_trades": 299
+          "windows": 28,
+          "average_strategy_return_pct": -6.572,
+          "average_buy_hold_pct": -9.497,
+          "total_trades": 351
         },
         "SIDEWAYS": {
-          "windows": 10,
-          "average_strategy_return_pct": -1.346,
-          "average_buy_hold_pct": -0.382,
-          "total_trades": 85
+          "windows": 9,
+          "average_strategy_return_pct": -2.036,
+          "average_buy_hold_pct": -0.414,
+          "total_trades": 80
         }
       }
     },
     "EMA_12_36_RSI_45_65": {
-      "markets_tested": 14,
-      "oos_trades": 436,
-      "oos_win_rate_pct": 32.57,
-      "pooled_profit_factor": 0.442,
-      "gross_profit_tmn": 111364.5,
-      "gross_loss_tmn": 251850.93,
+      "markets_tested": 16,
+      "oos_trades": 505,
+      "oos_win_rate_pct": 33.07,
+      "pooled_profit_factor": 0.448,
+      "gross_profit_tmn": 130760.53,
+      "gross_loss_tmn": 291978.7,
       "profitable_markets": 0,
-      "average_oos_market_return_pct": -10.035,
-      "median_oos_market_return_pct": -9.941,
-      "average_fixed_exposure_buy_hold_pct": -4.637,
-      "excess_vs_fixed_exposure_buy_hold_pct": -5.397,
-      "average_oos_max_drawdown_pct": 12.022,
-      "average_train_market_return_pct": -24.105,
+      "average_oos_market_return_pct": -10.076,
+      "median_oos_market_return_pct": -9.806,
+      "average_fixed_exposure_buy_hold_pct": -2.652,
+      "excess_vs_fixed_exposure_buy_hold_pct": -7.424,
+      "average_oos_max_drawdown_pct": 12.386,
+      "average_train_market_return_pct": -24.845,
       "regime_windows": {
         "BULL": {
-          "windows": 21,
-          "average_strategy_return_pct": -1.384,
-          "average_buy_hold_pct": 10.793,
-          "total_trades": 149
+          "windows": 27,
+          "average_strategy_return_pct": -1.122,
+          "average_buy_hold_pct": 9.315,
+          "total_trades": 188
         },
         "BEAR": {
-          "windows": 25,
-          "average_strategy_return_pct": -4.371,
-          "average_buy_hold_pct": -10.733,
-          "total_trades": 234
+          "windows": 28,
+          "average_strategy_return_pct": -4.395,
+          "average_buy_hold_pct": -9.497,
+          "total_trades": 259
         },
         "SIDEWAYS": {
-          "windows": 10,
-          "average_strategy_return_pct": -0.733,
-          "average_buy_hold_pct": -0.382,
-          "total_trades": 54
+          "windows": 9,
+          "average_strategy_return_pct": -1.407,
+          "average_buy_hold_pct": -0.414,
+          "total_trades": 59
         }
       }
     },
     "EMA_8_21_TREND_FILTER": {
-      "markets_tested": 14,
-      "oos_trades": 560,
-      "oos_win_rate_pct": 35.54,
-      "pooled_profit_factor": 0.508,
-      "gross_profit_tmn": 157462.63,
-      "gross_loss_tmn": 309911.39,
+      "markets_tested": 16,
+      "oos_trades": 651,
+      "oos_win_rate_pct": 34.41,
+      "pooled_profit_factor": 0.475,
+      "gross_profit_tmn": 175046.72,
+      "gross_loss_tmn": 368348.88,
       "profitable_markets": 0,
-      "average_oos_market_return_pct": -10.889,
-      "median_oos_market_return_pct": -9.434,
-      "average_fixed_exposure_buy_hold_pct": -4.637,
-      "excess_vs_fixed_exposure_buy_hold_pct": -6.252,
-      "average_oos_max_drawdown_pct": 13.23,
-      "average_train_market_return_pct": -31.544,
+      "average_oos_market_return_pct": -12.081,
+      "median_oos_market_return_pct": -9.27,
+      "average_fixed_exposure_buy_hold_pct": -2.652,
+      "excess_vs_fixed_exposure_buy_hold_pct": -9.429,
+      "average_oos_max_drawdown_pct": 14.72,
+      "average_train_market_return_pct": -32.667,
       "regime_windows": {
         "BULL": {
-          "windows": 21,
-          "average_strategy_return_pct": -1.621,
-          "average_buy_hold_pct": 10.793,
-          "total_trades": 218
+          "windows": 27,
+          "average_strategy_return_pct": -1.482,
+          "average_buy_hold_pct": 9.315,
+          "total_trades": 267
         },
         "BEAR": {
-          "windows": 25,
-          "average_strategy_return_pct": -4.359,
-          "average_buy_hold_pct": -10.733,
-          "total_trades": 260
+          "windows": 28,
+          "average_strategy_return_pct": -5.186,
+          "average_buy_hold_pct": -9.497,
+          "total_trades": 308
         },
         "SIDEWAYS": {
-          "windows": 10,
-          "average_strategy_return_pct": -1.549,
-          "average_buy_hold_pct": -0.382,
-          "total_trades": 86
+          "windows": 9,
+          "average_strategy_return_pct": -1.987,
+          "average_buy_hold_pct": -0.414,
+          "total_trades": 78
         }
       }
     },
     "EMA_9_26_TREND_FILTER": {
-      "markets_tested": 14,
-      "oos_trades": 525,
-      "oos_win_rate_pct": 32.57,
-      "pooled_profit_factor": 0.453,
-      "gross_profit_tmn": 135117.04,
-      "gross_loss_tmn": 298204.54,
+      "markets_tested": 16,
+      "oos_trades": 612,
+      "oos_win_rate_pct": 31.86,
+      "pooled_profit_factor": 0.429,
+      "gross_profit_tmn": 151541.84,
+      "gross_loss_tmn": 353438.41,
       "profitable_markets": 0,
-      "average_oos_market_return_pct": -11.649,
-      "median_oos_market_return_pct": -10.482,
-      "average_fixed_exposure_buy_hold_pct": -4.637,
-      "excess_vs_fixed_exposure_buy_hold_pct": -7.012,
-      "average_oos_max_drawdown_pct": 14.349,
-      "average_train_market_return_pct": -29.158,
+      "average_oos_market_return_pct": -12.619,
+      "median_oos_market_return_pct": -11.186,
+      "average_fixed_exposure_buy_hold_pct": -2.652,
+      "excess_vs_fixed_exposure_buy_hold_pct": -9.966,
+      "average_oos_max_drawdown_pct": 15.354,
+      "average_train_market_return_pct": -30.2,
       "regime_windows": {
         "BULL": {
-          "windows": 21,
-          "average_strategy_return_pct": -1.424,
-          "average_buy_hold_pct": 10.793,
-          "total_trades": 201
+          "windows": 27,
+          "average_strategy_return_pct": -1.325,
+          "average_buy_hold_pct": 9.315,
+          "total_trades": 244
         },
         "BEAR": {
-          "windows": 25,
-          "average_strategy_return_pct": -5.014,
-          "average_buy_hold_pct": -10.733,
-          "total_trades": 255
+          "windows": 28,
+          "average_strategy_return_pct": -5.713,
+          "average_buy_hold_pct": -9.497,
+          "total_trades": 302
         },
         "SIDEWAYS": {
-          "windows": 10,
-          "average_strategy_return_pct": -1.269,
-          "average_buy_hold_pct": -0.382,
-          "total_trades": 72
+          "windows": 9,
+          "average_strategy_return_pct": -1.748,
+          "average_buy_hold_pct": -0.414,
+          "total_trades": 68
         }
       }
     },
     "DONCHIAN_20_RSI": {
-      "markets_tested": 14,
-      "oos_trades": 627,
-      "oos_win_rate_pct": 32.22,
-      "pooled_profit_factor": 0.447,
-      "gross_profit_tmn": 158922.24,
-      "gross_loss_tmn": 355611.1,
+      "markets_tested": 16,
+      "oos_trades": 739,
+      "oos_win_rate_pct": 32.07,
+      "pooled_profit_factor": 0.446,
+      "gross_profit_tmn": 188294.81,
+      "gross_loss_tmn": 422378.54,
       "profitable_markets": 0,
-      "average_oos_market_return_pct": -14.049,
-      "median_oos_market_return_pct": -14.227,
-      "average_fixed_exposure_buy_hold_pct": -4.637,
-      "excess_vs_fixed_exposure_buy_hold_pct": -9.412,
-      "average_oos_max_drawdown_pct": 16.434,
-      "average_train_market_return_pct": -27.436,
+      "average_oos_market_return_pct": -14.63,
+      "median_oos_market_return_pct": -14.116,
+      "average_fixed_exposure_buy_hold_pct": -2.652,
+      "excess_vs_fixed_exposure_buy_hold_pct": -11.978,
+      "average_oos_max_drawdown_pct": 17.337,
+      "average_train_market_return_pct": -28.844,
       "regime_windows": {
         "BULL": {
-          "windows": 21,
-          "average_strategy_return_pct": -2.735,
-          "average_buy_hold_pct": 10.793,
-          "total_trades": 253
+          "windows": 27,
+          "average_strategy_return_pct": -2.536,
+          "average_buy_hold_pct": 9.315,
+          "total_trades": 324
         },
         "BEAR": {
-          "windows": 25,
-          "average_strategy_return_pct": -4.982,
-          "average_buy_hold_pct": -10.733,
-          "total_trades": 289
+          "windows": 28,
+          "average_strategy_return_pct": -5.154,
+          "average_buy_hold_pct": -9.497,
+          "total_trades": 331
         },
         "SIDEWAYS": {
-          "windows": 10,
-          "average_strategy_return_pct": -2.436,
-          "average_buy_hold_pct": -0.382,
-          "total_trades": 89
+          "windows": 9,
+          "average_strategy_return_pct": -3.509,
+          "average_buy_hold_pct": -0.414,
+          "total_trades": 85
         }
       }
     },
     "DONCHIAN_30_TREND": {
-      "markets_tested": 14,
-      "oos_trades": 432,
-      "oos_win_rate_pct": 32.64,
-      "pooled_profit_factor": 0.483,
-      "gross_profit_tmn": 119630.85,
-      "gross_loss_tmn": 247871.61,
+      "markets_tested": 16,
+      "oos_trades": 506,
+      "oos_win_rate_pct": 33.0,
+      "pooled_profit_factor": 0.488,
+      "gross_profit_tmn": 141965.39,
+      "gross_loss_tmn": 290812.93,
       "profitable_markets": 0,
-      "average_oos_market_return_pct": -9.16,
-      "median_oos_market_return_pct": -9.803,
-      "average_fixed_exposure_buy_hold_pct": -4.637,
-      "excess_vs_fixed_exposure_buy_hold_pct": -4.523,
-      "average_oos_max_drawdown_pct": 11.527,
-      "average_train_market_return_pct": -19.991,
+      "average_oos_market_return_pct": -9.303,
+      "median_oos_market_return_pct": -9.562,
+      "average_fixed_exposure_buy_hold_pct": -2.652,
+      "excess_vs_fixed_exposure_buy_hold_pct": -6.651,
+      "average_oos_max_drawdown_pct": 12.01,
+      "average_train_market_return_pct": -20.788,
       "regime_windows": {
         "BULL": {
-          "windows": 21,
-          "average_strategy_return_pct": -1.419,
-          "average_buy_hold_pct": 10.793,
-          "total_trades": 178
+          "windows": 27,
+          "average_strategy_return_pct": -1.45,
+          "average_buy_hold_pct": 9.315,
+          "total_trades": 228
         },
         "BEAR": {
-          "windows": 25,
-          "average_strategy_return_pct": -3.28,
-          "average_buy_hold_pct": -10.733,
-          "total_trades": 196
+          "windows": 28,
+          "average_strategy_return_pct": -3.071,
+          "average_buy_hold_pct": -9.497,
+          "total_trades": 211
         },
         "SIDEWAYS": {
-          "windows": 10,
-          "average_strategy_return_pct": -2.142,
-          "average_buy_hold_pct": -0.382,
-          "total_trades": 63
+          "windows": 9,
+          "average_strategy_return_pct": -3.229,
+          "average_buy_hold_pct": -0.414,
+          "total_trades": 68
         }
       }
     },
     "DONCHIAN_40_TREND": {
-      "markets_tested": 14,
-      "oos_trades": 334,
-      "oos_win_rate_pct": 32.04,
-      "pooled_profit_factor": 0.44,
-      "gross_profit_tmn": 86373.86,
-      "gross_loss_tmn": 196295.73,
+      "markets_tested": 16,
+      "oos_trades": 398,
+      "oos_win_rate_pct": 33.17,
+      "pooled_profit_factor": 0.465,
+      "gross_profit_tmn": 108141.54,
+      "gross_loss_tmn": 232486.13,
       "profitable_markets": 0,
-      "average_oos_market_return_pct": -7.852,
-      "median_oos_market_return_pct": -7.032,
-      "average_fixed_exposure_buy_hold_pct": -4.637,
-      "excess_vs_fixed_exposure_buy_hold_pct": -3.214,
-      "average_oos_max_drawdown_pct": 9.711,
-      "average_train_market_return_pct": -16.479,
+      "average_oos_market_return_pct": -7.772,
+      "median_oos_market_return_pct": -6.111,
+      "average_fixed_exposure_buy_hold_pct": -2.652,
+      "excess_vs_fixed_exposure_buy_hold_pct": -5.119,
+      "average_oos_max_drawdown_pct": 10.124,
+      "average_train_market_return_pct": -16.657,
       "regime_windows": {
         "BULL": {
-          "windows": 21,
-          "average_strategy_return_pct": -1.5,
-          "average_buy_hold_pct": 10.793,
-          "total_trades": 141
+          "windows": 27,
+          "average_strategy_return_pct": -1.55,
+          "average_buy_hold_pct": 9.315,
+          "total_trades": 182
         },
         "BEAR": {
-          "windows": 25,
-          "average_strategy_return_pct": -2.398,
-          "average_buy_hold_pct": -10.733,
-          "total_trades": 150
+          "windows": 28,
+          "average_strategy_return_pct": -2.157,
+          "average_buy_hold_pct": -9.497,
+          "total_trades": 159
         },
         "SIDEWAYS": {
-          "windows": 10,
-          "average_strategy_return_pct": -2.233,
-          "average_buy_hold_pct": -0.382,
-          "total_trades": 47
+          "windows": 9,
+          "average_strategy_return_pct": -2.963,
+          "average_buy_hold_pct": -0.414,
+          "total_trades": 58
         }
       }
     }
@@ -531,344 +537,344 @@
   "cost_sensitivity": {
     "BASE": {
       "EMA_8_21_RSI_45_65": {
-        "markets_tested": 14,
-        "oos_trades": 687,
-        "oos_win_rate_pct": 34.21,
-        "pooled_profit_factor": 0.47,
-        "gross_profit_tmn": 176929.14,
-        "gross_loss_tmn": 376066.98,
+        "markets_tested": 16,
+        "oos_trades": 794,
+        "oos_win_rate_pct": 33.75,
+        "pooled_profit_factor": 0.455,
+        "gross_profit_tmn": 201483.14,
+        "gross_loss_tmn": 442555.05,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -14.224,
-        "median_oos_market_return_pct": -12.615,
-        "average_fixed_exposure_buy_hold_pct": -4.637,
-        "excess_vs_fixed_exposure_buy_hold_pct": -9.587,
-        "average_oos_max_drawdown_pct": 16.494
+        "average_oos_market_return_pct": -15.067,
+        "median_oos_market_return_pct": -11.889,
+        "average_fixed_exposure_buy_hold_pct": -2.652,
+        "excess_vs_fixed_exposure_buy_hold_pct": -12.415,
+        "average_oos_max_drawdown_pct": 17.771
       },
       "EMA_9_26_RSI_48_68": {
-        "markets_tested": 14,
-        "oos_trades": 596,
-        "oos_win_rate_pct": 32.05,
-        "pooled_profit_factor": 0.439,
-        "gross_profit_tmn": 146154.83,
-        "gross_loss_tmn": 333048.09,
+        "markets_tested": 16,
+        "oos_trades": 694,
+        "oos_win_rate_pct": 31.56,
+        "pooled_profit_factor": 0.422,
+        "gross_profit_tmn": 166384.02,
+        "gross_loss_tmn": 394162.97,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -13.35,
-        "median_oos_market_return_pct": -11.993,
-        "average_fixed_exposure_buy_hold_pct": -4.637,
-        "excess_vs_fixed_exposure_buy_hold_pct": -8.712,
-        "average_oos_max_drawdown_pct": 15.995
+        "average_oos_market_return_pct": -14.236,
+        "median_oos_market_return_pct": -12.841,
+        "average_fixed_exposure_buy_hold_pct": -2.652,
+        "excess_vs_fixed_exposure_buy_hold_pct": -11.584,
+        "average_oos_max_drawdown_pct": 16.924
       },
       "EMA_12_36_RSI_45_65": {
-        "markets_tested": 14,
-        "oos_trades": 436,
-        "oos_win_rate_pct": 32.57,
-        "pooled_profit_factor": 0.442,
-        "gross_profit_tmn": 111364.5,
-        "gross_loss_tmn": 251850.93,
+        "markets_tested": 16,
+        "oos_trades": 505,
+        "oos_win_rate_pct": 33.07,
+        "pooled_profit_factor": 0.448,
+        "gross_profit_tmn": 130760.53,
+        "gross_loss_tmn": 291978.7,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -10.035,
-        "median_oos_market_return_pct": -9.941,
-        "average_fixed_exposure_buy_hold_pct": -4.637,
-        "excess_vs_fixed_exposure_buy_hold_pct": -5.397,
-        "average_oos_max_drawdown_pct": 12.022
+        "average_oos_market_return_pct": -10.076,
+        "median_oos_market_return_pct": -9.806,
+        "average_fixed_exposure_buy_hold_pct": -2.652,
+        "excess_vs_fixed_exposure_buy_hold_pct": -7.424,
+        "average_oos_max_drawdown_pct": 12.386
       },
       "EMA_8_21_TREND_FILTER": {
-        "markets_tested": 14,
-        "oos_trades": 560,
-        "oos_win_rate_pct": 35.54,
-        "pooled_profit_factor": 0.508,
-        "gross_profit_tmn": 157462.63,
-        "gross_loss_tmn": 309911.39,
+        "markets_tested": 16,
+        "oos_trades": 651,
+        "oos_win_rate_pct": 34.41,
+        "pooled_profit_factor": 0.475,
+        "gross_profit_tmn": 175046.72,
+        "gross_loss_tmn": 368348.88,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -10.889,
-        "median_oos_market_return_pct": -9.434,
-        "average_fixed_exposure_buy_hold_pct": -4.637,
-        "excess_vs_fixed_exposure_buy_hold_pct": -6.252,
-        "average_oos_max_drawdown_pct": 13.23
+        "average_oos_market_return_pct": -12.081,
+        "median_oos_market_return_pct": -9.27,
+        "average_fixed_exposure_buy_hold_pct": -2.652,
+        "excess_vs_fixed_exposure_buy_hold_pct": -9.429,
+        "average_oos_max_drawdown_pct": 14.72
       },
       "EMA_9_26_TREND_FILTER": {
-        "markets_tested": 14,
-        "oos_trades": 525,
-        "oos_win_rate_pct": 32.57,
-        "pooled_profit_factor": 0.453,
-        "gross_profit_tmn": 135117.04,
-        "gross_loss_tmn": 298204.54,
+        "markets_tested": 16,
+        "oos_trades": 612,
+        "oos_win_rate_pct": 31.86,
+        "pooled_profit_factor": 0.429,
+        "gross_profit_tmn": 151541.84,
+        "gross_loss_tmn": 353438.41,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -11.649,
-        "median_oos_market_return_pct": -10.482,
-        "average_fixed_exposure_buy_hold_pct": -4.637,
-        "excess_vs_fixed_exposure_buy_hold_pct": -7.012,
-        "average_oos_max_drawdown_pct": 14.349
+        "average_oos_market_return_pct": -12.619,
+        "median_oos_market_return_pct": -11.186,
+        "average_fixed_exposure_buy_hold_pct": -2.652,
+        "excess_vs_fixed_exposure_buy_hold_pct": -9.966,
+        "average_oos_max_drawdown_pct": 15.354
       },
       "DONCHIAN_20_RSI": {
-        "markets_tested": 14,
-        "oos_trades": 627,
-        "oos_win_rate_pct": 32.22,
-        "pooled_profit_factor": 0.447,
-        "gross_profit_tmn": 158922.24,
-        "gross_loss_tmn": 355611.1,
+        "markets_tested": 16,
+        "oos_trades": 739,
+        "oos_win_rate_pct": 32.07,
+        "pooled_profit_factor": 0.446,
+        "gross_profit_tmn": 188294.81,
+        "gross_loss_tmn": 422378.54,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -14.049,
-        "median_oos_market_return_pct": -14.227,
-        "average_fixed_exposure_buy_hold_pct": -4.637,
-        "excess_vs_fixed_exposure_buy_hold_pct": -9.412,
-        "average_oos_max_drawdown_pct": 16.434
+        "average_oos_market_return_pct": -14.63,
+        "median_oos_market_return_pct": -14.116,
+        "average_fixed_exposure_buy_hold_pct": -2.652,
+        "excess_vs_fixed_exposure_buy_hold_pct": -11.978,
+        "average_oos_max_drawdown_pct": 17.337
       },
       "DONCHIAN_30_TREND": {
-        "markets_tested": 14,
-        "oos_trades": 432,
-        "oos_win_rate_pct": 32.64,
-        "pooled_profit_factor": 0.483,
-        "gross_profit_tmn": 119630.85,
-        "gross_loss_tmn": 247871.61,
+        "markets_tested": 16,
+        "oos_trades": 506,
+        "oos_win_rate_pct": 33.0,
+        "pooled_profit_factor": 0.488,
+        "gross_profit_tmn": 141965.39,
+        "gross_loss_tmn": 290812.93,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -9.16,
-        "median_oos_market_return_pct": -9.803,
-        "average_fixed_exposure_buy_hold_pct": -4.637,
-        "excess_vs_fixed_exposure_buy_hold_pct": -4.523,
-        "average_oos_max_drawdown_pct": 11.527
+        "average_oos_market_return_pct": -9.303,
+        "median_oos_market_return_pct": -9.562,
+        "average_fixed_exposure_buy_hold_pct": -2.652,
+        "excess_vs_fixed_exposure_buy_hold_pct": -6.651,
+        "average_oos_max_drawdown_pct": 12.01
       },
       "DONCHIAN_40_TREND": {
-        "markets_tested": 14,
-        "oos_trades": 334,
-        "oos_win_rate_pct": 32.04,
-        "pooled_profit_factor": 0.44,
-        "gross_profit_tmn": 86373.86,
-        "gross_loss_tmn": 196295.73,
+        "markets_tested": 16,
+        "oos_trades": 398,
+        "oos_win_rate_pct": 33.17,
+        "pooled_profit_factor": 0.465,
+        "gross_profit_tmn": 108141.54,
+        "gross_loss_tmn": 232486.13,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -7.852,
-        "median_oos_market_return_pct": -7.032,
-        "average_fixed_exposure_buy_hold_pct": -4.637,
-        "excess_vs_fixed_exposure_buy_hold_pct": -3.214,
-        "average_oos_max_drawdown_pct": 9.711
+        "average_oos_market_return_pct": -7.772,
+        "median_oos_market_return_pct": -6.111,
+        "average_fixed_exposure_buy_hold_pct": -2.652,
+        "excess_vs_fixed_exposure_buy_hold_pct": -5.119,
+        "average_oos_max_drawdown_pct": 10.124
       }
     },
     "MODERATE": {
       "EMA_8_21_RSI_45_65": {
-        "markets_tested": 14,
-        "oos_trades": 687,
-        "oos_win_rate_pct": 29.69,
-        "pooled_profit_factor": 0.294,
-        "gross_profit_tmn": 110377.29,
-        "gross_loss_tmn": 375540.93,
+        "markets_tested": 16,
+        "oos_trades": 794,
+        "oos_win_rate_pct": 29.6,
+        "pooled_profit_factor": 0.285,
+        "gross_profit_tmn": 125684.89,
+        "gross_loss_tmn": 440643.44,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -18.94,
-        "median_oos_market_return_pct": -16.925,
-        "average_fixed_exposure_buy_hold_pct": -4.909,
-        "excess_vs_fixed_exposure_buy_hold_pct": -14.032,
-        "average_oos_max_drawdown_pct": 19.964
+        "average_oos_market_return_pct": -19.685,
+        "median_oos_market_return_pct": -17.146,
+        "average_fixed_exposure_buy_hold_pct": -2.935,
+        "excess_vs_fixed_exposure_buy_hold_pct": -16.75,
+        "average_oos_max_drawdown_pct": 20.978
       },
       "EMA_9_26_RSI_48_68": {
-        "markets_tested": 14,
-        "oos_trades": 596,
-        "oos_win_rate_pct": 29.87,
-        "pooled_profit_factor": 0.272,
-        "gross_profit_tmn": 90845.35,
-        "gross_loss_tmn": 334056.93,
+        "markets_tested": 16,
+        "oos_trades": 694,
+        "oos_win_rate_pct": 29.39,
+        "pooled_profit_factor": 0.262,
+        "gross_profit_tmn": 103434.41,
+        "gross_loss_tmn": 394378.18,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -17.372,
-        "median_oos_market_return_pct": -16.142,
-        "average_fixed_exposure_buy_hold_pct": -4.909,
-        "excess_vs_fixed_exposure_buy_hold_pct": -12.464,
-        "average_oos_max_drawdown_pct": 18.659
+        "average_oos_market_return_pct": -18.184,
+        "median_oos_market_return_pct": -17.162,
+        "average_fixed_exposure_buy_hold_pct": -2.935,
+        "excess_vs_fixed_exposure_buy_hold_pct": -15.249,
+        "average_oos_max_drawdown_pct": 19.583
       },
       "EMA_12_36_RSI_45_65": {
-        "markets_tested": 14,
-        "oos_trades": 436,
-        "oos_win_rate_pct": 28.9,
-        "pooled_profit_factor": 0.277,
-        "gross_profit_tmn": 70210.16,
-        "gross_loss_tmn": 253443.38,
+        "markets_tested": 16,
+        "oos_trades": 505,
+        "oos_win_rate_pct": 29.5,
+        "pooled_profit_factor": 0.281,
+        "gross_profit_tmn": 82474.69,
+        "gross_loss_tmn": 293389.66,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -13.088,
-        "median_oos_market_return_pct": -12.794,
-        "average_fixed_exposure_buy_hold_pct": -4.909,
-        "excess_vs_fixed_exposure_buy_hold_pct": -8.179,
-        "average_oos_max_drawdown_pct": 13.914
+        "average_oos_market_return_pct": -13.182,
+        "median_oos_market_return_pct": -12.597,
+        "average_fixed_exposure_buy_hold_pct": -2.935,
+        "excess_vs_fixed_exposure_buy_hold_pct": -10.247,
+        "average_oos_max_drawdown_pct": 14.317
       },
       "EMA_8_21_TREND_FILTER": {
-        "markets_tested": 14,
-        "oos_trades": 560,
-        "oos_win_rate_pct": 31.25,
-        "pooled_profit_factor": 0.32,
-        "gross_profit_tmn": 99076.08,
-        "gross_loss_tmn": 309828.74,
+        "markets_tested": 16,
+        "oos_trades": 651,
+        "oos_win_rate_pct": 30.41,
+        "pooled_profit_factor": 0.299,
+        "gross_profit_tmn": 109935.48,
+        "gross_loss_tmn": 367556.02,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -15.054,
-        "median_oos_market_return_pct": -13.468,
-        "average_fixed_exposure_buy_hold_pct": -4.909,
-        "excess_vs_fixed_exposure_buy_hold_pct": -10.145,
-        "average_oos_max_drawdown_pct": 16.236
+        "average_oos_market_return_pct": -16.101,
+        "median_oos_market_return_pct": -13.108,
+        "average_fixed_exposure_buy_hold_pct": -2.935,
+        "excess_vs_fixed_exposure_buy_hold_pct": -13.166,
+        "average_oos_max_drawdown_pct": 17.418
       },
       "EMA_9_26_TREND_FILTER": {
-        "markets_tested": 14,
-        "oos_trades": 525,
-        "oos_win_rate_pct": 30.29,
-        "pooled_profit_factor": 0.283,
-        "gross_profit_tmn": 84686.53,
-        "gross_loss_tmn": 299037.09,
+        "markets_tested": 16,
+        "oos_trades": 612,
+        "oos_win_rate_pct": 29.58,
+        "pooled_profit_factor": 0.268,
+        "gross_profit_tmn": 94830.89,
+        "gross_loss_tmn": 353842.33,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -15.311,
-        "median_oos_market_return_pct": -14.232,
-        "average_fixed_exposure_buy_hold_pct": -4.909,
-        "excess_vs_fixed_exposure_buy_hold_pct": -10.402,
-        "average_oos_max_drawdown_pct": 16.725
+        "average_oos_market_return_pct": -16.188,
+        "median_oos_market_return_pct": -14.583,
+        "average_fixed_exposure_buy_hold_pct": -2.935,
+        "excess_vs_fixed_exposure_buy_hold_pct": -13.253,
+        "average_oos_max_drawdown_pct": 17.721
       },
       "DONCHIAN_20_RSI": {
-        "markets_tested": 14,
-        "oos_trades": 627,
-        "oos_win_rate_pct": 29.35,
-        "pooled_profit_factor": 0.281,
-        "gross_profit_tmn": 99781.74,
-        "gross_loss_tmn": 354787.7,
+        "markets_tested": 16,
+        "oos_trades": 739,
+        "oos_win_rate_pct": 29.36,
+        "pooled_profit_factor": 0.282,
+        "gross_profit_tmn": 118564.87,
+        "gross_loss_tmn": 420395.75,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -18.215,
-        "median_oos_market_return_pct": -17.775,
-        "average_fixed_exposure_buy_hold_pct": -4.909,
-        "excess_vs_fixed_exposure_buy_hold_pct": -13.306,
-        "average_oos_max_drawdown_pct": 19.475
+        "average_oos_market_return_pct": -18.864,
+        "median_oos_market_return_pct": -18.313,
+        "average_fixed_exposure_buy_hold_pct": -2.935,
+        "excess_vs_fixed_exposure_buy_hold_pct": -15.929,
+        "average_oos_max_drawdown_pct": 20.405
       },
       "DONCHIAN_30_TREND": {
-        "markets_tested": 14,
-        "oos_trades": 432,
-        "oos_win_rate_pct": 30.56,
-        "pooled_profit_factor": 0.307,
-        "gross_profit_tmn": 76384.92,
-        "gross_loss_tmn": 249027.67,
+        "markets_tested": 16,
+        "oos_trades": 506,
+        "oos_win_rate_pct": 30.83,
+        "pooled_profit_factor": 0.311,
+        "gross_profit_tmn": 90763.16,
+        "gross_loss_tmn": 291726.07,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -12.332,
-        "median_oos_market_return_pct": -12.482,
-        "average_fixed_exposure_buy_hold_pct": -4.909,
-        "excess_vs_fixed_exposure_buy_hold_pct": -7.423,
-        "average_oos_max_drawdown_pct": 13.529
+        "average_oos_market_return_pct": -12.56,
+        "median_oos_market_return_pct": -12.403,
+        "average_fixed_exposure_buy_hold_pct": -2.935,
+        "excess_vs_fixed_exposure_buy_hold_pct": -9.625,
+        "average_oos_max_drawdown_pct": 14.029
       },
       "DONCHIAN_40_TREND": {
-        "markets_tested": 14,
-        "oos_trades": 334,
-        "oos_win_rate_pct": 29.64,
-        "pooled_profit_factor": 0.276,
-        "gross_profit_tmn": 54696.38,
-        "gross_loss_tmn": 198053.91,
+        "markets_tested": 16,
+        "oos_trades": 398,
+        "oos_win_rate_pct": 30.65,
+        "pooled_profit_factor": 0.294,
+        "gross_profit_tmn": 68746.38,
+        "gross_loss_tmn": 233984.07,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -10.24,
-        "median_oos_market_return_pct": -9.608,
-        "average_fixed_exposure_buy_hold_pct": -4.909,
-        "excess_vs_fixed_exposure_buy_hold_pct": -5.331,
-        "average_oos_max_drawdown_pct": 11.21
+        "average_oos_market_return_pct": -10.327,
+        "median_oos_market_return_pct": -8.984,
+        "average_fixed_exposure_buy_hold_pct": -2.935,
+        "excess_vs_fixed_exposure_buy_hold_pct": -7.392,
+        "average_oos_max_drawdown_pct": 11.685
       }
     },
     "STRESS": {
       "EMA_8_21_RSI_45_65": {
-        "markets_tested": 14,
-        "oos_trades": 687,
-        "oos_win_rate_pct": 26.93,
-        "pooled_profit_factor": 0.135,
-        "gross_profit_tmn": 51039.46,
-        "gross_loss_tmn": 378822.31,
+        "markets_tested": 16,
+        "oos_trades": 794,
+        "oos_win_rate_pct": 26.57,
+        "pooled_profit_factor": 0.131,
+        "gross_profit_tmn": 58031.1,
+        "gross_loss_tmn": 443081.35,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -23.413,
-        "median_oos_market_return_pct": -21.771,
-        "average_fixed_exposure_buy_hold_pct": -5.313,
-        "excess_vs_fixed_exposure_buy_hold_pct": -18.1,
-        "average_oos_max_drawdown_pct": 23.902
+        "average_oos_market_return_pct": -24.066,
+        "median_oos_market_return_pct": -22.248,
+        "average_fixed_exposure_buy_hold_pct": -3.357,
+        "excess_vs_fixed_exposure_buy_hold_pct": -20.709,
+        "average_oos_max_drawdown_pct": 24.768
       },
       "EMA_9_26_RSI_48_68": {
-        "markets_tested": 14,
-        "oos_trades": 596,
-        "oos_win_rate_pct": 24.83,
-        "pooled_profit_factor": 0.123,
-        "gross_profit_tmn": 41738.51,
-        "gross_loss_tmn": 338821.41,
+        "markets_tested": 16,
+        "oos_trades": 694,
+        "oos_win_rate_pct": 24.5,
+        "pooled_profit_factor": 0.119,
+        "gross_profit_tmn": 47315.05,
+        "gross_loss_tmn": 398708.51,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -21.22,
-        "median_oos_market_return_pct": -19.958,
-        "average_fixed_exposure_buy_hold_pct": -5.313,
-        "excess_vs_fixed_exposure_buy_hold_pct": -15.908,
-        "average_oos_max_drawdown_pct": 21.701
+        "average_oos_market_return_pct": -21.962,
+        "median_oos_market_return_pct": -20.797,
+        "average_fixed_exposure_buy_hold_pct": -3.357,
+        "excess_vs_fixed_exposure_buy_hold_pct": -18.605,
+        "average_oos_max_drawdown_pct": 22.611
       },
       "EMA_12_36_RSI_45_65": {
-        "markets_tested": 14,
-        "oos_trades": 436,
-        "oos_win_rate_pct": 25.92,
-        "pooled_profit_factor": 0.128,
-        "gross_profit_tmn": 32856.8,
-        "gross_loss_tmn": 257562.26,
+        "markets_tested": 16,
+        "oos_trades": 505,
+        "oos_win_rate_pct": 26.34,
+        "pooled_profit_factor": 0.13,
+        "gross_profit_tmn": 38552.28,
+        "gross_loss_tmn": 297660.42,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -16.05,
-        "median_oos_market_return_pct": -15.68,
-        "average_fixed_exposure_buy_hold_pct": -5.313,
-        "excess_vs_fixed_exposure_buy_hold_pct": -10.738,
-        "average_oos_max_drawdown_pct": 16.383
+        "average_oos_market_return_pct": -16.194,
+        "median_oos_market_return_pct": -15.447,
+        "average_fixed_exposure_buy_hold_pct": -3.357,
+        "excess_vs_fixed_exposure_buy_hold_pct": -12.837,
+        "average_oos_max_drawdown_pct": 16.806
       },
       "EMA_8_21_TREND_FILTER": {
-        "markets_tested": 14,
-        "oos_trades": 560,
-        "oos_win_rate_pct": 28.57,
-        "pooled_profit_factor": 0.148,
-        "gross_profit_tmn": 46370.33,
-        "gross_loss_tmn": 312915.4,
+        "markets_tested": 16,
+        "oos_trades": 651,
+        "oos_win_rate_pct": 27.34,
+        "pooled_profit_factor": 0.138,
+        "gross_profit_tmn": 51228.62,
+        "gross_loss_tmn": 370438.19,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -19.039,
-        "median_oos_market_return_pct": -17.484,
-        "average_fixed_exposure_buy_hold_pct": -5.313,
-        "excess_vs_fixed_exposure_buy_hold_pct": -13.726,
-        "average_oos_max_drawdown_pct": 19.542
+        "average_oos_market_return_pct": -19.951,
+        "median_oos_market_return_pct": -17.335,
+        "average_fixed_exposure_buy_hold_pct": -3.357,
+        "excess_vs_fixed_exposure_buy_hold_pct": -16.594,
+        "average_oos_max_drawdown_pct": 20.581
       },
       "EMA_9_26_TREND_FILTER": {
-        "markets_tested": 14,
-        "oos_trades": 525,
-        "oos_win_rate_pct": 25.71,
-        "pooled_profit_factor": 0.13,
-        "gross_profit_tmn": 39317.52,
-        "gross_loss_tmn": 302962.76,
+        "markets_tested": 16,
+        "oos_trades": 612,
+        "oos_win_rate_pct": 25.0,
+        "pooled_profit_factor": 0.122,
+        "gross_profit_tmn": 43728.73,
+        "gross_loss_tmn": 357695.78,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -18.832,
-        "median_oos_market_return_pct": -17.842,
-        "average_fixed_exposure_buy_hold_pct": -5.313,
-        "excess_vs_fixed_exposure_buy_hold_pct": -13.519,
-        "average_oos_max_drawdown_pct": 19.381
+        "average_oos_market_return_pct": -19.623,
+        "median_oos_market_return_pct": -18.08,
+        "average_fixed_exposure_buy_hold_pct": -3.357,
+        "excess_vs_fixed_exposure_buy_hold_pct": -16.266,
+        "average_oos_max_drawdown_pct": 20.323
       },
       "DONCHIAN_20_RSI": {
-        "markets_tested": 14,
-        "oos_trades": 627,
-        "oos_win_rate_pct": 26.95,
-        "pooled_profit_factor": 0.13,
-        "gross_profit_tmn": 46450.38,
-        "gross_loss_tmn": 357119.0,
+        "markets_tested": 16,
+        "oos_trades": 739,
+        "oos_win_rate_pct": 27.2,
+        "pooled_profit_factor": 0.131,
+        "gross_profit_tmn": 55222.53,
+        "gross_loss_tmn": 421662.71,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -22.191,
-        "median_oos_market_return_pct": -22.256,
-        "average_fixed_exposure_buy_hold_pct": -5.313,
-        "excess_vs_fixed_exposure_buy_hold_pct": -16.878,
-        "average_oos_max_drawdown_pct": 22.706
+        "average_oos_market_return_pct": -22.903,
+        "median_oos_market_return_pct": -22.718,
+        "average_fixed_exposure_buy_hold_pct": -3.357,
+        "excess_vs_fixed_exposure_buy_hold_pct": -19.546,
+        "average_oos_max_drawdown_pct": 23.624
       },
       "DONCHIAN_30_TREND": {
-        "markets_tested": 14,
-        "oos_trades": 432,
-        "oos_win_rate_pct": 28.94,
-        "pooled_profit_factor": 0.142,
-        "gross_profit_tmn": 35823.89,
-        "gross_loss_tmn": 251481.62,
+        "markets_tested": 16,
+        "oos_trades": 506,
+        "oos_win_rate_pct": 29.45,
+        "pooled_profit_factor": 0.145,
+        "gross_profit_tmn": 42648.88,
+        "gross_loss_tmn": 294060.18,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -15.404,
-        "median_oos_market_return_pct": -15.179,
-        "average_fixed_exposure_buy_hold_pct": -5.313,
-        "excess_vs_fixed_exposure_buy_hold_pct": -10.091,
-        "average_oos_max_drawdown_pct": 15.907
+        "average_oos_market_return_pct": -15.713,
+        "median_oos_market_return_pct": -15.526,
+        "average_fixed_exposure_buy_hold_pct": -3.357,
+        "excess_vs_fixed_exposure_buy_hold_pct": -12.356,
+        "average_oos_max_drawdown_pct": 16.435
       },
       "DONCHIAN_40_TREND": {
-        "markets_tested": 14,
-        "oos_trades": 334,
-        "oos_win_rate_pct": 26.35,
-        "pooled_profit_factor": 0.126,
-        "gross_profit_tmn": 25380.48,
-        "gross_loss_tmn": 201439.12,
+        "markets_tested": 16,
+        "oos_trades": 398,
+        "oos_win_rate_pct": 27.89,
+        "pooled_profit_factor": 0.135,
+        "gross_profit_tmn": 32065.07,
+        "gross_loss_tmn": 237235.48,
         "profitable_markets": 0,
-        "average_oos_market_return_pct": -12.576,
-        "median_oos_market_return_pct": -11.994,
-        "average_fixed_exposure_buy_hold_pct": -5.313,
-        "excess_vs_fixed_exposure_buy_hold_pct": -7.263,
-        "average_oos_max_drawdown_pct": 13.044
+        "average_oos_market_return_pct": -12.823,
+        "median_oos_market_return_pct": -11.818,
+        "average_fixed_exposure_buy_hold_pct": -3.357,
+        "excess_vs_fixed_exposure_buy_hold_pct": -9.466,
+        "average_oos_max_drawdown_pct": 13.579
       }
     }
   },
