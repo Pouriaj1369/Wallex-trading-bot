@@ -147,7 +147,21 @@ def simulate_market(bars, points, signal_list):
     cooldown_until = -1
     trades = []
     point_by_end = {p["t"]: i for i, p in enumerate(points)}
+    pending_entry = False
+    current_scan_index = -1
     for bar in bars:
+        # A completed scan can only trigger an entry on the following 5-minute bar.
+        if pending_entry and position is None:
+            raw_entry = bar["o"]
+            fill = raw_entry * (1 + FEE)
+            qty = min(ORDER_TMN, cash) / fill
+            if qty > 0:
+                cost = qty * fill
+                cash -= cost
+                position = {"qty": qty, "cost": cost,
+                            "stop": raw_entry * (1 - STOP_LOSS),
+                            "target": raw_entry * (1 + TAKE_PROFIT)}
+            pending_entry = False
         # Process open position using each 5-minute candle. Stop wins ambiguous bars.
         if position:
             reason, raw_exit = None, None
@@ -162,21 +176,14 @@ def simulate_market(bars, points, signal_list):
                 trades.append({"pnl": round(pnl, 4), "reason": reason,
                                "return_pct": round(pnl / position["cost"] * 100, 4)})
                 position = None
-                cooldown_until = position_index + COOLDOWN_SCANS if "position_index" in locals() else -1
-        # A signal is evaluated only after a completed 15m point; fill at next available 5m open.
+                cooldown_until = current_scan_index + COOLDOWN_SCANS
+        # Signals become known only at the end of a complete 15-minute candle.
         completed = bar["t"] + BAR_SECONDS
         scan_index = point_by_end.get(completed)
         if scan_index is not None:
-            position_index = scan_index
+            current_scan_index = scan_index
             if scan_index in signals and position is None and scan_index > cooldown_until:
-                fill = bar["c"] * (1 + FEE)
-                qty = min(ORDER_TMN, cash) / fill
-                if qty > 0:
-                    cost = qty * fill
-                    cash -= cost
-                    position = {"qty": qty, "cost": cost,
-                                "stop": bar["c"] * (1 - STOP_LOSS),
-                                "target": bar["c"] * (1 + TAKE_PROFIT)}
+                pending_entry = True
     if position:
         last = bars[-1]["c"]
         proceeds = position["qty"] * last * (1 - FEE)
