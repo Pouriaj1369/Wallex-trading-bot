@@ -262,7 +262,9 @@ def main():
         "methodology": {
             "source_candles": "1-minute public OHLC candles from Wallex UDF history (resolution=1)",
             "signal_scans": "Only complete, contiguous UTC-aligned groups of 15 one-minute candles; signal is known at the 15-minute group close",
-            "execution": "Paper entry at the open of the first 1-minute candle after the completed signal scan, with 0.1% entry fee",
+            "momentum_24h": "Requires an exact UTC scan timestamp 86,400 seconds earlier; skip the signal if that anchor is missing",
+            "execution": "Paper entry at the open of the exact next 1-minute candle after the completed signal scan, with 0.1% entry fee",
+            "entry_gap_policy": "Cancel a pending entry if the exact next 1-minute candle is missing; never fill on a later candle",
             "exit": "1.5% stop / 2% target checked against each 1-minute OHLC candle; stop-first if both levels are touched; 0.1% exit fee",
             "sizing": "25,000 TMN notional per independent market replay; not a shared portfolio simulation",
             "selection": "top 20 currently liquid TMN markets; survivorship bias remains",
