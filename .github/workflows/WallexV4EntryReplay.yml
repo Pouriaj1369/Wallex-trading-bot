@@ -26,14 +26,30 @@ jobs:
         run: python -m py_compile auto_trader_v4_entry_replay.py
       - name: Unit tests
         run: python -m unittest discover -s tests -p 'test_v4_entry_replay.py' -v
+      - name: Remove stale report
+        run: rm -f auto_trader_v4_entry_replay_report.json
       - name: Run 30-day historical comparison
         run: python -u auto_trader_v4_entry_replay.py
+      - name: Validate fresh report
+        run: |
+          python - <<'PY'
+          import json
+          with open("auto_trader_v4_entry_replay_report.json", encoding="utf-8") as f:
+              report = json.load(f)
+          assert report.get("version") == 2, "Unexpected report version"
+          assert report.get("status") == "RESEARCH_ONLY_NOT_QUALIFIED"
+          assert report.get("execution", {}).get("real_trading") is False
+          assert report.get("execution", {}).get("orders") is False
+          assert "1-minute" in report.get("methodology", {}).get("source_candles", "")
+          assert all("one_minute_bars" in row for row in report.get("diagnostics", []))
+          print("Fresh report semantics validated.")
+          PY
       - name: Save research report
-        if: always()
+        if: success()
         run: |
           if [ ! -f auto_trader_v4_entry_replay_report.json ]; then
-            echo "No report produced; inspect replay logs."
-            exit 0
+            echo "No fresh report produced; failing instead of publishing stale data."
+            exit 1
           fi
           REPORT_TMP="$(mktemp)"
           cp auto_trader_v4_entry_replay_report.json "$REPORT_TMP"
