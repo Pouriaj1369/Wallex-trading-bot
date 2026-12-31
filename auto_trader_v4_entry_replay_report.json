@@ -1,0 +1,831 @@
+{
+  "version": 1,
+  "generated_utc": "2026-12-31T10:58:09.688169+00:00",
+  "status": "RESEARCH_ONLY_NOT_QUALIFIED",
+  "period_days": 30,
+  "markets_requested": 20,
+  "old_filter": {
+    "logic": "24h change 0.5%-8%; one-scan rise >=0.15%",
+    "summary": {
+      "markets": 20,
+      "trades": 913,
+      "wins": 377,
+      "net_pnl_tmn": -88091.23,
+      "market_level_results": [
+        {
+          "symbol": "BTCTMN",
+          "quote_volume_tmn": 125722589349.8929,
+          "trades": 52,
+          "wins": 23,
+          "win_rate_pct": 44.23,
+          "net_pnl_tmn": -2192.6,
+          "return_on_allocated_cash_pct": -0.219,
+          "profit_factor": 0.822,
+          "max_single_trade_loss_pct": -1.8274,
+          "exit_reasons": {
+            "STOP": 29,
+            "TARGET": 22,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "PEPETMN",
+          "quote_volume_tmn": 68641896071.8229,
+          "trades": 51,
+          "wins": 20,
+          "win_rate_pct": 39.22,
+          "net_pnl_tmn": -3838.52,
+          "return_on_allocated_cash_pct": -0.384,
+          "profit_factor": 0.701,
+          "max_single_trade_loss_pct": -1.7852,
+          "exit_reasons": {
+            "STOP": 30,
+            "TARGET": 20,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "PUMPTMN",
+          "quote_volume_tmn": 62544465407.8,
+          "trades": 70,
+          "wins": 36,
+          "win_rate_pct": 51.43,
+          "net_pnl_tmn": 1532.76,
+          "return_on_allocated_cash_pct": 0.153,
+          "profit_factor": 1.105,
+          "max_single_trade_loss_pct": -2.1302,
+          "exit_reasons": {
+            "STOP": 33,
+            "TARGET": 36,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "ETHTMN",
+          "quote_volume_tmn": 53769496909.4362,
+          "trades": 48,
+          "wins": 23,
+          "win_rate_pct": 47.92,
+          "net_pnl_tmn": -766.22,
+          "return_on_allocated_cash_pct": -0.077,
+          "profit_factor": 0.929,
+          "max_single_trade_loss_pct": -1.9303,
+          "exit_reasons": {
+            "STOP": 25,
+            "TARGET": 22,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "ZECTMN",
+          "quote_volume_tmn": 47615664669.9718,
+          "trades": 54,
+          "wins": 23,
+          "win_rate_pct": 42.59,
+          "net_pnl_tmn": -4162.9,
+          "return_on_allocated_cash_pct": -0.416,
+          "profit_factor": 0.713,
+          "max_single_trade_loss_pct": -2.4545,
+          "exit_reasons": {
+            "STOP": 31,
+            "TARGET": 23,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "TRXTMN",
+          "quote_volume_tmn": 34041066414.5,
+          "trades": 18,
+          "wins": 7,
+          "win_rate_pct": 38.89,
+          "net_pnl_tmn": -1960.29,
+          "return_on_allocated_cash_pct": -0.196,
+          "profit_factor": 0.616,
+          "max_single_trade_loss_pct": -2.5244,
+          "exit_reasons": {
+            "STOP": 11,
+            "TARGET": 7,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "DASHTMN",
+          "quote_volume_tmn": 32585727611.62366,
+          "trades": 40,
+          "wins": 15,
+          "win_rate_pct": 37.5,
+          "net_pnl_tmn": -6506.6,
+          "return_on_allocated_cash_pct": -0.651,
+          "profit_factor": 0.509,
+          "max_single_trade_loss_pct": -5.3734,
+          "exit_reasons": {
+            "STOP": 25,
+            "TARGET": 15,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "XAUTTMN",
+          "quote_volume_tmn": 31013531693.174824,
+          "trades": 14,
+          "wins": 3,
+          "win_rate_pct": 21.43,
+          "net_pnl_tmn": -3330.71,
+          "return_on_allocated_cash_pct": -0.333,
+          "profit_factor": 0.288,
+          "max_single_trade_loss_pct": -1.7248,
+          "exit_reasons": {
+            "STOP": 11,
+            "TARGET": 3,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "XRPTMN",
+          "quote_volume_tmn": 25233717692.9,
+          "trades": 43,
+          "wins": 17,
+          "win_rate_pct": 39.53,
+          "net_pnl_tmn": -4130.35,
+          "return_on_allocated_cash_pct": -0.413,
+          "profit_factor": 0.638,
+          "max_single_trade_loss_pct": -1.9834,
+          "exit_reasons": {
+            "STOP": 26,
+            "TARGET": 16,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "SOLTMN",
+          "quote_volume_tmn": 22661548512.9932,
+          "trades": 56,
+          "wins": 22,
+          "win_rate_pct": 39.29,
+          "net_pnl_tmn": -6017.2,
+          "return_on_allocated_cash_pct": -0.602,
+          "profit_factor": 0.613,
+          "max_single_trade_loss_pct": -3.209,
+          "exit_reasons": {
+            "STOP": 34,
+            "TARGET": 21,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "ARBTMN",
+          "quote_volume_tmn": 19495846268.6891,
+          "trades": 75,
+          "wins": 32,
+          "win_rate_pct": 42.67,
+          "net_pnl_tmn": -6310.38,
+          "return_on_allocated_cash_pct": -0.631,
+          "profit_factor": 0.695,
+          "max_single_trade_loss_pct": -3.848,
+          "exit_reasons": {
+            "STOP": 43,
+            "TARGET": 32,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "STRKTMN",
+          "quote_volume_tmn": 14811603248.82,
+          "trades": 65,
+          "wins": 30,
+          "win_rate_pct": 46.15,
+          "net_pnl_tmn": -4925.5,
+          "return_on_allocated_cash_pct": -0.493,
+          "profit_factor": 0.732,
+          "max_single_trade_loss_pct": -4.3814,
+          "exit_reasons": {
+            "STOP": 35,
+            "TARGET": 30,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "DOGETMN",
+          "quote_volume_tmn": 14674021938.6,
+          "trades": 47,
+          "wins": 21,
+          "win_rate_pct": 44.68,
+          "net_pnl_tmn": -2496.72,
+          "return_on_allocated_cash_pct": -0.25,
+          "profit_factor": 0.786,
+          "max_single_trade_loss_pct": -2.1817,
+          "exit_reasons": {
+            "STOP": 26,
+            "TARGET": 20,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "BNBTMN",
+          "quote_volume_tmn": 14622435708.89864,
+          "trades": 35,
+          "wins": 16,
+          "win_rate_pct": 45.71,
+          "net_pnl_tmn": -1478.34,
+          "return_on_allocated_cash_pct": -0.148,
+          "profit_factor": 0.828,
+          "max_single_trade_loss_pct": -2.3853,
+          "exit_reasons": {
+            "STOP": 19,
+            "TARGET": 15,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "BANKTMN",
+          "quote_volume_tmn": 12955449632.6,
+          "trades": 56,
+          "wins": 21,
+          "win_rate_pct": 37.5,
+          "net_pnl_tmn": -11841.9,
+          "return_on_allocated_cash_pct": -1.184,
+          "profit_factor": 0.443,
+          "max_single_trade_loss_pct": -6.2483,
+          "exit_reasons": {
+            "STOP": 35,
+            "TARGET": 21,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "ENJTMN",
+          "quote_volume_tmn": 11344000188.905,
+          "trades": 14,
+          "wins": 5,
+          "win_rate_pct": 35.71,
+          "net_pnl_tmn": -3451.74,
+          "return_on_allocated_cash_pct": -0.345,
+          "profit_factor": 0.394,
+          "max_single_trade_loss_pct": -3.8277,
+          "exit_reasons": {
+            "STOP": 9,
+            "TARGET": 5,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "USOONTMN",
+          "quote_volume_tmn": 10065293189.063,
+          "trades": 25,
+          "wins": 10,
+          "win_rate_pct": 40.0,
+          "net_pnl_tmn": -2642.47,
+          "return_on_allocated_cash_pct": -0.264,
+          "profit_factor": 0.619,
+          "max_single_trade_loss_pct": -2.6395,
+          "exit_reasons": {
+            "STOP": 15,
+            "TARGET": 9,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "ADATMN",
+          "quote_volume_tmn": 5640056737.7,
+          "trades": 54,
+          "wins": 22,
+          "win_rate_pct": 40.74,
+          "net_pnl_tmn": -6525.72,
+          "return_on_allocated_cash_pct": -0.653,
+          "profit_factor": 0.594,
+          "max_single_trade_loss_pct": -4.3786,
+          "exit_reasons": {
+            "STOP": 32,
+            "TARGET": 21,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "SHIBTMN",
+          "quote_volume_tmn": 5586551967.1446,
+          "trades": 45,
+          "wins": 10,
+          "win_rate_pct": 22.22,
+          "net_pnl_tmn": -12388.81,
+          "return_on_allocated_cash_pct": -1.239,
+          "profit_factor": 0.266,
+          "max_single_trade_loss_pct": -3.3515,
+          "exit_reasons": {
+            "STOP": 34,
+            "TARGET": 10,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "LTCTMN",
+          "quote_volume_tmn": 4308949263.4614,
+          "trades": 51,
+          "wins": 21,
+          "win_rate_pct": 41.18,
+          "net_pnl_tmn": -4657.02,
+          "return_on_allocated_cash_pct": -0.466,
+          "profit_factor": 0.669,
+          "max_single_trade_loss_pct": -2.8544,
+          "exit_reasons": {
+            "STOP": 29,
+            "TARGET": 21,
+            "END_OF_TEST": 1
+          }
+        }
+      ]
+    }
+  },
+  "new_filter": {
+    "logic": "24h change 0.2%-5%; 3 monotonic 15m observations; total rise 0.1%-1%; last rise <=0.5%",
+    "summary": {
+      "markets": 20,
+      "trades": 419,
+      "wins": 180,
+      "net_pnl_tmn": -26796.41,
+      "market_level_results": [
+        {
+          "symbol": "BTCTMN",
+          "quote_volume_tmn": 125722589349.8929,
+          "trades": 32,
+          "wins": 12,
+          "win_rate_pct": 37.5,
+          "net_pnl_tmn": -3152.71,
+          "return_on_allocated_cash_pct": -0.315,
+          "profit_factor": 0.631,
+          "max_single_trade_loss_pct": -1.8021,
+          "exit_reasons": {
+            "STOP": 20,
+            "TARGET": 12,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "PEPETMN",
+          "quote_volume_tmn": 68641896071.8229,
+          "trades": 21,
+          "wins": 9,
+          "win_rate_pct": 42.86,
+          "net_pnl_tmn": -726.84,
+          "return_on_allocated_cash_pct": -0.073,
+          "profit_factor": 0.848,
+          "max_single_trade_loss_pct": -1.7805,
+          "exit_reasons": {
+            "STOP": 11,
+            "TARGET": 9,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "PUMPTMN",
+          "quote_volume_tmn": 62544465407.8,
+          "trades": 30,
+          "wins": 13,
+          "win_rate_pct": 43.33,
+          "net_pnl_tmn": -1632.62,
+          "return_on_allocated_cash_pct": -0.163,
+          "profit_factor": 0.781,
+          "max_single_trade_loss_pct": -2.1845,
+          "exit_reasons": {
+            "STOP": 17,
+            "TARGET": 13,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "ETHTMN",
+          "quote_volume_tmn": 53769496909.4362,
+          "trades": 35,
+          "wins": 16,
+          "win_rate_pct": 45.71,
+          "net_pnl_tmn": -1024.66,
+          "return_on_allocated_cash_pct": -0.102,
+          "profit_factor": 0.875,
+          "max_single_trade_loss_pct": -2.0228,
+          "exit_reasons": {
+            "STOP": 19,
+            "TARGET": 16,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "ZECTMN",
+          "quote_volume_tmn": 47615664669.9718,
+          "trades": 22,
+          "wins": 9,
+          "win_rate_pct": 40.91,
+          "net_pnl_tmn": -1808.69,
+          "return_on_allocated_cash_pct": -0.181,
+          "profit_factor": 0.691,
+          "max_single_trade_loss_pct": -1.9622,
+          "exit_reasons": {
+            "STOP": 13,
+            "TARGET": 9,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "TRXTMN",
+          "quote_volume_tmn": 34041066414.5,
+          "trades": 14,
+          "wins": 8,
+          "win_rate_pct": 57.14,
+          "net_pnl_tmn": 1020.77,
+          "return_on_allocated_cash_pct": 0.102,
+          "profit_factor": 1.397,
+          "max_single_trade_loss_pct": -1.7857,
+          "exit_reasons": {
+            "STOP": 6,
+            "TARGET": 8,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "DASHTMN",
+          "quote_volume_tmn": 32585727611.62366,
+          "trades": 7,
+          "wins": 2,
+          "win_rate_pct": 28.57,
+          "net_pnl_tmn": -1666.88,
+          "return_on_allocated_cash_pct": -0.167,
+          "profit_factor": 0.35,
+          "max_single_trade_loss_pct": -2.27,
+          "exit_reasons": {
+            "STOP": 5,
+            "TARGET": 2,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "XAUTTMN",
+          "quote_volume_tmn": 31013531693.174824,
+          "trades": 10,
+          "wins": 2,
+          "win_rate_pct": 20.0,
+          "net_pnl_tmn": -2591.4,
+          "return_on_allocated_cash_pct": -0.259,
+          "profit_factor": 0.244,
+          "max_single_trade_loss_pct": -1.7792,
+          "exit_reasons": {
+            "STOP": 8,
+            "TARGET": 1,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "XRPTMN",
+          "quote_volume_tmn": 25233717692.9,
+          "trades": 31,
+          "wins": 13,
+          "win_rate_pct": 41.94,
+          "net_pnl_tmn": -1589.43,
+          "return_on_allocated_cash_pct": -0.159,
+          "profit_factor": 0.786,
+          "max_single_trade_loss_pct": -1.8938,
+          "exit_reasons": {
+            "STOP": 17,
+            "TARGET": 13,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "SOLTMN",
+          "quote_volume_tmn": 22661548512.9932,
+          "trades": 36,
+          "wins": 20,
+          "win_rate_pct": 55.56,
+          "net_pnl_tmn": 1502.73,
+          "return_on_allocated_cash_pct": 0.15,
+          "profit_factor": 1.214,
+          "max_single_trade_loss_pct": -2.0402,
+          "exit_reasons": {
+            "STOP": 16,
+            "TARGET": 19,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "ARBTMN",
+          "quote_volume_tmn": 19495846268.6891,
+          "trades": 35,
+          "wins": 13,
+          "win_rate_pct": 37.14,
+          "net_pnl_tmn": -3837.09,
+          "return_on_allocated_cash_pct": -0.384,
+          "profit_factor": 0.603,
+          "max_single_trade_loss_pct": -2.3246,
+          "exit_reasons": {
+            "STOP": 21,
+            "TARGET": 13,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "STRKTMN",
+          "quote_volume_tmn": 14811603248.82,
+          "trades": 4,
+          "wins": 1,
+          "win_rate_pct": 25.0,
+          "net_pnl_tmn": -1196.37,
+          "return_on_allocated_cash_pct": -0.12,
+          "profit_factor": 0.273,
+          "max_single_trade_loss_pct": -2.3346,
+          "exit_reasons": {
+            "STOP": 3,
+            "TARGET": 1,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "DOGETMN",
+          "quote_volume_tmn": 14674021938.6,
+          "trades": 30,
+          "wins": 12,
+          "win_rate_pct": 40.0,
+          "net_pnl_tmn": -2878.07,
+          "return_on_allocated_cash_pct": -0.288,
+          "profit_factor": 0.645,
+          "max_single_trade_loss_pct": -2.2005,
+          "exit_reasons": {
+            "STOP": 18,
+            "TARGET": 11,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "BNBTMN",
+          "quote_volume_tmn": 14622435708.89864,
+          "trades": 23,
+          "wins": 10,
+          "win_rate_pct": 43.48,
+          "net_pnl_tmn": -1236.72,
+          "return_on_allocated_cash_pct": -0.124,
+          "profit_factor": 0.784,
+          "max_single_trade_loss_pct": -2.0014,
+          "exit_reasons": {
+            "STOP": 13,
+            "TARGET": 10,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "BANKTMN",
+          "quote_volume_tmn": 12955449632.6,
+          "trades": 4,
+          "wins": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_tmn": -236.39,
+          "return_on_allocated_cash_pct": -0.024,
+          "profit_factor": 0.792,
+          "max_single_trade_loss_pct": -2.7947,
+          "exit_reasons": {
+            "STOP": 2,
+            "TARGET": 2,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "ENJTMN",
+          "quote_volume_tmn": 11344000188.905,
+          "trades": 0,
+          "wins": 0,
+          "win_rate_pct": 0,
+          "net_pnl_tmn": 0,
+          "return_on_allocated_cash_pct": 0.0,
+          "profit_factor": null,
+          "max_single_trade_loss_pct": 0,
+          "exit_reasons": {
+            "STOP": 0,
+            "TARGET": 0,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "USOONTMN",
+          "quote_volume_tmn": 10065293189.063,
+          "trades": 17,
+          "wins": 10,
+          "win_rate_pct": 58.82,
+          "net_pnl_tmn": 1438.36,
+          "return_on_allocated_cash_pct": 0.144,
+          "profit_factor": 1.471,
+          "max_single_trade_loss_pct": -1.9185,
+          "exit_reasons": {
+            "STOP": 7,
+            "TARGET": 10,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "ADATMN",
+          "quote_volume_tmn": 5640056737.7,
+          "trades": 23,
+          "wins": 9,
+          "win_rate_pct": 39.13,
+          "net_pnl_tmn": -3264.44,
+          "return_on_allocated_cash_pct": -0.326,
+          "profit_factor": 0.553,
+          "max_single_trade_loss_pct": -5.0916,
+          "exit_reasons": {
+            "STOP": 14,
+            "TARGET": 9,
+            "END_OF_TEST": 0
+          }
+        },
+        {
+          "symbol": "SHIBTMN",
+          "quote_volume_tmn": 5586551967.1446,
+          "trades": 22,
+          "wins": 7,
+          "win_rate_pct": 31.82,
+          "net_pnl_tmn": -3860.01,
+          "return_on_allocated_cash_pct": -0.386,
+          "profit_factor": 0.449,
+          "max_single_trade_loss_pct": -3.1063,
+          "exit_reasons": {
+            "STOP": 14,
+            "TARGET": 7,
+            "END_OF_TEST": 1
+          }
+        },
+        {
+          "symbol": "LTCTMN",
+          "quote_volume_tmn": 4308949263.4614,
+          "trades": 23,
+          "wins": 12,
+          "win_rate_pct": 52.17,
+          "net_pnl_tmn": -55.95,
+          "return_on_allocated_cash_pct": -0.006,
+          "profit_factor": 0.99,
+          "max_single_trade_loss_pct": -2.3144,
+          "exit_reasons": {
+            "STOP": 11,
+            "TARGET": 12,
+            "END_OF_TEST": 0
+          }
+        }
+      ]
+    }
+  },
+  "diagnostics": [
+    {
+      "symbol": "BTCTMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 353,
+      "new_signals": 195
+    },
+    {
+      "symbol": "PEPETMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 313,
+      "new_signals": 115
+    },
+    {
+      "symbol": "PUMPTMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 352,
+      "new_signals": 77
+    },
+    {
+      "symbol": "ETHTMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 358,
+      "new_signals": 190
+    },
+    {
+      "symbol": "ZECTMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 228,
+      "new_signals": 34
+    },
+    {
+      "symbol": "TRXTMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 339,
+      "new_signals": 222
+    },
+    {
+      "symbol": "DASHTMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 158,
+      "new_signals": 8
+    },
+    {
+      "symbol": "XAUTTMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 189,
+      "new_signals": 169
+    },
+    {
+      "symbol": "XRPTMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 328,
+      "new_signals": 153
+    },
+    {
+      "symbol": "SOLTMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 361,
+      "new_signals": 143
+    },
+    {
+      "symbol": "ARBTMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 394,
+      "new_signals": 69
+    },
+    {
+      "symbol": "STRKTMN",
+      "five_minute_bars": 43198,
+      "complete_15m_scans": 2878,
+      "old_signals": 155,
+      "new_signals": 5
+    },
+    {
+      "symbol": "DOGETMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 284,
+      "new_signals": 122
+    },
+    {
+      "symbol": "BNBTMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 322,
+      "new_signals": 140
+    },
+    {
+      "symbol": "BANKTMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 135,
+      "new_signals": 7
+    },
+    {
+      "symbol": "ENJTMN",
+      "five_minute_bars": 43175,
+      "complete_15m_scans": 2876,
+      "old_signals": 26,
+      "new_signals": 0
+    },
+    {
+      "symbol": "USOONTMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 209,
+      "new_signals": 52
+    },
+    {
+      "symbol": "ADATMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 254,
+      "new_signals": 51
+    },
+    {
+      "symbol": "SHIBTMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 264,
+      "new_signals": 80
+    },
+    {
+      "symbol": "LTCTMN",
+      "five_minute_bars": 43200,
+      "complete_15m_scans": 2879,
+      "old_signals": 301,
+      "new_signals": 50
+    }
+  ],
+  "methodology": {
+    "candles": "5-minute public OHLC aggregated into complete UTC 15-minute scans",
+    "execution": "signal at completed scan close; paper fill at that close plus fee",
+    "exit": "1.5% stop / 2% target; stop-first on ambiguous 5m bars; 0.1% fee each side",
+    "sizing": "25,000 TMN notional per independent market replay; not a shared portfolio simulation",
+    "selection": "top 20 currently liquid TMN markets; survivorship bias remains",
+    "limitations": [
+      "Current-market selection excludes delisted/unavailable markets.",
+      "Independent per-market replays do not model V4's single shared position slot.",
+      "OHLC cannot reproduce exact order-book fills, spreads, or scan-time price snapshots.",
+      "Historical 24h change is approximated from 15m close 24 hours earlier."
+    ]
+  },
+  "execution": {
+    "real_trading": false,
+    "orders": false,
+    "paper_state_modified": false,
+    "risk_lock_modified": false,
+    "withdrawals": false
+  }
+}
