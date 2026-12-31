@@ -19,9 +19,15 @@ class EntryReplayTests(unittest.TestCase):
         self.assertEqual(len(make_scan_points(bars)), 1)
 
     def test_new_filter_requires_three_rising_observations(self):
-        points = [{"t": i * 900, "price": 100 + i * 0.05,
+        start = 1_800_000_000
+        points = [{"t": start + i * 900, "price": 100 + i * 0.04,
                    "open": 100, "high": 101, "low": 99, "close": 100}
                   for i in range(100)]
+        # Keep the 24h change below 5%, while the final 30-minute rise
+        # clears the 0.1% minimum required by the entry filter.
+        points[94]["price"] = 103.80
+        points[95]["price"] = 103.87
+        points[96]["price"] = 103.94
         _, new = signal_indices(points)
         self.assertGreater(len(new), 0)
         self.assertTrue(all(i >= 2 for i in new))
