@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "auto_trader_v4.py"
+      - "tests/test_v4_price_guard.py"
       - "risk_config.json"
       - ".github/workflows/AutoTraderV4.yml"
   schedule:
@@ -31,6 +32,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Test V4 price-data risk guard
+        run: python -m unittest discover -s tests -p 'test_v4_price_guard.py'
 
       - name: Run Auto Trader V4
         run: python auto_trader_v4.py
