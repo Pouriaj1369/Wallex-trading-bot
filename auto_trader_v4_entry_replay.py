@@ -25,10 +25,36 @@ NEW_MIN_CHANGE, NEW_MAX_CHANGE = 0.2, 5.0
 NEW_MIN_RISE, NEW_MAX_RISE, NEW_MAX_LAST_RISE = 0.001, 0.01, 0.005
 
 
-def request_json(url, timeout=20):
-    req = urllib.request.Request(url, headers={"User-Agent": "Wallex-V4-Entry-Replay/1.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as response:
-        return json.loads(response.read().decode("utf-8"))
+def request_json(url, timeout=90, attempts=6):
+    """Fetch JSON with bounded exponential backoff for transient network failures."""
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Wallex-V4-Entry-Replay/1.1",
+        "Accept": "application/json",
+        "Connection": "close",
+    })
+    last_error = None
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            # Retry only throttling/server errors; permanent client errors fail fast.
+            if exc.code not in (408, 425, 429, 500, 502, 503, 504):
+                raise
+            last_error = exc
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            try:
+                delay = min(30, max(1, int(retry_after))) if retry_after else min(30, 2 ** attempt)
+            except (TypeError, ValueError):
+                delay = min(30, 2 ** attempt)
+        except (urllib.error.URLError, TimeoutError, ssl.SSLError, ConnectionError) as exc:
+            last_error = exc
+            delay = min(30, 2 ** attempt)
+        if attempt + 1 < attempts:
+            print(f"Transient Wallex API error ({attempt + 1}/{attempts}): {last_error}; retrying in {delay}s",
+                  flush=True)
+            time.sleep(delay)
+    raise RuntimeError(f"Wallex API request failed after {attempts} attempts: {last_error}") from last_error
 
 
 def fetch_markets():
@@ -63,9 +89,9 @@ def fetch_history(symbol, end_time):
                                          "from": cursor, "to": chunk_end})
         url = HISTORY_URL + "?" + params
         last_error = None
-        for attempt in range(3):
+        for attempt in range(2):
             try:
-                data = request_json(url)
+                data = request_json(url, timeout=90, attempts=5)
                 if data.get("s") not in ("ok", "no_data", None):
                     raise RuntimeError(str(data.get("errmsg", data.get("s"))))
                 if data.get("s") == "ok":
@@ -84,7 +110,7 @@ def fetch_history(symbol, end_time):
             except Exception as exc:
                 last_error = exc
                 if attempt < 2:
-                    time.sleep(1 + attempt)
+                    time.sleep(2 ** (attempt + 1))
         if last_error:
             raise RuntimeError(f"{symbol} history chunk failed: {last_error}")
         cursor = min(cursor + step, end_time)
