@@ -36,12 +36,13 @@ jobs:
           import json
           with open("auto_trader_v4_entry_replay_report.json", encoding="utf-8") as f:
               report = json.load(f)
-          assert report.get("version") == 2, "Unexpected report version"
+          assert report.get("version") == 3, "Unexpected report version"
           assert report.get("status") == "RESEARCH_ONLY_NOT_QUALIFIED"
           assert report.get("execution", {}).get("real_trading") is False
           assert report.get("execution", {}).get("orders") is False
           assert "1-minute" in report.get("methodology", {}).get("source_candles", "")
-          assert all("one_minute_bars" in row for row in report.get("diagnostics", []))
+          assert all("one_minute_bars" in row and "trend_signals" in row for row in report.get("diagnostics", []))
+          assert "trend_confirmed_filter" in report and "summary" in report["trend_confirmed_filter"]
           print("Fresh report semantics validated.")
           PY
       - name: Save research report
