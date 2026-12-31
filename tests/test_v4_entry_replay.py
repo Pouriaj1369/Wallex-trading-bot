@@ -6,7 +6,7 @@ class EntryReplayTests(unittest.TestCase):
         out = []
         start = 1_800_000_000
         for i, close in enumerate(closes):
-            stamp = start + i * 300
+            stamp = start + i * 60
             out.append({"t": stamp, "o": close, "h": close * 1.001,
                         "l": close * 0.999, "c": close})
         return out
