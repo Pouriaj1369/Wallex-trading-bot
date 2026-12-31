@@ -91,7 +91,7 @@ def fetch_history(symbol, end_time):
         time.sleep(0.08)
     bars = [by_time[t] for t in sorted(by_time)]
     if len(bars) < 500:
-        raise RuntimeError(f"{symbol}: insufficient 5m candles ({len(bars)})")
+        raise RuntimeError(f"{symbol}: insufficient 1m candles ({len(bars)})")
     return bars
 
 
@@ -150,7 +150,7 @@ def simulate_market(bars, points, signal_list):
     pending_entry = False
     current_scan_index = -1
     for bar in bars:
-        # A completed scan can only trigger an entry on the following 5-minute bar.
+        # A completed scan can only trigger an entry on the at the next 1-minute bar open.
         if pending_entry and position is None:
             raw_entry = bar["o"]
             fill = raw_entry * (1 + FEE)
@@ -162,7 +162,7 @@ def simulate_market(bars, points, signal_list):
                             "stop": raw_entry * (1 - STOP_LOSS),
                             "target": raw_entry * (1 + TAKE_PROFIT)}
             pending_entry = False
-        # Process open position using each 5-minute candle. Stop wins ambiguous bars.
+        # Process open position using each 1-minute OHLC candle. Stop wins ambiguous bars.
         if position:
             reason, raw_exit = None, None
             if bar["l"] <= position["stop"]:
@@ -226,12 +226,12 @@ def main():
         new_result = simulate_market(bars, points, new_signals)
         old_rows.append({"symbol": symbol, "quote_volume_tmn": volume, **old_result})
         new_rows.append({"symbol": symbol, "quote_volume_tmn": volume, **new_result})
-        diagnostics.append({"symbol": symbol, "five_minute_bars": len(bars),
+        diagnostics.append({"symbol": symbol, "one_minute_bars": len(bars),
                             "complete_15m_scans": len(points),
                             "old_signals": len(old_signals), "new_signals": len(new_signals)})
     old_summary, new_summary = summarize(old_rows), summarize(new_rows)
     report = {
-        "version": 1, "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "version": 2, "generated_utc": datetime.now(timezone.utc).isoformat(),
         "status": "RESEARCH_ONLY_NOT_QUALIFIED",
         "period_days": LOOKBACK_DAYS, "markets_requested": len(selected),
         "old_filter": {"logic": "24h change 0.5%-8%; one-scan rise >=0.15%",
@@ -240,9 +240,10 @@ def main():
                        "summary": new_summary},
         "diagnostics": diagnostics,
         "methodology": {
-            "candles": "5-minute public OHLC aggregated into complete UTC 15-minute scans",
-            "execution": "signal at completed scan close; paper fill at that close plus fee",
-            "exit": "1.5% stop / 2% target; stop-first on ambiguous 5m bars; 0.1% fee each side",
+            "source_candles": "1-minute public OHLC candles from Wallex UDF history (resolution=1)",
+            "signal_scans": "Only complete, contiguous UTC-aligned groups of 15 one-minute candles; signal is known at the 15-minute group close",
+            "execution": "Paper entry at the open of the first 1-minute candle after the completed signal scan, with 0.1% entry fee",
+            "exit": "1.5% stop / 2% target checked against each 1-minute OHLC candle; stop-first if both levels are touched; 0.1% exit fee",
             "sizing": "25,000 TMN notional per independent market replay; not a shared portfolio simulation",
             "selection": "top 20 currently liquid TMN markets; survivorship bias remains",
             "limitations": ["Current-market selection excludes delisted/unavailable markets.",
