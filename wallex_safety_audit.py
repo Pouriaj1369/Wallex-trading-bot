@@ -34,11 +34,29 @@ def finite_number(value, label):
     return result
 
 
+def drawdown_blocker(drawdown, hard_limit):
+    if drawdown >= hard_limit:
+        return (
+            f"V4 drawdown {drawdown:.2f} TMN reached/exceeded "
+            f"hard limit {hard_limit:.2f} TMN; keep entries locked pending manual review"
+        )
+    return None
+
+
+def classify_status(failures, blockers, v4_locked):
+    if failures:
+        return "FAIL"
+    if blockers:
+        return "BLOCKED"
+    return "PASS_LOCKED" if v4_locked else "PASS"
+
+
 def main():
     config = load_json(CONFIG)
     v4 = load_json(V4_STATE)
     v9 = load_json(V9_STATE)
     failures = []
+    blockers = []
 
     for key, expected in (
         ("trading_enabled", False),
@@ -84,6 +102,8 @@ def main():
         equity += quantity * mark
     drawdown = max(0.0, initial - equity)
     v4_locked = v4.get("risk_lock") is True
+    if drawdown >= max_drawdown:
+        blockers.append(drawdown_blocker(drawdown, max_drawdown))
     if drawdown >= max_drawdown and not v4_locked:
         failures.append("V4 drawdown exceeds hard limit but risk_lock is not true")
 
@@ -99,7 +119,7 @@ def main():
     report = {
         "version": 1,
         "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "status": "FAIL" if failures else ("PASS_LOCKED" if v4_locked else "PASS"),
+        "status": classify_status(failures, blockers, v4_locked),
         "checks": {
             "real_trading_disabled": config.get("trading_enabled") is False,
             "withdrawals_disabled": config.get("withdrawals_enabled") is False,
@@ -119,6 +139,7 @@ def main():
             "v9_strategies_unqualified": isinstance(qualifications, dict) and bool(qualifications) and all(v is False for v in qualifications.values()),
         },
         "failures": failures,
+        "blockers": blockers,
         "execution": {
             "paper_orders": False,
             "real_trading": False,
@@ -129,7 +150,7 @@ def main():
     }
     OUTPUT.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
-    if failures:
+    if failures or blockers:
         raise SystemExit(1)
 
 
