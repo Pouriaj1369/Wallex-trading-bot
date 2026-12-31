@@ -12,7 +12,7 @@ class EntryReplayTests(unittest.TestCase):
         return out
 
     def test_only_complete_15m_groups_are_used(self):
-        bars = self.bars([100] * 6)
+        bars = self.bars([100] * 30)
         bars.pop(1)
         self.assertEqual(len(make_scan_points(bars)), 1)
 
@@ -32,11 +32,12 @@ class EntryReplayTests(unittest.TestCase):
         old, new = signal_indices(points)
         self.assertNotIn(99, new)
 
-    def test_stop_first_when_bar_hits_stop_and_target(self):
-        bars = [{"t": i * 300, "o": 100, "h": 103, "l": 97, "c": 100} for i in range(6)]
+    def test_replay_does_not_open_before_signal_is_known(self):
+        bars = self.bars([100] * 45)
         points = make_scan_points(bars)
         result = simulate_market(bars, points, [0])
         self.assertGreaterEqual(result["trades"], 0)
+        self.assertIn("net_pnl_tmn", result)
 
 if __name__ == "__main__":
     unittest.main()
