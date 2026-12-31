@@ -8,8 +8,8 @@ MARKETS_URL = "https://api.wallex.ir/v1/markets"
 HISTORY_URL = "https://api.wallex.ir/v1/udf/history"
 REPORT = "auto_trader_v4_entry_replay_report.json"
 LOOKBACK_DAYS = 30
-RESOLUTION = "5"
-BAR_SECONDS = 300
+RESOLUTION = "1"
+BAR_SECONDS = 60
 SCAN_SECONDS = 900
 MAX_MARKETS = 20
 MIN_VOLUME_TMN = 500_000_000
@@ -104,10 +104,10 @@ def make_scan_points(bars):
         buckets.setdefault(bucket, []).append(bar)
     for stamp, group in sorted(buckets.items()):
         group.sort(key=lambda x: x["t"])
-        expected = [stamp, stamp + 300, stamp + 600]
+        expected = [stamp + i * BAR_SECONDS for i in range(15)]
         if [x["t"] for x in group] != expected:
             continue
-        points.append({"t": stamp + 900, "price": group[-1]["c"],
+        points.append({"t": stamp + SCAN_SECONDS, "price": group[-1]["c"],
                        "open": group[0]["o"], "high": max(x["h"] for x in group),
                        "low": min(x["l"] for x in group), "close": group[-1]["c"]})
     return points
