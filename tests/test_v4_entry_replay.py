@@ -19,7 +19,7 @@ class EntryReplayTests(unittest.TestCase):
         self.assertEqual(len(make_scan_points(bars)), 1)
 
     def test_new_filter_requires_three_rising_observations(self):
-        points = [{"t": i * 900, "price": 100 + i * 0.2,
+        points = [{"t": i * 900, "price": 100 + i * 0.05,
                    "open": 100, "high": 101, "low": 99, "close": 100}
                   for i in range(100)]
         _, new = signal_indices(points)
@@ -45,6 +45,14 @@ class EntryReplayTests(unittest.TestCase):
         self.assertEqual(result["trades"], 1)
         self.assertGreater(result["net_pnl_tmn"], -51)
         self.assertLess(result["net_pnl_tmn"], -49)
+
+    def test_missing_next_minute_cancels_pending_entry(self):
+        bars = self.bars([100] * 15 + [110] * 15)
+        del bars[15]  # The first minute after the completed signal scan is absent.
+        points = make_scan_points(bars)
+        result = simulate_market(bars, points, [0])
+        self.assertEqual(result["trades"], 0)
+        self.assertEqual(result["net_pnl_tmn"], 0)
 
     def test_no_trade_when_signal_index_is_not_reached(self):
         bars = self.bars([100] * 30)
