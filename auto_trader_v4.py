@@ -59,7 +59,8 @@ def new_state():
         "scan_number": 0,
         "daily_date": today(),
         "daily_start_tmn": INITIAL_TMN,
-        "risk_lock": False
+        "risk_lock": False,
+        "price_data_incomplete": False
     }
 
 
@@ -81,6 +82,7 @@ def load_state():
     state.setdefault("previous_prices", {})
     state.setdefault("scan_number", 0)
     state.setdefault("risk_lock", False)
+    state.setdefault("price_data_incomplete", False)
 
     return state
 
@@ -151,6 +153,23 @@ def parse_market(symbol, item):
         "volume": volume,
         "quote": quote
     }
+
+
+def missing_position_prices(positions, prices):
+    """Return held markets without a valid current mark."""
+    return sorted(
+        symbol for symbol in positions
+        if symbol not in prices or prices.get(symbol, 0) <= 0
+    )
+
+
+def apply_price_data_guard(state, prices):
+    """Fail closed if any open position cannot be marked to market."""
+    missing = missing_position_prices(state.get("positions", {}), prices)
+    if missing:
+        state["price_data_incomplete"] = True
+        state["risk_lock"] = True
+    return missing
 
 
 def equity_tmn(state, prices):
@@ -247,8 +266,15 @@ def main():
     print("TOTAL MARKETS:", len(markets))
     print("VALID MARKETS:", len(parsed))
 
-    # تغییر روز و محاسبه سرمایه شروع روز
-    reset_daily(state, prices)
+    # Fail closed when any held market has no valid current price.
+    missing_prices = apply_price_data_guard(state, prices)
+    if missing_prices:
+        print("MISSING POSITION PRICES:", missing_prices)
+        print("PRICE DATA INCOMPLETE - RISK LOCKED; NO NEW ENTRIES")
+
+    # Do not reset the daily baseline using incomplete marks.
+    if not missing_prices:
+        reset_daily(state, prices)
 
     # حذف دوره‌های انتظار منقضی‌شده
     for symbol, until_scan in list(
@@ -305,6 +331,7 @@ def main():
     print("DAILY LOSS:", round(daily_loss, 2))
     print("TOTAL DRAWDOWN:", round(total_drawdown, 2))
     print("RISK LOCK:", state["risk_lock"])
+    print("PRICE DATA INCOMPLETE:", state["price_data_incomplete"])
     print("COOLDOWNS:", state["cooldowns"])
 
     # فقط بازارهای تومانی با روند مثبت
