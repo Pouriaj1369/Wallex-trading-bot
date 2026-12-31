@@ -1,4 +1,5 @@
 name: Wallex V27 Regime Audit Research
+# Re-run note: execute the full research gate against the current main branch.
 
 on:
   workflow_dispatch:
