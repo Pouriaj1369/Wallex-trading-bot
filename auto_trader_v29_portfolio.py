@@ -329,7 +329,7 @@ def main():
         _write_blocked_input_report("Missing V29 candle cache; V28 skipped safely. Run the dedicated V29 workflow to refresh candle data.")
         return
     cache = json.loads(CACHE.read_text(encoding="utf-8"))
-    if cache.get("source_report_version") != 24 or not isinstance(cache.get("symbols"), dict):
+    if cache.get("source_report_version") != 29 or not isinstance(cache.get("symbols"), dict):
         raise SystemExit("Invalid V29 candle cache; fail closed.")
     candles = cache["symbols"]
     if len(candles) < 20:
