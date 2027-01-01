@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: wallex-v27-regime-audit
+  group: wallex-v27-downstream-diagnostics
   cancel-in-progress: false
 
 jobs:
