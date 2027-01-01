@@ -24,6 +24,7 @@ MIN_QUOTE_VOLUME_TMN = 1_000_000_000
 # Keep the universe broad enough for cross-market validation while bounding API calls.
 MAX_MARKETS = 25
 MAX_SYMBOL_FETCH_SECONDS = 300
+HISTORY_CHUNK_BARS = 650  # Stay below the exchange history endpoint response cap.
 MAX_POSITION_EQUITY_FRACTION = 0.25
 MAX_RISK_PER_TRADE_FRACTION = 0.005
 MIN_CANDLES = 3700
@@ -170,7 +171,7 @@ def fetch_ohlc(symbol):
     # that cap; oversized windows silently truncate data and create artificial gaps.
     end_time = int(time.time())
     start_time = end_time - LOOKBACK_DAYS * 86400
-    chunk_seconds = 650 * RAW_BAR_SECONDS
+    chunk_seconds = HISTORY_CHUNK_BARS * RAW_BAR_SECONDS
     chunk_step = chunk_seconds - 2 * RAW_BAR_SECONDS
     candles_by_time = {}
     errors = []
