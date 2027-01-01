@@ -1,0 +1,45 @@
+name: Wallex V4 Recovery Review (Read Only)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'wallex_recovery_review.py'
+      - 'tests/test_wallex_recovery_review.py'
+      - 'risk_config.json'
+      - 'auto_trader_v4_state.json'
+      - '.github/workflows/WallexRecoveryReview.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wallex-recovery-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile recovery review
+        run: python -m py_compile wallex_recovery_review.py
+      - name: Test fail-closed recovery review
+        run: python -m unittest discover -s tests -p 'test_wallex_recovery_review.py' -v
+      - name: Generate read-only recovery report
+        run: python wallex_recovery_review.py
+      - name: Upload recovery report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wallex-v4-recovery-review
+          path: wallex_recovery_review_report.json
+          if-no-files-found: error
+          retention-days: 30
