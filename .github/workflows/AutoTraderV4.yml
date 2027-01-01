@@ -7,6 +7,7 @@ on:
       - "auto_trader_v4.py"
       - "tests/test_v4_price_guard.py"
       - "tests/test_v4_entry_filter.py"
+      - "tests/test_v4_stop_gap_guard.py"
       - "risk_config.json"
       - ".github/workflows/AutoTraderV4.yml"
   schedule:
@@ -39,6 +40,9 @@ jobs:
 
       - name: Test V4 entry filter
         run: python -m unittest discover -s tests -p 'test_v4_entry_filter.py'
+
+      - name: Test V4 stop-gap risk guard
+        run: python -m unittest discover -s tests -p 'test_v4_stop_gap_guard.py'
 
       - name: Run Auto Trader V4
         run: python auto_trader_v4.py
