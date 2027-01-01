@@ -204,7 +204,7 @@ def simulate(candles, strategy):
         return {"trades": 0, "wins": 0, "losses": 0,
                 "win_rate_pct": 0, "net_compound_pct": 0,
                 "avg_trade_pct": 0, "profit_factor": 0,
-                "max_trade_loss_pct": 0}
+                "max_trade_loss_pct": 0, "gross_profit_pct": 0, "gross_loss_pct": 0}
     returns = [t["net_return_pct"] / 100 for t in trades]
     wins = [x for x in returns if x > 0]
     losses = [x for x in returns if x < 0]
@@ -222,8 +222,19 @@ def simulate(candles, strategy):
         "avg_trade_pct": round(sum(returns) / len(returns) * 100, 3),
         "profit_factor": round(gross_win / gross_loss, 3) if gross_loss else (99 if gross_win else 0),
         "max_trade_loss_pct": round(min(returns) * 100, 3),
+        "gross_profit_pct": round(gross_win * 100, 6),
+        "gross_loss_pct": round(gross_loss * 100, 6),
         "trades_detail": trades[-30:]
     }
+
+
+def pooled_profit_factor(rows):
+    """Pool all trade gains and losses instead of averaging per-market ratios."""
+    gross_profit = sum(float(row.get("gross_profit_pct", 0)) for row in rows)
+    gross_loss = sum(float(row.get("gross_loss_pct", 0)) for row in rows)
+    if gross_loss <= 0:
+        return 99.0 if gross_profit > 0 else 0.0
+    return round(gross_profit / gross_loss, 3)
 
 
 def load_previous_state():
@@ -300,7 +311,8 @@ def main():
             ) if traded else 0,
             "profit_factor_average": round(
                 sum(r["profit_factor"] for r in traded) / len(traded), 3
-            ) if traded else 0
+            ) if traded else 0,
+            "pooled_profit_factor": pooled_profit_factor(traded)
         }
         summaries[strategy] = summary
         print("STRATEGY", strategy, json.dumps(summary, sort_keys=True))
@@ -320,7 +332,7 @@ def main():
             and summary["aggregate_win_rate_pct"] >= 50
             and summary["profitable_markets"] >= 5
             and summary["average_market_compound_return_pct"] > 0
-            and summary["profit_factor_average"] >= 1.2
+            and summary["pooled_profit_factor"] >= 1.2
         )
     previous = load_previous_state()
     output = {
