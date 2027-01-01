@@ -302,9 +302,32 @@ def rank_candidate_results(results):
 
 
 
+def _write_blocked_input_report(reason):
+    """Record unavailable inputs as a fail-closed diagnostic, not a workflow crash."""
+    report = {
+        "version": 28,
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "status": "BLOCKED_MISSING_INPUT",
+        "research_only": True,
+        "markets": 0,
+        "candidate_count": 0,
+        "results": {},
+        "limitations": [reason, "No portfolio simulation was run because validated V24 candles were unavailable."],
+        "execution": {
+            "entries_enabled": False, "paper_orders": False,
+            "real_trading": False, "withdrawals": False, "risk_lock": True
+        },
+        "note": "Missing research input is not treated as a strategy pass; V25 remains the controlling fail-closed qualification gate."
+    }
+    OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({"version": 28, "status": report["status"], "reason": reason,
+                      "execution": report["execution"]}, ensure_ascii=False, indent=2))
+
+
 def main():
     if not CACHE.exists():
-        raise SystemExit("Missing V24 candle cache; V28 must run after V24 in the same workflow.")
+        _write_blocked_input_report("Missing V24 candle cache; V28 skipped safely. Run the dedicated V24 workflow to refresh candle data.")
+        return
     cache = json.loads(CACHE.read_text(encoding="utf-8"))
     if cache.get("source_report_version") != 24 or not isinstance(cache.get("symbols"), dict):
         raise SystemExit("Invalid V24 candle cache; fail closed.")
