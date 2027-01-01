@@ -749,112 +749,82 @@
   ],
   "cooldowns": {},
   "previous_prices": {
-    "XLMTMN": 32060.0,
-    "MMTTMN": 43400.0,
-    "SANDTMN": 8352.0,
-    "BNBUSDT": 465.3712,
-    "SLVONTMN": 11512789.0,
-    "DOGEUSDT": 0.04632,
-    "MOGTMN": 0.0149,
-    "TRXUSDT": 0.28896,
-    "PEPETMN": 1.1291,
+    "MMTTMN": 43536.0,
+    "BNBUSDT": 463.5918,
+    "SLVONTMN": 11487225.0,
+    "MOGTMN": 0.0151,
+    "PEPETMN": 1.127,
+    "CHZTMN": 1908.0,
     "TURBOTMN": 157.0,
-    "WLDTMN": 69395.0,
-    "XAUTTMN": 1072896903.0,
-    "XRPTMN": 223617.0,
-    "ATOMTMN": 285505.0,
-    "APETMN": 14291.0,
-    "USOONTMN": 41802496.0,
-    "DOGETMN": 14008.0,
-    "NEARTMN": 748216.0,
-    "ELONTMN": 0.00311,
-    "ETHTMN": 481166693.0,
-    "BTCTMN": 14860000143.0,
-    "ENJUSDT": 0.01837,
-    "MEMETMN": 116.0,
-    "ZECUSDT": 1006.49,
-    "TNSRTMN": 3780.0,
-    "POLTMN": 16514.0,
-    "ARBTMN": 28798.0,
-    "BNBTMN": 140550369.0,
-    "TOSHITMN": 20.0,
-    "ENJTMN": 5748.0,
-    "GRAMTMN": 208400.0,
-    "COPXONTMN": 19998500.0,
-    "SLVONUSDT": 38.11,
-    "STRKUSDT": 0.07782,
-    "FLOKITMN": 4.38,
-    "PUMPUSDT": 0.003614,
-    "CAKETMN": 445107.0,
-    "SOLUSDT": 60.26,
-    "XRPUSDT": 0.74751,
-    "DASHTMN": 10240000.0,
-    "PUMPTMN": 1091.0,
-    "STRKTMN": 23410.0,
-    "NOTTMN": 86.2,
-    "ZECTMN": 302639979.0,
-    "ATMN": 16363.0,
-    "ENATMN": 36822.0,
-    "TRXTMN": 86650.0,
-    "SUITMN": 168535.0,
-    "BCHTMN": 55046684.0,
-    "TAOTMN": 46385228.0,
-    "ETHUSDT": 1594.77,
-    "LTCTMN": 12025952.0,
-    "HYPETMN": 21240038.0,
-    "XAUTUSDT": 3566.91,
-    "UNITMN": 1461081.0,
-    "ADATMN": 37472.0,
-    "SYRUPTMN": 19748.0,
-    "COOKIETMN": 1889.0,
-    "BANKTMN": 5030.0,
-    "SOLTMN": 18080584.0,
-    "COPXONUSDT": 65.64,
-    "SHIBTMN": 0.8873,
-    "DOTTMN": 156639.0,
-    "USOONUSDT": 137.17,
-    "PEPEUSDT": 3.74e-06,
-    "BTCUSDT": 49419.1,
-    "ONETMN": 256.9,
-    "LINKTMN": 2229916.0,
-    "STMN": 7390.0,
+    "WLDTMN": 71322.0,
+    "XAUTTMN": 1079489055.0,
+    "XRPTMN": 227395.0,
+    "USOONTMN": 41490998.0,
+    "DOGETMN": 14054.0,
+    "NEARTMN": 822407.0,
+    "ELONTMN": 0.00307,
+    "ETHTMN": 490436685.0,
+    "HMSTRTMN": 29.0,
+    "BTCTMN": 15011264708.0,
+    "DYDXTMN": 16447.0,
+    "ZECUSDT": 1025.16,
+    "TNSRTMN": 3783.0,
+    "POLTMN": 16711.0,
+    "ARBTMN": 29290.0,
+    "BNBTMN": 140342788.0,
+    "TOSHITMN": 20.425,
+    "ENJTMN": 5434.0,
+    "AVAXTMN": 1757297.0,
+    "GRAMTMN": 211821.0,
+    "COPXONTMN": 19842600.0,
+    "FLOKITMN": 4.4202,
+    "PUMPUSDT": 0.00371,
+    "CAKETMN": 446846.0,
+    "SOLUSDT": 61.0,
+    "BICOTMN": 3115.0,
+    "XRPUSDT": 0.75021,
+    "DASHTMN": 10258759.0,
+    "PUMPTMN": 1134.0,
+    "PEOPLETMN": 1328.0,
+    "STRKTMN": 25191.0,
+    "NOTTMN": 86.9,
+    "ZECTMN": 310886429.0,
+    "ATMN": 16596.0,
+    "TRXTMN": 88000.0,
+    "SUITMN": 169440.0,
+    "BCHTMN": 55553753.0,
+    "TAOTMN": 46552338.0,
+    "ETHUSDT": 1614.55,
+    "LTCTMN": 12058450.0,
+    "HYPETMN": 21808017.0,
+    "XAUTUSDT": 3556.01,
+    "UNITMN": 1471216.0,
+    "ARBUSDT": 0.0974,
+    "ADATMN": 38865.0,
+    "SYRUPTMN": 19981.0,
+    "COOKIETMN": 1984.0,
+    "BANKTMN": 4881.0,
+    "SOLTMN": 18372653.0,
+    "SHIBTMN": 0.9066,
+    "DOTTMN": 163270.0,
+    "USOONUSDT": 136.5,
+    "BTCUSDT": 49600.0,
+    "ONETMN": 252.0,
+    "LINKTMN": 2273980.0,
+    "STMN": 7460.0,
     "FILTMN": 138000.0,
-    "AAVETMN": 28421480.0
+    "AAVETMN": 29105984.0
   },
-  "scan_number": 129,
+  "scan_number": 130,
   "daily_date": "2027-01-01",
   "daily_start_tmn": 1370256.288840082,
   "risk_lock": true,
   "price_data_incomplete": false,
   "entry_observations": {
-    "XAUTTMN": [
-      {
-        "time": "2027-01-01T04:00:17.747544+00:00",
-        "price": 1072896903.0
-      }
-    ],
-    "TNSRTMN": [
-      {
-        "time": "2027-01-01T04:00:17.747544+00:00",
-        "price": 3780.0
-      }
-    ],
-    "TRXTMN": [
-      {
-        "time": "2027-01-01T04:00:17.747544+00:00",
-        "price": 86650.0
-      }
-    ],
-    "SLVONTMN": [
-      {
-        "time": "2027-01-01T04:00:17.747544+00:00",
-        "price": 11512789.0
-      }
-    ],
     "USOONTMN": [
       {
-        "time": "2027-01-01T04:00:17.747544+00:00",
-        "price": 41802496.0
+        "time": "2027-01-01T12:41:45.107115+00:00",
+        "price": 41490998.0
       }
     ],
     "PROVETMN": [
@@ -863,28 +833,76 @@
         "price": 31703.0
       }
     ],
-    "ZECTMN": [
-      {
-        "time": "2027-01-01T04:00:17.747544+00:00",
-        "price": 302639979.0
-      }
-    ],
     "SAFETMN": [
       {
         "time": "2026-12-31T23:36:03.557165+00:00",
         "price": 17473.0
       }
     ],
-    "HYPETMN": [
-      {
-        "time": "2027-01-01T04:00:17.747544+00:00",
-        "price": 21240038.0
-      }
-    ],
     "BANKTMN": [
       {
-        "time": "2027-01-01T04:00:17.747544+00:00",
-        "price": 5030.0
+        "time": "2027-01-01T12:41:45.107115+00:00",
+        "price": 4881.0
+      }
+    ],
+    "MMTTMN": [
+      {
+        "time": "2027-01-01T12:41:45.107115+00:00",
+        "price": 43536.0
+      }
+    ],
+    "TURBOTMN": [
+      {
+        "time": "2027-01-01T12:41:45.107115+00:00",
+        "price": 157.0
+      }
+    ],
+    "NEARTMN": [
+      {
+        "time": "2027-01-01T12:41:45.107115+00:00",
+        "price": 822407.0
+      }
+    ],
+    "AVAXTMN": [
+      {
+        "time": "2027-01-01T12:41:45.107115+00:00",
+        "price": 1757297.0
+      }
+    ],
+    "COPXONTMN": [
+      {
+        "time": "2027-01-01T12:41:45.107115+00:00",
+        "price": 19842600.0
+      }
+    ],
+    "PEOPLETMN": [
+      {
+        "time": "2027-01-01T12:41:45.107115+00:00",
+        "price": 1328.0
+      }
+    ],
+    "STRKTMN": [
+      {
+        "time": "2027-01-01T12:41:45.107115+00:00",
+        "price": 25191.0
+      }
+    ],
+    "NOTTMN": [
+      {
+        "time": "2027-01-01T12:41:45.107115+00:00",
+        "price": 86.9
+      }
+    ],
+    "ATMN": [
+      {
+        "time": "2027-01-01T12:41:45.107115+00:00",
+        "price": 16596.0
+      }
+    ],
+    "COOKIETMN": [
+      {
+        "time": "2027-01-01T12:41:45.107115+00:00",
+        "price": 1984.0
       }
     ]
   }
