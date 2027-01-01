@@ -9,7 +9,7 @@ class PooledProfitFactorTests(unittest.TestCase):
             {"gross_profit_pct": 10.0, "gross_loss_pct": 5.0},
             {"gross_profit_pct": 2.0, "gross_loss_pct": 8.0},
         ]
-        self.assertEqual(pooled_profit_factor(rows), 1.091)
+        self.assertEqual(pooled_profit_factor(rows), 0.923)
 
     def test_no_losses_with_gains_returns_sentinel(self):
         self.assertEqual(pooled_profit_factor([{"gross_profit_pct": 2.0, "gross_loss_pct": 0.0}]), 99.0)
