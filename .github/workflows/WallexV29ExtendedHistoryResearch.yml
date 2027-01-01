@@ -1,0 +1,86 @@
+name: Wallex V29 Extended History Robustness Research
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'auto_trader_v29.py'
+      - 'auto_trader_v29_gate.py'
+      - 'auto_trader_v29_diagnostics.py'
+      - 'auto_trader_v29_regime_audit.py'
+      - 'auto_trader_v29_portfolio.py'
+      - 'tests/test_v29_extended_research.py'
+      - '.github/workflows/WallexV29ExtendedHistoryResearch.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wallex-v29-extended-history
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile V29 research modules
+        run: python -m py_compile auto_trader_v29.py auto_trader_v29_gate.py auto_trader_v29_diagnostics.py auto_trader_v29_regime_audit.py auto_trader_v29_portfolio.py
+      - name: Run repository tests
+        run: python -m unittest discover -s tests -v
+      - name: Fetch and analyze 730-day public OHLC history
+        run: python -u auto_trader_v29.py
+      - name: Validate fresh report and candle-cache pair
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+          report = json.loads(Path("auto_trader_v29_report.json").read_text(encoding="utf-8"))
+          cache = json.loads(Path("auto_trader_v29_candles.json").read_text(encoding="utf-8"))
+          if report.get("version") != 29 or report.get("lookback_days_requested") != 730:
+              raise SystemExit("V29 report version/lookback mismatch")
+          if report.get("real_trading") is not False or report.get("paper_orders") is not False or report.get("withdrawals") is not False:
+              raise SystemExit("V29 execution lock invariant failed")
+          if report.get("risk_lock") is not True:
+              raise SystemExit("V29 risk lock invariant failed")
+          symbols = cache.get("symbols")
+          if cache.get("source_report_version") != 29 or not isinstance(symbols, dict):
+              raise SystemExit("V29 candle cache schema mismatch")
+          if len(symbols) < 20 or len(symbols) != report.get("valid_markets"):
+              raise SystemExit("V29 validated market count mismatch or below 20")
+          report_time = datetime.fromisoformat(report["generated_utc"].replace("Z", "+00:00"))
+          cache_time = datetime.fromisoformat(cache["generated_utc"].replace("Z", "+00:00"))
+          if abs((report_time - cache_time).total_seconds()) > 3600:
+              raise SystemExit("V29 report/cache timestamps do not match")
+          print(f"V29 input validated: {len(symbols)} markets; 730-day request; paired snapshots.")
+          PY
+      - name: Run V29 fail-closed qualification gate
+        run: python -u auto_trader_v29_gate.py
+      - name: Run V29 candidate diagnostics
+        run: python -u auto_trader_v29_diagnostics.py
+      - name: Run V29 synchronized shared-cash portfolio
+        run: python -u auto_trader_v29_portfolio.py
+      - name: Run V29 regime and data-quality audit
+        run: python -u auto_trader_v29_regime_audit.py
+      - name: Upload V29 research evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wallex-v29-730-day-research
+          path: |
+            auto_trader_v29_report.json
+            auto_trader_v29_candles.json
+            auto_trader_v29_gate_report.json
+            auto_trader_v29_diagnostics_report.json
+            auto_trader_v29_portfolio_report.json
+            auto_trader_v29_regime_audit_report.json
+          if-no-files-found: warn
+          retention-days: 30
