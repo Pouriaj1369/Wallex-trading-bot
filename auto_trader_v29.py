@@ -18,10 +18,12 @@ LOOKBACK_DAYS = 730
 RESOLUTION = "60"  # Fetch hourly candles; aggregate locally to 4h.
 RAW_BAR_SECONDS = 3600
 BAR_SECONDS = 4 * 3600
-TIMEOUT = 12
+TIMEOUT = 10
 PAUSE = 0.12
 MIN_QUOTE_VOLUME_TMN = 1_000_000_000
-MAX_MARKETS = 40
+# Keep the universe broad enough for cross-market validation while bounding API calls.
+MAX_MARKETS = 25
+MAX_SYMBOL_FETCH_SECONDS = 300
 MAX_POSITION_EQUITY_FRACTION = 0.25
 MAX_RISK_PER_TRADE_FRACTION = 0.005
 MIN_CANDLES = 3700
@@ -164,19 +166,24 @@ def select_markets(raw):
 
 
 def fetch_ohlc(symbol):
-    # Use overlapping windows so an API boundary cannot silently drop an hourly bar.
-    # A bounded retry handles transient rate limits/network failures without fabricating data.
+    # Overlap windows to avoid losing boundary candles. Larger chunks reduce API
+    # round-trips; per-symbol elapsed-time and per-request timeouts bound failures.
     end_time = int(time.time())
     start_time = end_time - LOOKBACK_DAYS * 86400
-    chunk_seconds = 600 * RAW_BAR_SECONDS
+    chunk_seconds = 900 * RAW_BAR_SECONDS
     chunk_step = chunk_seconds - 2 * RAW_BAR_SECONDS
     candles_by_time = {}
     errors = []
     cursor = start_time
     chunk_total = (LOOKBACK_DAYS * 86400 + chunk_step - 1) // chunk_step
     chunk_index = 0
+    fetch_started = time.monotonic()
 
     while cursor < end_time:
+        if time.monotonic() - fetch_started >= MAX_SYMBOL_FETCH_SECONDS:
+            errors.append(f"symbol fetch budget exceeded ({MAX_SYMBOL_FETCH_SECONDS}s)")
+            print(f"HISTORY BUDGET EXCEEDED {symbol}: {chunk_index}/{chunk_total}", flush=True)
+            break
         chunk_end = min(cursor + chunk_seconds, end_time)
         params = urllib.parse.urlencode({
             "symbol": symbol,
@@ -190,25 +197,37 @@ def fetch_ohlc(symbol):
 
         data = None
         for attempt in range(1, 4):
+            if time.monotonic() - fetch_started >= MAX_SYMBOL_FETCH_SECONDS:
+                errors.append(f"symbol fetch budget exceeded before chunk {chunk_index}")
+                break
             try:
-                candidate = request_json(url)
+                candidate = request_json(url, TIMEOUT)
                 if not isinstance(candidate, dict):
                     raise RuntimeError("Malformed history response")
-                if candidate.get("s") not in ("ok", "no_data", None):
-                    raise RuntimeError(str(candidate.get("errmsg", candidate.get("s", "history API error")))[:100])
+                response_status = candidate.get("s")
+                if response_status not in ("ok", "no_data"):
+                    raise RuntimeError(str(candidate.get("errmsg", response_status or "missing history status"))[:100])
                 data = candidate
                 break
             except urllib.error.HTTPError as exc:
                 errors.append(f"chunk {chunk_index} HTTP {exc.code} attempt {attempt}/3")
-            except Exception as exc:
-                errors.append(f"chunk {chunk_index} {str(exc)[:80]} attempt {attempt}/3")
-            if attempt < 3:
+                if exc.code not in (408, 425, 429) and not 500 <= exc.code <= 599:
+                    break
+            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
+                errors.append(f"chunk {chunk_index} network {str(exc)[:80]} attempt {attempt}/3")
+            except (RuntimeError, ValueError, TypeError) as exc:
+                # Invalid payloads are data-quality failures, not transient errors.
+                errors.append(f"chunk {chunk_index} invalid response: {str(exc)[:100]}")
+                break
+            if attempt < 3 and time.monotonic() - fetch_started < MAX_SYMBOL_FETCH_SECONDS:
                 time.sleep(attempt * 0.5)
 
         if data and data.get("s") == "ok":
-            fields = [data.get(k) or [] for k in ("t", "o", "h", "l", "c")]
+            fields = [data.get(k) for k in ("t", "o", "h", "l", "c")]
             if not all(isinstance(values, list) for values in fields):
                 errors.append(f"chunk {chunk_index} malformed OHLC arrays")
+            elif len({len(values) for values in fields}) != 1:
+                errors.append(f"chunk {chunk_index} mismatched OHLC array lengths")
             else:
                 for values in zip(*fields):
                     try:
