@@ -23,6 +23,8 @@ TOTAL_DRAWDOWN_ENTRY_PAUSE_TMN = 45_000.0
 MAX_TOTAL_DRAWDOWN_TMN = 75_000.0
 
 STOP_LOSS = 0.015
+# A 15-minute scan cannot guarantee fills during fast price gaps.
+STOP_GAP_LOCK_MULTIPLE = 1.5
 TAKE_PROFIT = 0.02
 PAPER_FEE = 0.001
 
@@ -278,7 +280,12 @@ def reset_daily(state, prices):
         )
 
 
-def close_position(state, symbol, price, reason):
+def stop_gap_exceeded(net_return, stop_loss=STOP_LOSS):
+    """Flag a stop fill materially beyond the configured net-loss threshold."""
+    return net_return <= -(stop_loss * STOP_GAP_LOCK_MULTIPLE)
+
+
+def close_position(state, symbol, price, reason, observed_net_return=None, gap_exceeded=False):
     position = state["positions"][symbol]
 
     proceeds = (
@@ -307,6 +314,8 @@ def close_position(state, symbol, price, reason):
         "entry_fee_tmn": round(entry_fee, 2),
         "exit_fee_tmn": round(exit_fee, 2),
         "reason": reason,
+        "observed_net_return_pct": round(observed_net_return * 100, 3) if observed_net_return is not None else None,
+        "stop_gap_exceeded": bool(gap_exceeded),
         "time": now().isoformat()
     })
 
@@ -383,9 +392,15 @@ def main():
         ) - 1
 
         if net_return <= -STOP_LOSS:
+            gap_exceeded = stop_gap_exceeded(net_return)
             close_position(
-                state, symbol, price, "STOP_LOSS"
+                state, symbol, price, "STOP_LOSS",
+                observed_net_return=net_return,
+                gap_exceeded=gap_exceeded
             )
+            if gap_exceeded:
+                state["risk_lock"] = True
+                print("STOP GAP BREACH:", symbol, "| observed net return:", round(net_return * 100, 3), "% | entry lock activated")
 
         elif net_return >= TAKE_PROFIT:
             close_position(
@@ -414,6 +429,7 @@ def main():
     print("DAILY LOSS:", round(daily_loss, 2))
     print("TOTAL DRAWDOWN:", round(total_drawdown, 2))
     print("RISK LOCK:", state["risk_lock"])
+    print("STOP GAP LOCK MULTIPLE:", STOP_GAP_LOCK_MULTIPLE)
     print("PRICE DATA INCOMPLETE:", state["price_data_incomplete"])
     print("COOLDOWNS:", state["cooldowns"])
 
