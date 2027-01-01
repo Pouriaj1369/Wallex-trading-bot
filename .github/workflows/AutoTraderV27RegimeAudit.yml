@@ -11,6 +11,8 @@ on:
       - 'auto_trader_v26_diagnostics.py'
       - 'auto_trader_v27_regime_audit.py'
       - 'auto_trader_v28_portfolio.py'
+      - 'auto_trader_v24_report.json'
+      - 'auto_trader_v24_candles.json'
       - 'tests/**'
       - '.github/workflows/AutoTraderV27RegimeAudit.yml'
 
