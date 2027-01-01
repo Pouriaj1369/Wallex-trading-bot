@@ -31,19 +31,22 @@ jobs:
       - name: Save V24 report
         if: always()
         run: |
-          if [ ! -f auto_trader_v24_report.json ]; then
-            echo "No V24 report was produced; inspect research step logs."
-            exit 0
+          if [ ! -s auto_trader_v24_report.json ] || [ ! -s auto_trader_v24_candles.json ]; then
+            echo "V24 report or validated candle cache is missing; refusing to publish an incomplete research snapshot."
+            exit 1
           fi
           REPORT_TMP="$(mktemp)"
+          CACHE_TMP="$(mktemp)"
           cp auto_trader_v24_report.json "$REPORT_TMP"
+          cp auto_trader_v24_candles.json "$CACHE_TMP"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
             cp "$REPORT_TMP" auto_trader_v24_report.json
-            git add auto_trader_v24_report.json
+            cp "$CACHE_TMP" auto_trader_v24_candles.json
+            git add auto_trader_v24_report.json auto_trader_v24_candles.json
             git diff --cached --quiet && exit 0
             git commit -m "Update V24 four-hour research report"
             if git push origin HEAD:main; then exit 0; fi
