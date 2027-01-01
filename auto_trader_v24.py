@@ -112,22 +112,38 @@ def request_json(url, timeout=TIMEOUT):
 
 
 def fetch_markets():
+    # Wallex public market metadata occasionally stalls or rate-limits. Retry only
+    # transient transport/server failures; fail immediately on invalid payloads
+    # and client-side HTTP errors. Never substitute cached or fabricated markets.
+    attempts = 5
+    delays = (2, 4, 8, 16)
     last = None
-    for attempt in range(1, 4):
+    for attempt in range(1, attempts + 1):
         try:
-            data = request_json(MARKETS_URL, 60)
-            if not data.get("success"):
-                raise RuntimeError("Market endpoint success=false")
-            symbols = data.get("result", {}).get("symbols", {})
+            data = request_json(MARKETS_URL, 75)
+            if not isinstance(data, dict) or not data.get("success"):
+                raise RuntimeError("Market endpoint returned an invalid/unsuccessful payload")
+            result = data.get("result")
+            symbols = result.get("symbols") if isinstance(result, dict) else None
             if not isinstance(symbols, dict) or not symbols:
-                raise RuntimeError("No market symbols")
+                raise RuntimeError("Market endpoint returned no valid symbols")
             return symbols
-        except Exception as exc:
+        except urllib.error.HTTPError as exc:
             last = exc
-            print(f"MARKET RETRY {attempt}/3: {exc}")
-            if attempt < 3:
-                time.sleep(attempt * 3)
-    raise RuntimeError(f"Market fetch failed: {last}")
+            retryable = exc.code in (408, 425, 429) or 500 <= exc.code <= 599
+            if not retryable:
+                raise RuntimeError(f"Market fetch failed with non-retryable HTTP {exc.code}") from exc
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
+            last = exc
+        except RuntimeError:
+            # A structurally invalid or unsuccessful API response is not a
+            # transient network failure; do not waste retries on bad data.
+            raise
+        if attempt < attempts:
+            delay = delays[attempt - 1]
+            print(f"MARKET TRANSIENT RETRY {attempt}/{attempts}; waiting {delay}s: {last}", flush=True)
+            time.sleep(delay)
+    raise RuntimeError(f"Market fetch failed after {attempts} bounded attempts: {last}") from last
 
 
 def select_markets(raw):
