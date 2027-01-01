@@ -2,6 +2,12 @@ name: Wallex Auto Trader V9 Strategy Research
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "auto_trader_v9.py"
+      - "tests/test_v9_metrics.py"
+      - ".github/workflows/WallexAutoTraderV9.yml"
   schedule:
     - cron: "23 */6 * * *"
 
@@ -27,8 +33,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Compile V9
-        run: python -m py_compile auto_trader_v9.py
+      - name: Compile V9 and run metric tests
+        run: |
+          python -m py_compile auto_trader_v9.py
+          python -m unittest discover -s tests -p 'test_v9_metrics.py'
 
       - name: Run V9 historical strategy research
         run: python auto_trader_v9.py
