@@ -19,6 +19,9 @@ class V29ExtendedHistoryTests(unittest.TestCase):
         self.assertIn('"paper_orders": False', source)
         self.assertIn('"withdrawals": False', source)
         self.assertIn('"risk_lock": True', source)
+        portfolio = open("auto_trader_v29_portfolio.py", encoding="utf-8").read()
+        self.assertIn('cache.get("source_report_version") != 29', portfolio)
+        self.assertNotIn('cache.get("source_report_version") != 24', portfolio)
 
     def test_v29_engine_self_tests(self):
         research.run_self_tests()
