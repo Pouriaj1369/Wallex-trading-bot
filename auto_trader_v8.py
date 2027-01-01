@@ -48,29 +48,51 @@ def today():
 
 
 def fetch_markets():
+    """Fetch public market data with bounded retries for transient Wallex failures."""
     request = urllib.request.Request(
         API_URL,
         headers={"User-Agent": "Wallex-Paper-Trader-V8",
                  "Accept": "application/json", "Connection": "close"},
         method="GET"
     )
+    max_attempts = 5
+    timeout_seconds = 90
+    retryable_http_codes = {408, 425, 429, 500, 502, 503, 504}
     last_error = None
-    for attempt in range(1, 4):
+
+    for attempt in range(1, max_attempts + 1):
         try:
-            with urllib.request.urlopen(request, timeout=60) as response:
+            with urllib.request.urlopen(request, timeout=timeout_seconds) as response:
                 data = json.loads(response.read().decode("utf-8"))
             if not data.get("success"):
                 raise RuntimeError("Wallex public market request failed")
             symbols = data.get("result", {}).get("symbols", {})
             if not isinstance(symbols, dict) or not symbols:
                 raise RuntimeError("No market symbols returned")
+            print(f"MARKET DATA FETCH OK on attempt {attempt}/{max_attempts}")
             return symbols
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if exc.code not in retryable_http_codes:
+                raise RuntimeError(
+                    f"Market endpoint returned non-retryable HTTP {exc.code}"
+                ) from exc
+            message = f"HTTP {exc.code}"
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             last_error = exc
-            print(f"MARKET CONNECTION RETRY {attempt}/3: {exc}")
-            if attempt < 3:
-                time.sleep(3 * attempt)
-    raise RuntimeError(f"Market endpoint unavailable: {last_error}")
+            message = str(exc)
+
+        if attempt < max_attempts:
+            delay = min(4 * (2 ** (attempt - 1)), 32)
+            print(
+                f"MARKET CONNECTION RETRY {attempt}/{max_attempts}: "
+                f"{message}; waiting {delay}s"
+            )
+            time.sleep(delay)
+
+    raise RuntimeError(
+        f"Market endpoint unavailable after {max_attempts} attempts: {last_error}"
+    )
 
 
 def parse_markets(raw):
