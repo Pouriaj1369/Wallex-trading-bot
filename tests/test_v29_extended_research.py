@@ -16,6 +16,7 @@ class V29ExtendedHistoryTests(unittest.TestCase):
         self.assertLessEqual(research.MAX_MARKETS, 25)
         self.assertEqual(research.MAX_SYMBOL_FETCH_SECONDS, 300)
         self.assertEqual(research.TIMEOUT, 10)
+        self.assertEqual(research.HISTORY_CHUNK_BARS, 650)
         self.assertTrue(all(s["fee"] > 0 and s["slippage"] > 0 for s in research.COST_SCENARIOS))
         source = open("auto_trader_v29.py", encoding="utf-8").read()
         self.assertIn('"real_trading": False', source)
