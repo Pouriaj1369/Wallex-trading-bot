@@ -1,398 +1,397 @@
 {
   "version": 25,
-  "generated_utc": "2027-01-01T13:58:59.458747+00:00",
+  "generated_utc": "2027-01-01T20:15:45.104809+00:00",
   "source_report": "auto_trader_v24_report.json",
   "status": "BLOCKED",
   "candidate_count": 43,
   "qualified_candidates": [],
   "rejected_candidates": {
     "PULLBACK_EMA_12_36_RSI_40_62": [
-      "BASE: average OOS return -2.585% is not positive",
-      "BASE: profit factor 0.506 below 1.15",
-      "MODERATE: average OOS return -3.358% is not positive",
-      "MODERATE: profit factor 0.356 below 1.15",
-      "STRESS: average OOS return -4.128% is not positive",
-      "STRESS: profit factor 0.206 below 1.15",
-      "fold 1: average OOS return -3.912% is not positive",
-      "fold 1: profit factor 0.574 below 1.15",
-      "fold 1: profitable markets 4.000 below 8",
-      "fold 2: average OOS return -2.543% is not positive",
-      "fold 2: profit factor 0.635 below 1.15",
-      "fold 2: profitable markets 6.000 below 8",
-      "fold 3: average OOS return -2.585% is not positive",
-      "fold 3: profit factor 0.506 below 1.15",
+      "BASE: average OOS return -2.688% is not positive",
+      "BASE: profit factor 0.489 below 1.15",
+      "MODERATE: average OOS return -3.444% is not positive",
+      "MODERATE: profit factor 0.344 below 1.15",
+      "STRESS: average OOS return -4.197% is not positive",
+      "STRESS: profit factor 0.199 below 1.15",
+      "fold 1: average OOS return -4.125% is not positive",
+      "fold 1: profit factor 0.557 below 1.15",
+      "fold 1: profitable markets 3.000 below 8",
+      "fold 2: average OOS return -2.956% is not positive",
+      "fold 2: profit factor 0.588 below 1.15",
+      "fold 2: profitable markets 5.000 below 8",
+      "fold 3: average OOS return -2.688% is not positive",
+      "fold 3: profit factor 0.489 below 1.15",
       "fold 3: profitable markets 4.000 below 8",
       "upstream qualification did not pass"
     ],
     "PULLBACK_EMA_20_50_RSI_42_65": [
-      "BASE: average OOS return -1.320% is not positive",
-      "BASE: profit factor 0.621 below 1.15",
-      "MODERATE: average OOS return -1.861% is not positive",
-      "MODERATE: profit factor 0.464 below 1.15",
-      "STRESS: average OOS return -2.427% is not positive",
-      "STRESS: profit factor 0.299 below 1.15",
-      "fold 1: average OOS return -2.067% is not positive",
-      "fold 1: profit factor 0.691 below 1.15",
-      "fold 2: average OOS return -1.004% is not positive",
-      "fold 2: profit factor 0.794 below 1.15",
-      "fold 3: average OOS return -1.320% is not positive",
-      "fold 3: profit factor 0.621 below 1.15",
-      "fold 3: profitable markets 7.000 below 8",
+      "BASE: average OOS return -1.448% is not positive",
+      "BASE: profit factor 0.593 below 1.15",
+      "MODERATE: average OOS return -1.977% is not positive",
+      "MODERATE: profit factor 0.443 below 1.15",
+      "STRESS: average OOS return -2.530% is not positive",
+      "STRESS: profit factor 0.286 below 1.15",
+      "fold 1: average OOS return -2.248% is not positive",
+      "fold 1: profit factor 0.670 below 1.15",
+      "fold 2: average OOS return -1.296% is not positive",
+      "fold 2: profit factor 0.745 below 1.15",
+      "fold 3: average OOS return -1.448% is not positive",
+      "fold 3: profit factor 0.593 below 1.15",
       "upstream qualification did not pass"
     ],
     "MOMENTUM_EMA_12_36_BREAK_20": [
-      "BASE: average OOS return -1.702% is not positive",
-      "BASE: profit factor 0.499 below 1.15",
-      "MODERATE: average OOS return -2.123% is not positive",
-      "MODERATE: profit factor 0.374 below 1.15",
-      "STRESS: average OOS return -2.564% is not positive",
-      "STRESS: profit factor 0.241 below 1.15",
-      "fold 1: average OOS return -1.919% is not positive",
-      "fold 1: profit factor 0.661 below 1.15",
+      "BASE: average OOS return -1.728% is not positive",
+      "BASE: profit factor 0.488 below 1.15",
+      "MODERATE: average OOS return -2.137% is not positive",
+      "MODERATE: profit factor 0.365 below 1.15",
+      "STRESS: average OOS return -2.566% is not positive",
+      "STRESS: profit factor 0.236 below 1.15",
+      "fold 1: average OOS return -1.994% is not positive",
+      "fold 1: profit factor 0.646 below 1.15",
       "fold 1: profitable markets 6.000 below 8",
-      "fold 2: average OOS return -1.202% is not positive",
-      "fold 2: profit factor 0.727 below 1.15",
-      "fold 2: profitable markets 7.000 below 8",
-      "fold 3: average OOS return -1.702% is not positive",
-      "fold 3: profit factor 0.499 below 1.15",
-      "fold 3: profitable markets 3.000 below 8",
+      "fold 2: average OOS return -1.435% is not positive",
+      "fold 2: profit factor 0.679 below 1.15",
+      "fold 2: profitable markets 6.000 below 8",
+      "fold 3: average OOS return -1.728% is not positive",
+      "fold 3: profit factor 0.488 below 1.15",
+      "fold 3: profitable markets 2.000 below 8",
       "upstream qualification did not pass"
     ],
     "MOMENTUM_EMA_20_50_BREAK_30": [
-      "BASE: average OOS return -1.067% is not positive",
-      "BASE: profit factor 0.629 below 1.15",
-      "MODERATE: average OOS return -1.456% is not positive",
-      "MODERATE: profit factor 0.494 below 1.15",
-      "STRESS: average OOS return -1.881% is not positive",
-      "STRESS: profit factor 0.346 below 1.15",
-      "fold 1: average OOS return -1.261% is not positive",
-      "fold 1: profit factor 0.752 below 1.15",
-      "fold 2: average OOS return -0.772% is not positive",
-      "fold 2: profit factor 0.811 below 1.15",
-      "fold 3: average OOS return -1.067% is not positive",
-      "fold 3: profit factor 0.629 below 1.15",
+      "BASE: average OOS return -0.932% is not positive",
+      "BASE: profit factor 0.655 below 1.15",
+      "MODERATE: average OOS return -1.314% is not positive",
+      "MODERATE: profit factor 0.513 below 1.15",
+      "STRESS: average OOS return -1.732% is not positive",
+      "STRESS: profit factor 0.360 below 1.15",
+      "fold 1: average OOS return -0.875% is not positive",
+      "fold 1: profit factor 0.815 below 1.15",
+      "fold 2: average OOS return -0.599% is not positive",
+      "fold 2: profit factor 0.844 below 1.15",
+      "fold 3: average OOS return -0.932% is not positive",
+      "fold 3: profit factor 0.655 below 1.15",
       "fold 3: profitable markets 6.000 below 8",
       "upstream qualification did not pass"
     ],
     "DONCHIAN_30_TREND": [
-      "BASE: average OOS return -1.233% is not positive",
-      "BASE: profit factor 0.511 below 1.15",
-      "MODERATE: average OOS return -1.560% is not positive",
-      "MODERATE: profit factor 0.381 below 1.15",
-      "STRESS: average OOS return -1.903% is not positive",
-      "STRESS: profit factor 0.244 below 1.15",
-      "fold 1: average OOS return -1.358% is not positive",
-      "fold 1: profit factor 0.680 below 1.15",
-      "fold 2: average OOS return -0.894% is not positive",
-      "fold 2: profit factor 0.733 below 1.15",
-      "fold 3: average OOS return -1.233% is not positive",
-      "fold 3: profit factor 0.511 below 1.15",
+      "BASE: average OOS return -1.171% is not positive",
+      "BASE: profit factor 0.512 below 1.15",
+      "MODERATE: average OOS return -1.483% is not positive",
+      "MODERATE: profit factor 0.382 below 1.15",
+      "STRESS: average OOS return -1.811% is not positive",
+      "STRESS: profit factor 0.246 below 1.15",
+      "fold 1: average OOS return -1.334% is not positive",
+      "fold 1: profit factor 0.675 below 1.15",
+      "fold 2: average OOS return -1.044% is not positive",
+      "fold 2: profit factor 0.686 below 1.15",
+      "fold 3: average OOS return -1.171% is not positive",
+      "fold 3: profit factor 0.512 below 1.15",
       "fold 3: profitable markets 3.000 below 8",
       "upstream qualification did not pass"
     ],
     "DONCHIAN_40_TREND": [
-      "BASE: average OOS return -1.090% is not positive",
-      "BASE: profit factor 0.572 below 1.15",
-      "MODERATE: average OOS return -1.408% is not positive",
-      "MODERATE: profit factor 0.448 below 1.15",
-      "STRESS: average OOS return -1.755% is not positive",
-      "STRESS: profit factor 0.313 below 1.15",
-      "fold 1: average OOS return -1.117% is not positive",
-      "fold 1: profit factor 0.739 below 1.15",
-      "fold 2: average OOS return -0.551% is not positive",
-      "fold 2: profit factor 0.835 below 1.15",
-      "fold 3: average OOS return -1.090% is not positive",
-      "fold 3: profit factor 0.572 below 1.15",
-      "upstream qualification did not pass"
-    ],
-    "MOMENTUM_EMA_20_50_BREAK_30_ADX25": [
-      "BASE: average OOS return -0.753% is not positive",
-      "BASE: profit factor 0.608 below 1.15",
-      "MODERATE: average OOS return -0.998% is not positive",
+      "BASE: average OOS return -0.921% is not positive",
+      "BASE: profit factor 0.611 below 1.15",
+      "MODERATE: average OOS return -1.239% is not positive",
       "MODERATE: profit factor 0.478 below 1.15",
-      "STRESS: average OOS return -1.266% is not positive",
-      "STRESS: profit factor 0.336 below 1.15",
-      "fold 1: average OOS return -1.225% is not positive",
-      "fold 1: profit factor 0.650 below 1.15",
-      "fold 2: average OOS return -0.710% is not positive",
-      "fold 2: profit factor 0.745 below 1.15",
-      "fold 3: average OOS return -0.753% is not positive",
-      "fold 3: profit factor 0.608 below 1.15",
-      "upstream qualification did not pass"
-    ],
-    "MOMENTUM_EMA_20_50_BREAK_30_ADX25_TRAIL25": [
-      "BASE: average OOS return -0.719% is not positive",
-      "BASE: profit factor 0.524 below 1.15",
-      "MODERATE: average OOS return -1.006% is not positive",
-      "MODERATE: profit factor 0.366 below 1.15",
-      "STRESS: average OOS return -1.319% is not positive",
-      "STRESS: profit factor 0.226 below 1.15",
-      "fold 1: average OOS return -1.032% is not positive",
-      "fold 1: profit factor 0.628 below 1.15",
-      "fold 2: average OOS return -0.609% is not positive",
-      "fold 2: profit factor 0.718 below 1.15",
-      "fold 3: average OOS return -0.719% is not positive",
-      "fold 3: profit factor 0.524 below 1.15",
+      "STRESS: average OOS return -1.586% is not positive",
+      "STRESS: profit factor 0.334 below 1.15",
+      "fold 1: average OOS return -0.788% is not positive",
+      "fold 1: profit factor 0.803 below 1.15",
+      "fold 2: average OOS return -0.443% is not positive",
+      "fold 2: profit factor 0.860 below 1.15",
+      "fold 3: average OOS return -0.921% is not positive",
+      "fold 3: profit factor 0.611 below 1.15",
       "fold 3: profitable markets 7.000 below 8",
       "upstream qualification did not pass"
     ],
-    "PULLBACK_EMA_12_36_RSI_35_68_ADX18": [
-      "BASE: average OOS return -2.155% is not positive",
-      "BASE: profit factor 0.536 below 1.15",
-      "MODERATE: average OOS return -2.882% is not positive",
-      "MODERATE: profit factor 0.377 below 1.15",
-      "STRESS: average OOS return -3.606% is not positive",
-      "STRESS: profit factor 0.218 below 1.15",
-      "fold 1: average OOS return -3.447% is not positive",
-      "fold 1: profit factor 0.587 below 1.15",
-      "fold 1: profitable markets 4.000 below 8",
-      "fold 2: average OOS return -2.160% is not positive",
-      "fold 2: profit factor 0.660 below 1.15",
-      "fold 2: profitable markets 6.000 below 8",
-      "fold 3: average OOS return -2.155% is not positive",
-      "fold 3: profit factor 0.536 below 1.15",
+    "MOMENTUM_EMA_20_50_BREAK_30_ADX25": [
+      "BASE: average OOS return -0.719% is not positive",
+      "BASE: profit factor 0.618 below 1.15",
+      "MODERATE: average OOS return -0.966% is not positive",
+      "MODERATE: profit factor 0.486 below 1.15",
+      "STRESS: average OOS return -1.236% is not positive",
+      "STRESS: profit factor 0.341 below 1.15",
+      "fold 1: average OOS return -1.058% is not positive",
+      "fold 1: profit factor 0.689 below 1.15",
+      "fold 2: average OOS return -0.688% is not positive",
+      "fold 2: profit factor 0.749 below 1.15",
+      "fold 3: average OOS return -0.719% is not positive",
+      "fold 3: profit factor 0.618 below 1.15",
+      "upstream qualification did not pass"
+    ],
+    "MOMENTUM_EMA_20_50_BREAK_30_ADX25_TRAIL25": [
+      "BASE: average OOS return -0.712% is not positive",
+      "BASE: profit factor 0.514 below 1.15",
+      "MODERATE: average OOS return -0.997% is not positive",
+      "MODERATE: profit factor 0.356 below 1.15",
+      "STRESS: average OOS return -1.308% is not positive",
+      "STRESS: profit factor 0.219 below 1.15",
+      "fold 1: average OOS return -1.055% is not positive",
+      "fold 1: profit factor 0.618 below 1.15",
+      "fold 2: average OOS return -0.681% is not positive",
+      "fold 2: profit factor 0.682 below 1.15",
+      "fold 3: average OOS return -0.712% is not positive",
+      "fold 3: profit factor 0.514 below 1.15",
       "fold 3: profitable markets 6.000 below 8",
+      "upstream qualification did not pass"
+    ],
+    "PULLBACK_EMA_12_36_RSI_35_68_ADX18": [
+      "BASE: average OOS return -2.088% is not positive",
+      "BASE: profit factor 0.537 below 1.15",
+      "MODERATE: average OOS return -2.803% is not positive",
+      "MODERATE: profit factor 0.378 below 1.15",
+      "STRESS: average OOS return -3.516% is not positive",
+      "STRESS: profit factor 0.219 below 1.15",
+      "fold 1: average OOS return -3.372% is not positive",
+      "fold 1: profit factor 0.590 below 1.15",
+      "fold 1: profitable markets 4.000 below 8",
+      "fold 2: average OOS return -2.260% is not positive",
+      "fold 2: profit factor 0.640 below 1.15",
+      "fold 2: profitable markets 6.000 below 8",
+      "fold 3: average OOS return -2.088% is not positive",
+      "fold 3: profit factor 0.537 below 1.15",
+      "fold 3: profitable markets 7.000 below 8",
       "upstream qualification did not pass"
     ],
     "PULLBACK_EMA_20_50_RSI_38_68_ADX20": [
-      "BASE: average OOS return -0.761% is not positive",
-      "BASE: profit factor 0.682 below 1.15",
-      "MODERATE: average OOS return -1.170% is not positive",
-      "MODERATE: profit factor 0.510 below 1.15",
-      "STRESS: average OOS return -1.599% is not positive",
-      "STRESS: profit factor 0.329 below 1.15",
-      "fold 1: average OOS return -1.594% is not positive",
-      "fold 1: profit factor 0.668 below 1.15",
-      "fold 1: profitable markets 7.000 below 8",
-      "fold 2: average OOS return -0.597% is not positive",
-      "fold 2: profit factor 0.826 below 1.15",
-      "fold 3: average OOS return -0.761% is not positive",
-      "fold 3: profit factor 0.682 below 1.15",
+      "BASE: average OOS return -0.830% is not positive",
+      "BASE: profit factor 0.657 below 1.15",
+      "MODERATE: average OOS return -1.229% is not positive",
+      "MODERATE: profit factor 0.492 below 1.15",
+      "STRESS: average OOS return -1.647% is not positive",
+      "STRESS: profit factor 0.318 below 1.15",
+      "fold 1: average OOS return -1.770% is not positive",
+      "fold 1: profit factor 0.640 below 1.15",
+      "fold 1: profitable markets 6.000 below 8",
+      "fold 2: average OOS return -0.720% is not positive",
+      "fold 2: profit factor 0.796 below 1.15",
+      "fold 3: average OOS return -0.830% is not positive",
+      "fold 3: profit factor 0.657 below 1.15",
       "upstream qualification did not pass"
     ],
     "MOMENTUM_EMA_20_50_BREAK_20_ADX18": [
-      "BASE: average OOS return -1.546% is not positive",
-      "BASE: profit factor 0.504 below 1.15",
-      "MODERATE: average OOS return -1.931% is not positive",
-      "MODERATE: profit factor 0.377 below 1.15",
-      "STRESS: average OOS return -2.335% is not positive",
-      "STRESS: profit factor 0.244 below 1.15",
-      "fold 1: average OOS return -2.085% is not positive",
+      "BASE: average OOS return -1.539% is not positive",
+      "BASE: profit factor 0.491 below 1.15",
+      "MODERATE: average OOS return -1.903% is not positive",
+      "MODERATE: profit factor 0.367 below 1.15",
+      "STRESS: average OOS return -2.286% is not positive",
+      "STRESS: profit factor 0.237 below 1.15",
+      "fold 1: average OOS return -2.013% is not positive",
       "fold 1: profit factor 0.622 below 1.15",
       "fold 1: profitable markets 7.000 below 8",
-      "fold 2: average OOS return -1.398% is not positive",
-      "fold 2: profit factor 0.679 below 1.15",
-      "fold 3: average OOS return -1.546% is not positive",
-      "fold 3: profit factor 0.504 below 1.15",
-      "fold 3: profitable markets 6.000 below 8",
+      "fold 2: average OOS return -1.453% is not positive",
+      "fold 2: profit factor 0.656 below 1.15",
+      "fold 3: average OOS return -1.539% is not positive",
+      "fold 3: profit factor 0.491 below 1.15",
+      "fold 3: profitable markets 5.000 below 8",
       "upstream qualification did not pass"
     ],
     "DONCHIAN_20_TREND_ADX18": [
-      "BASE: average OOS return -1.465% is not positive",
-      "BASE: profit factor 0.489 below 1.15",
-      "MODERATE: average OOS return -1.827% is not positive",
-      "MODERATE: profit factor 0.360 below 1.15",
-      "STRESS: average OOS return -2.206% is not positive",
-      "STRESS: profit factor 0.225 below 1.15",
-      "fold 1: average OOS return -1.895% is not positive",
-      "fold 1: profit factor 0.613 below 1.15",
+      "BASE: average OOS return -1.374% is not positive",
+      "BASE: profit factor 0.501 below 1.15",
+      "MODERATE: average OOS return -1.732% is not positive",
+      "MODERATE: profit factor 0.370 below 1.15",
+      "STRESS: average OOS return -2.108% is not positive",
+      "STRESS: profit factor 0.231 below 1.15",
+      "fold 1: average OOS return -1.904% is not positive",
+      "fold 1: profit factor 0.603 below 1.15",
       "fold 1: profitable markets 7.000 below 8",
-      "fold 2: average OOS return -1.232% is not positive",
-      "fold 2: profit factor 0.674 below 1.15",
-      "fold 3: average OOS return -1.465% is not positive",
-      "fold 3: profit factor 0.489 below 1.15",
-      "fold 3: profitable markets 2.000 below 8",
+      "fold 2: average OOS return -1.275% is not positive",
+      "fold 2: profit factor 0.656 below 1.15",
+      "fold 3: average OOS return -1.374% is not positive",
+      "fold 3: profit factor 0.501 below 1.15",
+      "fold 3: profitable markets 1.000 below 8",
       "upstream qualification did not pass"
     ],
     "MOMENTUM_EMA_20_50_BREAK_30_ADX25_EMA200": [
-      "BASE: average OOS return -0.499% is not positive",
-      "BASE: profit factor 0.634 below 1.15",
-      "MODERATE: average OOS return -0.684% is not positive",
-      "MODERATE: profit factor 0.497 below 1.15",
-      "STRESS: average OOS return -0.887% is not positive",
-      "STRESS: profit factor 0.349 below 1.15",
-      "fold 1: average OOS return -0.931% is not positive",
-      "fold 1: profit factor 0.658 below 1.15",
-      "fold 2: average OOS return -0.554% is not positive",
-      "fold 2: profit factor 0.742 below 1.15",
-      "fold 3: average OOS return -0.499% is not positive",
-      "fold 3: profit factor 0.634 below 1.15",
+      "BASE: average OOS return -0.461% is not positive",
+      "BASE: profit factor 0.646 below 1.15",
+      "MODERATE: average OOS return -0.642% is not positive",
+      "MODERATE: profit factor 0.507 below 1.15",
+      "STRESS: average OOS return -0.840% is not positive",
+      "STRESS: profit factor 0.355 below 1.15",
+      "fold 1: average OOS return -0.769% is not positive",
+      "fold 1: profit factor 0.711 below 1.15",
+      "fold 2: average OOS return -0.454% is not positive",
+      "fold 2: profit factor 0.782 below 1.15",
+      "fold 3: average OOS return -0.461% is not positive",
+      "fold 3: profit factor 0.646 below 1.15",
       "upstream qualification did not pass"
     ],
     "MOMENTUM_EMA_20_50_BREAK_30_ADX25_GAP_FILTER_1P0": [
-      "BASE: average OOS return -0.827% is not positive",
-      "BASE: profit factor 0.568 below 1.15",
-      "MODERATE: average OOS return -1.057% is not positive",
-      "MODERATE: profit factor 0.447 below 1.15",
-      "STRESS: average OOS return -1.308% is not positive",
-      "STRESS: profit factor 0.315 below 1.15",
-      "fold 1: average OOS return -1.284% is not positive",
-      "fold 1: profit factor 0.631 below 1.15",
-      "fold 2: average OOS return -0.770% is not positive",
-      "fold 2: profit factor 0.722 below 1.15",
-      "fold 3: average OOS return -0.827% is not positive",
-      "fold 3: profit factor 0.568 below 1.15",
+      "BASE: average OOS return -0.799% is not positive",
+      "BASE: profit factor 0.575 below 1.15",
+      "MODERATE: average OOS return -1.029% is not positive",
+      "MODERATE: profit factor 0.452 below 1.15",
+      "STRESS: average OOS return -1.280% is not positive",
+      "STRESS: profit factor 0.317 below 1.15",
+      "fold 1: average OOS return -1.121% is not positive",
+      "fold 1: profit factor 0.669 below 1.15",
+      "fold 2: average OOS return -0.751% is not positive",
+      "fold 2: profit factor 0.725 below 1.15",
+      "fold 3: average OOS return -0.799% is not positive",
+      "fold 3: profit factor 0.575 below 1.15",
       "upstream qualification did not pass"
     ],
     "MOMENTUM_EMA_20_50_BREAK_30_ADX30_EMA200": [
-      "BASE: average OOS return -0.329% is not positive",
-      "BASE: profit factor 0.603 below 1.15",
-      "MODERATE: average OOS return -0.439% is not positive",
-      "MODERATE: profit factor 0.469 below 1.15",
-      "STRESS: average OOS return -0.555% is not positive",
-      "STRESS: profit factor 0.328 below 1.15",
-      "fold 1: average OOS return -0.543% is not positive",
-      "fold 1: profit factor 0.677 below 1.15",
-      "fold 2: average OOS return -0.259% is not positive",
-      "fold 2: profit factor 0.799 below 1.15",
-      "fold 3: average OOS return -0.329% is not positive",
-      "fold 3: profit factor 0.603 below 1.15",
+      "BASE: average OOS return -0.334% is not positive",
+      "BASE: profit factor 0.582 below 1.15",
+      "MODERATE: average OOS return -0.436% is not positive",
+      "MODERATE: profit factor 0.453 below 1.15",
+      "STRESS: average OOS return -0.545% is not positive",
+      "STRESS: profit factor 0.317 below 1.15",
+      "fold 1: average OOS return -0.496% is not positive",
+      "fold 1: profit factor 0.710 below 1.15",
+      "fold 2: average OOS return -0.225% is not positive",
+      "fold 2: profit factor 0.821 below 1.15",
+      "fold 3: average OOS return -0.334% is not positive",
+      "fold 3: profit factor 0.582 below 1.15",
       "upstream qualification did not pass"
     ],
     "PULLBACK_EMA_20_50_RSI_42_65_ADX25_EMA200": [
-      "BASE: average OOS return -0.191% is not positive",
-      "BASE: profit factor 0.851 below 1.15",
-      "MODERATE: average OOS return -0.483% is not positive",
-      "MODERATE: profit factor 0.622 below 1.15",
-      "STRESS: average OOS return -0.775% is not positive",
-      "STRESS: profit factor 0.392 below 1.15",
-      "fold 1: average OOS return -0.598% is not positive",
-      "fold 1: profit factor 0.788 below 1.15",
-      "fold 2: average OOS return -0.200% is not positive",
-      "fold 2: profit factor 0.902 below 1.15",
-      "fold 3: average OOS return -0.191% is not positive",
-      "fold 3: profit factor 0.851 below 1.15",
+      "BASE: average OOS return -0.103% is not positive",
+      "BASE: profit factor 0.913 below 1.15",
+      "MODERATE: average OOS return -0.393% is not positive",
+      "MODERATE: profit factor 0.667 below 1.15",
+      "STRESS: average OOS return -0.683% is not positive",
+      "STRESS: profit factor 0.421 below 1.15",
+      "fold 1: average OOS return -0.601% is not positive",
+      "fold 1: profit factor 0.790 below 1.15",
+      "fold 2: average OOS return -0.133% is not positive",
+      "fold 2: profit factor 0.934 below 1.15",
+      "fold 3: average OOS return -0.103% is not positive",
+      "fold 3: profit factor 0.913 below 1.15",
       "upstream qualification did not pass"
     ],
     "DONCHIAN_40_ADX25_EMA200": [
-      "BASE: average OOS return -0.268% is not positive",
-      "BASE: profit factor 0.656 below 1.15",
-      "MODERATE: average OOS return -0.389% is not positive",
-      "MODERATE: profit factor 0.500 below 1.15",
-      "STRESS: average OOS return -0.517% is not positive",
-      "STRESS: profit factor 0.337 below 1.15",
-      "fold 1: average OOS return -0.516% is not positive",
-      "fold 1: profit factor 0.686 below 1.15",
-      "fold 2: average OOS return -0.252% is not positive",
-      "fold 2: profit factor 0.798 below 1.15",
-      "fold 3: average OOS return -0.268% is not positive",
-      "fold 3: profit factor 0.656 below 1.15",
+      "BASE: average OOS return -0.207% is not positive",
+      "BASE: profit factor 0.703 below 1.15",
+      "MODERATE: average OOS return -0.324% is not positive",
+      "MODERATE: profit factor 0.536 below 1.15",
+      "STRESS: average OOS return -0.447% is not positive",
+      "STRESS: profit factor 0.360 below 1.15",
+      "fold 1: average OOS return -0.415% is not positive",
+      "fold 1: profit factor 0.744 below 1.15",
+      "fold 2: average OOS return -0.146% is not positive",
+      "fold 2: profit factor 0.877 below 1.15",
+      "fold 3: average OOS return -0.207% is not positive",
+      "fold 3: profit factor 0.703 below 1.15",
       "upstream qualification did not pass"
     ],
     "MOMENTUM_ADX30_EMA200_DI_PLUS_RSI55": [
-      "BASE: average OOS return -0.329% is not positive",
-      "BASE: profit factor 0.603 below 1.15",
-      "MODERATE: average OOS return -0.439% is not positive",
-      "MODERATE: profit factor 0.469 below 1.15",
-      "STRESS: average OOS return -0.555% is not positive",
-      "STRESS: profit factor 0.328 below 1.15",
-      "fold 1: average OOS return -0.543% is not positive",
-      "fold 1: profit factor 0.677 below 1.15",
-      "fold 2: average OOS return -0.259% is not positive",
-      "fold 2: profit factor 0.799 below 1.15",
-      "fold 3: average OOS return -0.329% is not positive",
-      "fold 3: profit factor 0.603 below 1.15",
+      "BASE: average OOS return -0.334% is not positive",
+      "BASE: profit factor 0.582 below 1.15",
+      "MODERATE: average OOS return -0.436% is not positive",
+      "MODERATE: profit factor 0.453 below 1.15",
+      "STRESS: average OOS return -0.545% is not positive",
+      "STRESS: profit factor 0.317 below 1.15",
+      "fold 1: average OOS return -0.496% is not positive",
+      "fold 1: profit factor 0.710 below 1.15",
+      "fold 2: average OOS return -0.225% is not positive",
+      "fold 2: profit factor 0.821 below 1.15",
+      "fold 3: average OOS return -0.334% is not positive",
+      "fold 3: profit factor 0.582 below 1.15",
       "upstream qualification did not pass"
     ],
     "MOMENTUM_ADX25_EMA200_DI_PLUS_RSI50": [
-      "BASE: average OOS return -0.241% is not positive",
-      "BASE: profit factor 0.778 below 1.15",
-      "MODERATE: average OOS return -0.429% is not positive",
-      "MODERATE: profit factor 0.604 below 1.15",
-      "STRESS: average OOS return -0.626% is not positive",
-      "STRESS: profit factor 0.422 below 1.15",
-      "fold 1: average OOS return -0.557% is not positive",
-      "fold 1: profit factor 0.754 below 1.15",
-      "fold 2: average OOS return -0.162% is not positive",
-      "fold 2: profit factor 0.904 below 1.15",
-      "fold 3: average OOS return -0.241% is not positive",
-      "fold 3: profit factor 0.778 below 1.15",
+      "BASE: average OOS return -0.172% is not positive",
+      "BASE: profit factor 0.829 below 1.15",
+      "MODERATE: average OOS return -0.358% is not positive",
+      "MODERATE: profit factor 0.645 below 1.15",
+      "STRESS: average OOS return -0.553% is not positive",
+      "STRESS: profit factor 0.449 below 1.15",
+      "fold 1: average OOS return -0.410% is not positive",
+      "fold 1: profit factor 0.816 below 1.15",
+      "fold 2: average OOS return -0.071% is not positive",
+      "fold 2: profit factor 0.957 below 1.15",
+      "fold 3: average OOS return -0.172% is not positive",
+      "fold 3: profit factor 0.829 below 1.15",
       "upstream qualification did not pass"
     ],
     "MOMENTUM_ADX30_EMA200_DI_PLUS_RSI55_TIGHT_STOP": [
-      "BASE: average OOS return -0.392% is not positive",
-      "BASE: profit factor 0.560 below 1.15",
-      "MODERATE: average OOS return -0.517% is not positive",
-      "MODERATE: profit factor 0.418 below 1.15",
-      "STRESS: average OOS return -0.642% is not positive",
-      "STRESS: profit factor 0.277 below 1.15",
-      "fold 1: average OOS return -0.700% is not positive",
-      "fold 1: profit factor 0.611 below 1.15",
-      "fold 2: average OOS return -0.395% is not positive",
-      "fold 2: profit factor 0.717 below 1.15",
-      "fold 3: average OOS return -0.392% is not positive",
-      "fold 3: profit factor 0.560 below 1.15",
+      "BASE: average OOS return -0.401% is not positive",
+      "BASE: profit factor 0.536 below 1.15",
+      "MODERATE: average OOS return -0.518% is not positive",
+      "MODERATE: profit factor 0.401 below 1.15",
+      "STRESS: average OOS return -0.635% is not positive",
+      "STRESS: profit factor 0.265 below 1.15",
+      "fold 1: average OOS return -0.661% is not positive",
+      "fold 1: profit factor 0.640 below 1.15",
+      "fold 2: average OOS return -0.368% is not positive",
+      "fold 2: profit factor 0.731 below 1.15",
+      "fold 3: average OOS return -0.401% is not positive",
+      "fold 3: profit factor 0.536 below 1.15",
+      "fold 3: profitable markets 7.000 below 8",
       "upstream qualification did not pass"
     ],
     "DONCHIAN_ADX30_EMA200_DI_PLUS_RSI55": [
-      "BASE: average OOS return -0.313% is not positive",
-      "BASE: profit factor 0.614 below 1.15",
-      "MODERATE: average OOS return -0.423% is not positive",
-      "MODERATE: profit factor 0.478 below 1.15",
-      "STRESS: average OOS return -0.539% is not positive",
-      "STRESS: profit factor 0.335 below 1.15",
-      "fold 1: average OOS return -0.530% is not positive",
-      "fold 1: profit factor 0.679 below 1.15",
-      "fold 2: average OOS return -0.228% is not positive",
-      "fold 2: profit factor 0.819 below 1.15",
-      "fold 3: average OOS return -0.313% is not positive",
-      "fold 3: profit factor 0.614 below 1.15",
+      "BASE: average OOS return -0.317% is not positive",
+      "BASE: profit factor 0.594 below 1.15",
+      "MODERATE: average OOS return -0.420% is not positive",
+      "MODERATE: profit factor 0.463 below 1.15",
+      "STRESS: average OOS return -0.528% is not positive",
+      "STRESS: profit factor 0.324 below 1.15",
+      "fold 1: average OOS return -0.482% is not positive",
+      "fold 1: profit factor 0.713 below 1.15",
+      "fold 2: average OOS return -0.192% is not positive",
+      "fold 2: profit factor 0.843 below 1.15",
+      "fold 3: average OOS return -0.317% is not positive",
+      "fold 3: profit factor 0.594 below 1.15",
       "upstream qualification did not pass"
     ],
     "DONCHIAN_DI_ATR18_TARGET36": [
-      "BASE: average OOS return -0.228% is not positive",
-      "BASE: profit factor 0.726 below 1.15",
-      "MODERATE: average OOS return -0.325% is not positive",
-      "MODERATE: profit factor 0.609 below 1.15",
-      "STRESS: average OOS return -0.439% is not positive",
-      "STRESS: profit factor 0.473 below 1.15",
-      "fold 1: average OOS return -0.387% is not positive",
-      "fold 1: profit factor 0.777 below 1.15",
-      "fold 2: average OOS return -0.189% is not positive",
-      "fold 2: profit factor 0.854 below 1.15",
-      "fold 3: average OOS return -0.228% is not positive",
-      "fold 3: profit factor 0.726 below 1.15",
+      "BASE: average OOS return -0.166% is not positive",
+      "BASE: profit factor 0.785 below 1.15",
+      "MODERATE: average OOS return -0.263% is not positive",
+      "MODERATE: profit factor 0.658 below 1.15",
+      "STRESS: average OOS return -0.377% is not positive",
+      "STRESS: profit factor 0.511 below 1.15",
+      "fold 1: average OOS return -0.287% is not positive",
+      "fold 1: profit factor 0.833 below 1.15",
+      "fold 2: average OOS return -0.104% is not positive",
+      "fold 2: profit factor 0.917 below 1.15",
+      "fold 3: average OOS return -0.166% is not positive",
+      "fold 3: profit factor 0.785 below 1.15",
       "upstream qualification did not pass"
     ],
     "DONCHIAN_DI_ATR22_TARGET55": [
-      "BASE: profit factor 1.075 below 1.15",
-      "MODERATE: average OOS return -0.059% is not positive",
-      "MODERATE: profit factor 0.931 below 1.15",
-      "STRESS: average OOS return -0.206% is not positive",
-      "STRESS: profit factor 0.758 below 1.15",
-      "fold 1: profit factor 1.120 below 1.15",
-      "fold 3: profit factor 1.075 below 1.15",
+      "BASE: profit factor 1.110 below 1.15",
+      "MODERATE: average OOS return -0.032% is not positive",
+      "MODERATE: profit factor 0.961 below 1.15",
+      "STRESS: average OOS return -0.179% is not positive",
+      "STRESS: profit factor 0.782 below 1.15",
+      "fold 3: profit factor 1.110 below 1.15",
       "upstream qualification did not pass"
     ],
     "MOMENTUM_DI_ATR20_EMA20_EXIT": [
-      "BASE: average OOS return -0.289% is not positive",
-      "BASE: profit factor 0.609 below 1.15",
-      "MODERATE: average OOS return -0.387% is not positive",
-      "MODERATE: profit factor 0.496 below 1.15",
-      "STRESS: average OOS return -0.503% is not positive",
-      "STRESS: profit factor 0.377 below 1.15",
-      "fold 1: average OOS return -0.512% is not positive",
-      "fold 1: profit factor 0.677 below 1.15",
-      "fold 2: average OOS return -0.196% is not positive",
-      "fold 2: profit factor 0.831 below 1.15",
-      "fold 3: average OOS return -0.289% is not positive",
-      "fold 3: profit factor 0.609 below 1.15",
+      "BASE: average OOS return -0.287% is not positive",
+      "BASE: profit factor 0.597 below 1.15",
+      "MODERATE: average OOS return -0.379% is not positive",
+      "MODERATE: profit factor 0.485 below 1.15",
+      "STRESS: average OOS return -0.488% is not positive",
+      "STRESS: profit factor 0.366 below 1.15",
+      "fold 1: average OOS return -0.429% is not positive",
+      "fold 1: profit factor 0.730 below 1.15",
+      "fold 2: average OOS return -0.183% is not positive",
+      "fold 2: profit factor 0.842 below 1.15",
+      "fold 3: average OOS return -0.287% is not positive",
+      "fold 3: profit factor 0.597 below 1.15",
       "upstream qualification did not pass"
     ],
     "DONCHIAN_DI_ATR20_TRAIL25": [
-      "BASE: average OOS return -0.357% is not positive",
-      "BASE: profit factor 0.546 below 1.15",
-      "MODERATE: average OOS return -0.497% is not positive",
-      "MODERATE: profit factor 0.384 below 1.15",
-      "STRESS: average OOS return -0.662% is not positive",
-      "STRESS: profit factor 0.202 below 1.15",
-      "fold 1: average OOS return -0.770% is not positive",
-      "fold 1: profit factor 0.559 below 1.15",
-      "fold 1: profitable markets 7.000 below 8",
-      "fold 2: average OOS return -0.440% is not positive",
-      "fold 2: profit factor 0.661 below 1.15",
-      "fold 3: average OOS return -0.357% is not positive",
-      "fold 3: profit factor 0.546 below 1.15",
+      "BASE: average OOS return -0.344% is not positive",
+      "BASE: profit factor 0.544 below 1.15",
+      "MODERATE: average OOS return -0.481% is not positive",
+      "MODERATE: profit factor 0.382 below 1.15",
+      "STRESS: average OOS return -0.642% is not positive",
+      "STRESS: profit factor 0.200 below 1.15",
+      "fold 1: average OOS return -0.722% is not positive",
+      "fold 1: profit factor 0.580 below 1.15",
+      "fold 2: average OOS return -0.424% is not positive",
+      "fold 2: profit factor 0.666 below 1.15",
+      "fold 3: average OOS return -0.344% is not positive",
+      "fold 3: profit factor 0.544 below 1.15",
       "upstream qualification did not pass"
     ],
     "DONCHIAN_DI_CLOSE70_MAXEXT15": [
@@ -438,33 +437,33 @@
       "upstream qualification did not pass"
     ],
     "DONCHIAN_DI_ATR_CAP_CLOSE65": [
-      "BASE: average OOS return -0.122% is not positive",
-      "BASE: profit factor 0.675 below 1.15",
-      "MODERATE: average OOS return -0.180% is not positive",
-      "MODERATE: profit factor 0.520 below 1.15",
-      "STRESS: average OOS return -0.241% is not positive",
-      "STRESS: profit factor 0.360 below 1.15",
-      "fold 1: average OOS return -0.259% is not positive",
-      "fold 1: profit factor 0.754 below 1.15",
-      "fold 2: profit factor 1.063 below 1.15",
-      "fold 3: average OOS return -0.122% is not positive",
-      "fold 3: profit factor 0.675 below 1.15",
-      "fold 3: profitable markets 7.000 below 8",
+      "BASE: average OOS return -0.111% is not positive",
+      "BASE: profit factor 0.683 below 1.15",
+      "MODERATE: average OOS return -0.166% is not positive",
+      "MODERATE: profit factor 0.526 below 1.15",
+      "STRESS: average OOS return -0.224% is not positive",
+      "STRESS: profit factor 0.361 below 1.15",
+      "fold 1: average OOS return -0.173% is not positive",
+      "fold 1: profit factor 0.830 below 1.15",
+      "fold 3: OOS trades 29.000 below 30",
+      "fold 3: average OOS return -0.111% is not positive",
+      "fold 3: profit factor 0.683 below 1.15",
+      "fold 3: profitable markets 6.000 below 8",
       "upstream qualification did not pass"
     ],
     "MOMENTUM_DI_SLOPE015_CLOSE65": [
-      "BASE: average OOS return -0.257% is not positive",
-      "BASE: profit factor 0.728 below 1.15",
-      "MODERATE: average OOS return -0.410% is not positive",
-      "MODERATE: profit factor 0.565 below 1.15",
-      "STRESS: average OOS return -0.571% is not positive",
-      "STRESS: profit factor 0.395 below 1.15",
-      "fold 1: average OOS return -0.526% is not positive",
-      "fold 1: profit factor 0.731 below 1.15",
-      "fold 2: average OOS return -0.210% is not positive",
-      "fold 2: profit factor 0.859 below 1.15",
-      "fold 3: average OOS return -0.257% is not positive",
-      "fold 3: profit factor 0.728 below 1.15",
+      "BASE: average OOS return -0.173% is not positive",
+      "BASE: profit factor 0.803 below 1.15",
+      "MODERATE: average OOS return -0.328% is not positive",
+      "MODERATE: profit factor 0.624 below 1.15",
+      "STRESS: average OOS return -0.492% is not positive",
+      "STRESS: profit factor 0.435 below 1.15",
+      "fold 1: average OOS return -0.394% is not positive",
+      "fold 1: profit factor 0.799 below 1.15",
+      "fold 2: average OOS return -0.122% is not positive",
+      "fold 2: profit factor 0.916 below 1.15",
+      "fold 3: average OOS return -0.173% is not positive",
+      "fold 3: profit factor 0.803 below 1.15",
       "upstream qualification did not pass"
     ],
     "DONCHIAN_DI_SLOPE015_MAXEXT15": [
@@ -510,65 +509,65 @@
       "upstream qualification did not pass"
     ],
     "BREAKOUT_RETEST_20_5_TOL03": [
-      "BASE: average OOS return -0.447% is not positive",
-      "BASE: profit factor 0.596 below 1.15",
-      "MODERATE: average OOS return -0.641% is not positive",
-      "MODERATE: profit factor 0.418 below 1.15",
-      "STRESS: average OOS return -0.835% is not positive",
-      "STRESS: profit factor 0.241 below 1.15",
-      "fold 1: average OOS return -0.977% is not positive",
-      "fold 1: profit factor 0.572 below 1.15",
-      "fold 2: average OOS return -0.505% is not positive",
-      "fold 2: profit factor 0.692 below 1.15",
-      "fold 3: average OOS return -0.447% is not positive",
-      "fold 3: profit factor 0.596 below 1.15",
+      "BASE: average OOS return -0.487% is not positive",
+      "BASE: profit factor 0.541 below 1.15",
+      "MODERATE: average OOS return -0.656% is not positive",
+      "MODERATE: profit factor 0.382 below 1.15",
+      "STRESS: average OOS return -0.825% is not positive",
+      "STRESS: profit factor 0.222 below 1.15",
+      "fold 1: average OOS return -1.025% is not positive",
+      "fold 1: profit factor 0.548 below 1.15",
+      "fold 2: average OOS return -0.521% is not positive",
+      "fold 2: profit factor 0.671 below 1.15",
+      "fold 3: average OOS return -0.487% is not positive",
+      "fold 3: profit factor 0.541 below 1.15",
       "upstream qualification did not pass"
     ],
     "BREAKOUT_RETEST_20_5_TOL06": [
-      "BASE: average OOS return -0.517% is not positive",
-      "BASE: profit factor 0.583 below 1.15",
-      "MODERATE: average OOS return -0.728% is not positive",
-      "MODERATE: profit factor 0.410 below 1.15",
-      "STRESS: average OOS return -0.939% is not positive",
-      "STRESS: profit factor 0.236 below 1.15",
-      "fold 1: average OOS return -1.024% is not positive",
-      "fold 1: profit factor 0.583 below 1.15",
+      "BASE: average OOS return -0.584% is not positive",
+      "BASE: profit factor 0.515 below 1.15",
+      "MODERATE: average OOS return -0.764% is not positive",
+      "MODERATE: profit factor 0.363 below 1.15",
+      "STRESS: average OOS return -0.945% is not positive",
+      "STRESS: profit factor 0.211 below 1.15",
+      "fold 1: average OOS return -1.079% is not positive",
+      "fold 1: profit factor 0.556 below 1.15",
       "fold 1: profitable markets 7.000 below 8",
-      "fold 2: average OOS return -0.606% is not positive",
-      "fold 2: profit factor 0.664 below 1.15",
-      "fold 3: average OOS return -0.517% is not positive",
-      "fold 3: profit factor 0.583 below 1.15",
+      "fold 2: average OOS return -0.633% is not positive",
+      "fold 2: profit factor 0.636 below 1.15",
+      "fold 3: average OOS return -0.584% is not positive",
+      "fold 3: profit factor 0.515 below 1.15",
       "upstream qualification did not pass"
     ],
     "BREAKOUT_RETEST_30_8_TOL03": [
-      "BASE: average OOS return -0.484% is not positive",
-      "BASE: profit factor 0.633 below 1.15",
-      "MODERATE: average OOS return -0.695% is not positive",
-      "MODERATE: profit factor 0.472 below 1.15",
-      "STRESS: average OOS return -0.917% is not positive",
-      "STRESS: profit factor 0.303 below 1.15",
-      "fold 1: average OOS return -1.000% is not positive",
-      "fold 1: profit factor 0.639 below 1.15",
-      "fold 2: average OOS return -0.527% is not positive",
-      "fold 2: profit factor 0.743 below 1.15",
-      "fold 3: average OOS return -0.484% is not positive",
-      "fold 3: profit factor 0.633 below 1.15",
-      "fold 3: profitable markets 7.000 below 8",
+      "BASE: average OOS return -0.426% is not positive",
+      "BASE: profit factor 0.665 below 1.15",
+      "MODERATE: average OOS return -0.640% is not positive",
+      "MODERATE: profit factor 0.496 below 1.15",
+      "STRESS: average OOS return -0.865% is not positive",
+      "STRESS: profit factor 0.317 below 1.15",
+      "fold 1: average OOS return -0.871% is not positive",
+      "fold 1: profit factor 0.682 below 1.15",
+      "fold 2: average OOS return -0.422% is not positive",
+      "fold 2: profit factor 0.789 below 1.15",
+      "fold 3: average OOS return -0.426% is not positive",
+      "fold 3: profit factor 0.665 below 1.15",
+      "fold 3: profitable markets 6.000 below 8",
       "upstream qualification did not pass"
     ],
     "BREAKOUT_RETEST_30_8_TOL06": [
-      "BASE: average OOS return -0.335% is not positive",
-      "BASE: profit factor 0.748 below 1.15",
-      "MODERATE: average OOS return -0.584% is not positive",
-      "MODERATE: profit factor 0.559 below 1.15",
-      "STRESS: average OOS return -0.846% is not positive",
+      "BASE: average OOS return -0.322% is not positive",
+      "BASE: profit factor 0.750 below 1.15",
+      "MODERATE: average OOS return -0.566% is not positive",
+      "MODERATE: profit factor 0.560 below 1.15",
+      "STRESS: average OOS return -0.822% is not positive",
       "STRESS: profit factor 0.359 below 1.15",
-      "fold 1: average OOS return -0.872% is not positive",
-      "fold 1: profit factor 0.698 below 1.15",
-      "fold 2: average OOS return -0.356% is not positive",
-      "fold 2: profit factor 0.831 below 1.15",
-      "fold 3: average OOS return -0.335% is not positive",
-      "fold 3: profit factor 0.748 below 1.15",
+      "fold 1: average OOS return -0.852% is not positive",
+      "fold 1: profit factor 0.705 below 1.15",
+      "fold 2: average OOS return -0.358% is not positive",
+      "fold 2: profit factor 0.828 below 1.15",
+      "fold 3: average OOS return -0.322% is not positive",
+      "fold 3: profit factor 0.750 below 1.15",
       "upstream qualification did not pass"
     ],
     "DONCHIAN_DI_CLOSE70_BE075R": [
@@ -614,97 +613,98 @@
       "upstream qualification did not pass"
     ],
     "MOMENTUM_DI_SLOPE015_BE075R": [
-      "BASE: average OOS return -0.282% is not positive",
-      "BASE: profit factor 0.606 below 1.15",
-      "MODERATE: average OOS return -0.432% is not positive",
-      "MODERATE: profit factor 0.421 below 1.15",
-      "STRESS: average OOS return -0.618% is not positive",
-      "STRESS: profit factor 0.231 below 1.15",
-      "fold 1: average OOS return -0.735% is not positive",
-      "fold 1: profit factor 0.523 below 1.15",
-      "fold 1: profitable markets 7.000 below 8",
-      "fold 2: average OOS return -0.407% is not positive",
-      "fold 2: profit factor 0.647 below 1.15",
-      "fold 3: average OOS return -0.282% is not positive",
-      "fold 3: profit factor 0.606 below 1.15",
+      "BASE: average OOS return -0.201% is not positive",
+      "BASE: profit factor 0.697 below 1.15",
+      "MODERATE: average OOS return -0.383% is not positive",
+      "MODERATE: profit factor 0.447 below 1.15",
+      "STRESS: average OOS return -0.570% is not positive",
+      "STRESS: profit factor 0.240 below 1.15",
+      "fold 1: average OOS return -0.655% is not positive",
+      "fold 1: profit factor 0.577 below 1.15",
+      "fold 2: average OOS return -0.317% is not positive",
+      "fold 2: profit factor 0.715 below 1.15",
+      "fold 3: average OOS return -0.201% is not positive",
+      "fold 3: profit factor 0.697 below 1.15",
       "upstream qualification did not pass"
     ],
     "MOMENTUM_DI_SLOPE015_BE100R": [
-      "BASE: average OOS return -0.338% is not positive",
-      "BASE: profit factor 0.563 below 1.15",
-      "MODERATE: average OOS return -0.483% is not positive",
-      "MODERATE: profit factor 0.394 below 1.15",
-      "STRESS: average OOS return -0.664% is not positive",
-      "STRESS: profit factor 0.218 below 1.15",
-      "fold 1: average OOS return -0.771% is not positive",
-      "fold 1: profit factor 0.530 below 1.15",
-      "fold 2: average OOS return -0.416% is not positive",
-      "fold 2: profit factor 0.660 below 1.15",
-      "fold 3: average OOS return -0.338% is not positive",
-      "fold 3: profit factor 0.563 below 1.15",
+      "BASE: average OOS return -0.244% is not positive",
+      "BASE: profit factor 0.655 below 1.15",
+      "MODERATE: average OOS return -0.423% is not positive",
+      "MODERATE: profit factor 0.422 below 1.15",
+      "STRESS: average OOS return -0.608% is not positive",
+      "STRESS: profit factor 0.228 below 1.15",
+      "fold 1: average OOS return -0.624% is not positive",
+      "fold 1: profit factor 0.614 below 1.15",
+      "fold 2: average OOS return -0.312% is not positive",
+      "fold 2: profit factor 0.735 below 1.15",
+      "fold 3: average OOS return -0.244% is not positive",
+      "fold 3: profit factor 0.655 below 1.15",
       "upstream qualification did not pass"
     ],
     "MEANREV_BB20_2_RSI30_42_EMA200": [
-      "BASE: average OOS return -0.200% is not positive",
-      "BASE: profit factor 0.640 below 1.15",
-      "MODERATE: average OOS return -0.320% is not positive",
-      "MODERATE: profit factor 0.435 below 1.15",
-      "STRESS: average OOS return -0.447% is not positive",
-      "STRESS: profit factor 0.251 below 1.15",
-      "fold 1: average OOS return -0.419% is not positive",
-      "fold 1: profit factor 0.520 below 1.15",
-      "fold 1: profitable markets 7.000 below 8",
-      "fold 2: average OOS return -0.305% is not positive",
-      "fold 2: profit factor 0.592 below 1.15",
-      "fold 2: profitable markets 7.000 below 8",
-      "fold 3: average OOS return -0.200% is not positive",
-      "fold 3: profit factor 0.640 below 1.15",
+      "BASE: average OOS return -0.227% is not positive",
+      "BASE: profit factor 0.569 below 1.15",
+      "MODERATE: average OOS return -0.333% is not positive",
+      "MODERATE: profit factor 0.381 below 1.15",
+      "STRESS: average OOS return -0.445% is not positive",
+      "STRESS: profit factor 0.216 below 1.15",
+      "fold 1: average OOS return -0.476% is not positive",
+      "fold 1: profit factor 0.449 below 1.15",
+      "fold 1: profitable markets 6.000 below 8",
+      "fold 2: average OOS return -0.355% is not positive",
+      "fold 2: profit factor 0.514 below 1.15",
+      "fold 2: profitable markets 6.000 below 8",
+      "fold 3: average OOS return -0.227% is not positive",
+      "fold 3: profit factor 0.569 below 1.15",
+      "fold 3: profitable markets 6.000 below 8",
       "upstream qualification did not pass"
     ],
     "MEANREV_BB20_18_RSI32_45_EMA200": [
-      "BASE: average OOS return -0.347% is not positive",
-      "BASE: profit factor 0.615 below 1.15",
-      "MODERATE: average OOS return -0.530% is not positive",
-      "MODERATE: profit factor 0.424 below 1.15",
-      "STRESS: average OOS return -0.722% is not positive",
-      "STRESS: profit factor 0.244 below 1.15",
-      "fold 1: average OOS return -0.538% is not positive",
-      "fold 1: profit factor 0.603 below 1.15",
-      "fold 2: average OOS return -0.440% is not positive",
-      "fold 2: profit factor 0.631 below 1.15",
-      "fold 3: average OOS return -0.347% is not positive",
-      "fold 3: profit factor 0.615 below 1.15",
+      "BASE: average OOS return -0.255% is not positive",
+      "BASE: profit factor 0.680 below 1.15",
+      "MODERATE: average OOS return -0.428% is not positive",
+      "MODERATE: profit factor 0.475 below 1.15",
+      "STRESS: average OOS return -0.610% is not positive",
+      "STRESS: profit factor 0.281 below 1.15",
+      "fold 1: average OOS return -0.565% is not positive",
+      "fold 1: profit factor 0.585 below 1.15",
+      "fold 2: average OOS return -0.486% is not positive",
+      "fold 2: profit factor 0.596 below 1.15",
+      "fold 3: average OOS return -0.255% is not positive",
+      "fold 3: profit factor 0.680 below 1.15",
       "upstream qualification did not pass"
     ],
     "MEANREV_BB30_2_RSI30_42_EMA200": [
-      "BASE: average OOS return -0.217% is not positive",
-      "BASE: profit factor 0.588 below 1.15",
-      "MODERATE: average OOS return -0.334% is not positive",
-      "MODERATE: profit factor 0.383 below 1.15",
-      "STRESS: average OOS return -0.462% is not positive",
-      "STRESS: profit factor 0.203 below 1.15",
-      "fold 1: average OOS return -0.238% is not positive",
-      "fold 1: profit factor 0.636 below 1.15",
-      "fold 2: average OOS return -0.192% is not positive",
-      "fold 2: profit factor 0.665 below 1.15",
-      "fold 3: average OOS return -0.217% is not positive",
-      "fold 3: profit factor 0.588 below 1.15",
+      "BASE: average OOS return -0.245% is not positive",
+      "BASE: profit factor 0.550 below 1.15",
+      "MODERATE: average OOS return -0.362% is not positive",
+      "MODERATE: profit factor 0.355 below 1.15",
+      "STRESS: average OOS return -0.489% is not positive",
+      "STRESS: profit factor 0.181 below 1.15",
+      "fold 1: average OOS return -0.278% is not positive",
+      "fold 1: profit factor 0.600 below 1.15",
+      "fold 2: average OOS return -0.213% is not positive",
+      "fold 2: profit factor 0.642 below 1.15",
+      "fold 3: average OOS return -0.245% is not positive",
+      "fold 3: profit factor 0.550 below 1.15",
       "upstream qualification did not pass"
     ],
     "MEANREV_BB20_2_RSI35_48_EMA200": [
-      "BASE: average OOS return -0.349% is not positive",
-      "BASE: profit factor 0.560 below 1.15",
-      "MODERATE: average OOS return -0.523% is not positive",
-      "MODERATE: profit factor 0.357 below 1.15",
-      "STRESS: average OOS return -0.698% is not positive",
-      "STRESS: profit factor 0.191 below 1.15",
-      "fold 1: average OOS return -0.841% is not positive",
-      "fold 1: profit factor 0.427 below 1.15",
-      "fold 1: profitable markets 6.000 below 8",
-      "fold 2: average OOS return -0.527% is not positive",
-      "fold 2: profit factor 0.535 below 1.15",
-      "fold 3: average OOS return -0.349% is not positive",
-      "fold 3: profit factor 0.560 below 1.15",
+      "BASE: average OOS return -0.296% is not positive",
+      "BASE: profit factor 0.583 below 1.15",
+      "MODERATE: average OOS return -0.461% is not positive",
+      "MODERATE: profit factor 0.371 below 1.15",
+      "STRESS: average OOS return -0.627% is not positive",
+      "STRESS: profit factor 0.202 below 1.15",
+      "fold 1: average OOS return -0.860% is not positive",
+      "fold 1: profit factor 0.406 below 1.15",
+      "fold 1: profitable markets 5.000 below 8",
+      "fold 2: average OOS return -0.539% is not positive",
+      "fold 2: profit factor 0.513 below 1.15",
+      "fold 2: profitable markets 6.000 below 8",
+      "fold 3: average OOS return -0.296% is not positive",
+      "fold 3: profit factor 0.583 below 1.15",
       "fold 3: profitable markets 7.000 below 8",
       "upstream qualification did not pass"
     ]
@@ -714,41 +714,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 858.0,
-          "profit_factor": 0.574,
-          "average_oos_return_pct": -3.912,
-          "profitable_markets": 4.0
+          "markets_tested": 30.0,
+          "oos_trades": 812.0,
+          "profit_factor": 0.557,
+          "average_oos_return_pct": -4.125,
+          "profitable_markets": 3.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 666.0,
-          "profit_factor": 0.635,
-          "average_oos_return_pct": -2.543,
-          "profitable_markets": 6.0
+          "markets_tested": 30.0,
+          "oos_trades": 633.0,
+          "profit_factor": 0.588,
+          "average_oos_return_pct": -2.956,
+          "profitable_markets": 5.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 472.0,
-          "profit_factor": 0.506,
-          "average_oos_return_pct": -2.585,
+          "markets_tested": 30.0,
+          "oos_trades": 443.0,
+          "profit_factor": 0.489,
+          "average_oos_return_pct": -2.688,
           "profitable_markets": 4.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.506,
-          "average_oos_return_pct": -2.585
+          "profit_factor": 0.489,
+          "average_oos_return_pct": -2.688
         },
         "MODERATE": {
-          "profit_factor": 0.356,
-          "average_oos_return_pct": -3.358
+          "profit_factor": 0.344,
+          "average_oos_return_pct": -3.444
         },
         "STRESS": {
-          "profit_factor": 0.206,
-          "average_oos_return_pct": -4.128
+          "profit_factor": 0.199,
+          "average_oos_return_pct": -4.197
         }
       },
       "upstream_qualification": false,
@@ -758,85 +758,85 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 644.0,
-          "profit_factor": 0.691,
-          "average_oos_return_pct": -2.067,
-          "profitable_markets": 9.0
+          "markets_tested": 30.0,
+          "oos_trades": 611.0,
+          "profit_factor": 0.67,
+          "average_oos_return_pct": -2.248,
+          "profitable_markets": 8.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 488.0,
-          "profit_factor": 0.794,
-          "average_oos_return_pct": -1.004,
-          "profitable_markets": 12.0
+          "markets_tested": 30.0,
+          "oos_trades": 468.0,
+          "profit_factor": 0.745,
+          "average_oos_return_pct": -1.296,
+          "profitable_markets": 11.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 324.0,
-          "profit_factor": 0.621,
-          "average_oos_return_pct": -1.32,
-          "profitable_markets": 7.0
+          "markets_tested": 30.0,
+          "oos_trades": 307.0,
+          "profit_factor": 0.593,
+          "average_oos_return_pct": -1.448,
+          "profitable_markets": 8.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.621,
-          "average_oos_return_pct": -1.32
+          "profit_factor": 0.593,
+          "average_oos_return_pct": -1.448
         },
         "MODERATE": {
-          "profit_factor": 0.464,
-          "average_oos_return_pct": -1.861
+          "profit_factor": 0.443,
+          "average_oos_return_pct": -1.977
         },
         "STRESS": {
-          "profit_factor": 0.299,
-          "average_oos_return_pct": -2.427
+          "profit_factor": 0.286,
+          "average_oos_return_pct": -2.53
         }
       },
       "upstream_qualification": false,
-      "rejection_count": 14
+      "rejection_count": 13
     },
     "MOMENTUM_EMA_12_36_BREAK_20": {
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 533.0,
-          "profit_factor": 0.661,
-          "average_oos_return_pct": -1.919,
+          "markets_tested": 30.0,
+          "oos_trades": 494.0,
+          "profit_factor": 0.646,
+          "average_oos_return_pct": -1.994,
           "profitable_markets": 6.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 425.0,
-          "profit_factor": 0.727,
-          "average_oos_return_pct": -1.202,
-          "profitable_markets": 7.0
+          "markets_tested": 30.0,
+          "oos_trades": 396.0,
+          "profit_factor": 0.679,
+          "average_oos_return_pct": -1.435,
+          "profitable_markets": 6.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 296.0,
-          "profit_factor": 0.499,
-          "average_oos_return_pct": -1.702,
-          "profitable_markets": 3.0
+          "markets_tested": 30.0,
+          "oos_trades": 274.0,
+          "profit_factor": 0.488,
+          "average_oos_return_pct": -1.728,
+          "profitable_markets": 2.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.499,
-          "average_oos_return_pct": -1.702
+          "profit_factor": 0.488,
+          "average_oos_return_pct": -1.728
         },
         "MODERATE": {
-          "profit_factor": 0.374,
-          "average_oos_return_pct": -2.123
+          "profit_factor": 0.365,
+          "average_oos_return_pct": -2.137
         },
         "STRESS": {
-          "profit_factor": 0.241,
-          "average_oos_return_pct": -2.564
+          "profit_factor": 0.236,
+          "average_oos_return_pct": -2.566
         }
       },
       "upstream_qualification": false,
@@ -846,41 +846,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 482.0,
-          "profit_factor": 0.752,
-          "average_oos_return_pct": -1.261,
-          "profitable_markets": 12.0
+          "markets_tested": 30.0,
+          "oos_trades": 433.0,
+          "profit_factor": 0.815,
+          "average_oos_return_pct": -0.875,
+          "profitable_markets": 13.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 396.0,
-          "profit_factor": 0.811,
-          "average_oos_return_pct": -0.772,
+          "markets_tested": 30.0,
+          "oos_trades": 354.0,
+          "profit_factor": 0.844,
+          "average_oos_return_pct": -0.599,
           "profitable_markets": 12.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 261.0,
-          "profit_factor": 0.629,
-          "average_oos_return_pct": -1.067,
+          "markets_tested": 30.0,
+          "oos_trades": 233.0,
+          "profit_factor": 0.655,
+          "average_oos_return_pct": -0.932,
           "profitable_markets": 6.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.629,
-          "average_oos_return_pct": -1.067
+          "profit_factor": 0.655,
+          "average_oos_return_pct": -0.932
         },
         "MODERATE": {
-          "profit_factor": 0.494,
-          "average_oos_return_pct": -1.456
+          "profit_factor": 0.513,
+          "average_oos_return_pct": -1.314
         },
         "STRESS": {
-          "profit_factor": 0.346,
-          "average_oos_return_pct": -1.881
+          "profit_factor": 0.36,
+          "average_oos_return_pct": -1.732
         }
       },
       "upstream_qualification": false,
@@ -890,41 +890,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 405.0,
-          "profit_factor": 0.68,
-          "average_oos_return_pct": -1.358,
+          "markets_tested": 30.0,
+          "oos_trades": 366.0,
+          "profit_factor": 0.675,
+          "average_oos_return_pct": -1.334,
           "profitable_markets": 10.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 326.0,
-          "profit_factor": 0.733,
-          "average_oos_return_pct": -0.894,
-          "profitable_markets": 11.0
+          "markets_tested": 30.0,
+          "oos_trades": 297.0,
+          "profit_factor": 0.686,
+          "average_oos_return_pct": -1.044,
+          "profitable_markets": 10.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 223.0,
-          "profit_factor": 0.511,
-          "average_oos_return_pct": -1.233,
+          "markets_tested": 30.0,
+          "oos_trades": 199.0,
+          "profit_factor": 0.512,
+          "average_oos_return_pct": -1.171,
           "profitable_markets": 3.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.511,
-          "average_oos_return_pct": -1.233
+          "profit_factor": 0.512,
+          "average_oos_return_pct": -1.171
         },
         "MODERATE": {
-          "profit_factor": 0.381,
-          "average_oos_return_pct": -1.56
+          "profit_factor": 0.382,
+          "average_oos_return_pct": -1.483
         },
         "STRESS": {
-          "profit_factor": 0.244,
-          "average_oos_return_pct": -1.903
+          "profit_factor": 0.246,
+          "average_oos_return_pct": -1.811
         }
       },
       "upstream_qualification": false,
@@ -934,85 +934,85 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 406.0,
-          "profit_factor": 0.739,
-          "average_oos_return_pct": -1.117,
+          "markets_tested": 30.0,
+          "oos_trades": 366.0,
+          "profit_factor": 0.803,
+          "average_oos_return_pct": -0.788,
           "profitable_markets": 10.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 328.0,
-          "profit_factor": 0.835,
-          "average_oos_return_pct": -0.551,
+          "markets_tested": 30.0,
+          "oos_trades": 296.0,
+          "profit_factor": 0.86,
+          "average_oos_return_pct": -0.443,
           "profitable_markets": 12.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 227.0,
-          "profit_factor": 0.572,
-          "average_oos_return_pct": -1.09,
-          "profitable_markets": 8.0
+          "markets_tested": 30.0,
+          "oos_trades": 202.0,
+          "profit_factor": 0.611,
+          "average_oos_return_pct": -0.921,
+          "profitable_markets": 7.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.572,
-          "average_oos_return_pct": -1.09
+          "profit_factor": 0.611,
+          "average_oos_return_pct": -0.921
         },
         "MODERATE": {
-          "profit_factor": 0.448,
-          "average_oos_return_pct": -1.408
+          "profit_factor": 0.478,
+          "average_oos_return_pct": -1.239
         },
         "STRESS": {
-          "profit_factor": 0.313,
-          "average_oos_return_pct": -1.755
+          "profit_factor": 0.334,
+          "average_oos_return_pct": -1.586
         }
       },
       "upstream_qualification": false,
-      "rejection_count": 13
+      "rejection_count": 14
     },
     "MOMENTUM_EMA_20_50_BREAK_30_ADX25": {
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 315.0,
-          "profit_factor": 0.65,
-          "average_oos_return_pct": -1.225,
+          "markets_tested": 30.0,
+          "oos_trades": 293.0,
+          "profit_factor": 0.689,
+          "average_oos_return_pct": -1.058,
           "profitable_markets": 9.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 260.0,
-          "profit_factor": 0.745,
-          "average_oos_return_pct": -0.71,
-          "profitable_markets": 14.0
+          "markets_tested": 30.0,
+          "oos_trades": 241.0,
+          "profit_factor": 0.749,
+          "average_oos_return_pct": -0.688,
+          "profitable_markets": 13.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 169.0,
-          "profit_factor": 0.608,
-          "average_oos_return_pct": -0.753,
-          "profitable_markets": 10.0
+          "markets_tested": 30.0,
+          "oos_trades": 157.0,
+          "profit_factor": 0.618,
+          "average_oos_return_pct": -0.719,
+          "profitable_markets": 9.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.608,
-          "average_oos_return_pct": -0.753
+          "profit_factor": 0.618,
+          "average_oos_return_pct": -0.719
         },
         "MODERATE": {
-          "profit_factor": 0.478,
-          "average_oos_return_pct": -0.998
+          "profit_factor": 0.486,
+          "average_oos_return_pct": -0.966
         },
         "STRESS": {
-          "profit_factor": 0.336,
-          "average_oos_return_pct": -1.266
+          "profit_factor": 0.341,
+          "average_oos_return_pct": -1.236
         }
       },
       "upstream_qualification": false,
@@ -1022,41 +1022,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 350.0,
-          "profit_factor": 0.628,
-          "average_oos_return_pct": -1.032,
+          "markets_tested": 30.0,
+          "oos_trades": 327.0,
+          "profit_factor": 0.618,
+          "average_oos_return_pct": -1.055,
           "profitable_markets": 9.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 287.0,
-          "profit_factor": 0.718,
-          "average_oos_return_pct": -0.609,
-          "profitable_markets": 12.0
+          "markets_tested": 30.0,
+          "oos_trades": 265.0,
+          "profit_factor": 0.682,
+          "average_oos_return_pct": -0.681,
+          "profitable_markets": 10.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 187.0,
-          "profit_factor": 0.524,
-          "average_oos_return_pct": -0.719,
-          "profitable_markets": 7.0
+          "markets_tested": 30.0,
+          "oos_trades": 174.0,
+          "profit_factor": 0.514,
+          "average_oos_return_pct": -0.712,
+          "profitable_markets": 6.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.524,
-          "average_oos_return_pct": -0.719
+          "profit_factor": 0.514,
+          "average_oos_return_pct": -0.712
         },
         "MODERATE": {
-          "profit_factor": 0.366,
-          "average_oos_return_pct": -1.006
+          "profit_factor": 0.356,
+          "average_oos_return_pct": -0.997
         },
         "STRESS": {
-          "profit_factor": 0.226,
-          "average_oos_return_pct": -1.319
+          "profit_factor": 0.219,
+          "average_oos_return_pct": -1.308
         }
       },
       "upstream_qualification": false,
@@ -1066,41 +1066,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 782.0,
-          "profit_factor": 0.587,
-          "average_oos_return_pct": -3.447,
+          "markets_tested": 30.0,
+          "oos_trades": 725.0,
+          "profit_factor": 0.59,
+          "average_oos_return_pct": -3.372,
           "profitable_markets": 4.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 613.0,
-          "profit_factor": 0.66,
-          "average_oos_return_pct": -2.16,
+          "markets_tested": 30.0,
+          "oos_trades": 565.0,
+          "profit_factor": 0.64,
+          "average_oos_return_pct": -2.26,
           "profitable_markets": 6.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 424.0,
-          "profit_factor": 0.536,
-          "average_oos_return_pct": -2.155,
-          "profitable_markets": 6.0
+          "markets_tested": 30.0,
+          "oos_trades": 389.0,
+          "profit_factor": 0.537,
+          "average_oos_return_pct": -2.088,
+          "profitable_markets": 7.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.536,
-          "average_oos_return_pct": -2.155
+          "profit_factor": 0.537,
+          "average_oos_return_pct": -2.088
         },
         "MODERATE": {
-          "profit_factor": 0.377,
-          "average_oos_return_pct": -2.882
+          "profit_factor": 0.378,
+          "average_oos_return_pct": -2.803
         },
         "STRESS": {
-          "profit_factor": 0.218,
-          "average_oos_return_pct": -3.606
+          "profit_factor": 0.219,
+          "average_oos_return_pct": -3.516
         }
       },
       "upstream_qualification": false,
@@ -1110,41 +1110,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 453.0,
-          "profit_factor": 0.668,
-          "average_oos_return_pct": -1.594,
-          "profitable_markets": 7.0
+          "markets_tested": 30.0,
+          "oos_trades": 431.0,
+          "profit_factor": 0.64,
+          "average_oos_return_pct": -1.77,
+          "profitable_markets": 6.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 346.0,
-          "profit_factor": 0.826,
-          "average_oos_return_pct": -0.597,
-          "profitable_markets": 12.0
+          "markets_tested": 30.0,
+          "oos_trades": 329.0,
+          "profit_factor": 0.796,
+          "average_oos_return_pct": -0.72,
+          "profitable_markets": 11.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 228.0,
-          "profit_factor": 0.682,
-          "average_oos_return_pct": -0.761,
-          "profitable_markets": 10.0
+          "markets_tested": 30.0,
+          "oos_trades": 214.0,
+          "profit_factor": 0.657,
+          "average_oos_return_pct": -0.83,
+          "profitable_markets": 9.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.682,
-          "average_oos_return_pct": -0.761
+          "profit_factor": 0.657,
+          "average_oos_return_pct": -0.83
         },
         "MODERATE": {
-          "profit_factor": 0.51,
-          "average_oos_return_pct": -1.17
+          "profit_factor": 0.492,
+          "average_oos_return_pct": -1.229
         },
         "STRESS": {
-          "profit_factor": 0.329,
-          "average_oos_return_pct": -1.599
+          "profit_factor": 0.318,
+          "average_oos_return_pct": -1.647
         }
       },
       "upstream_qualification": false,
@@ -1154,41 +1154,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 509.0,
+          "markets_tested": 30.0,
+          "oos_trades": 460.0,
           "profit_factor": 0.622,
-          "average_oos_return_pct": -2.085,
+          "average_oos_return_pct": -2.013,
           "profitable_markets": 7.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 410.0,
-          "profit_factor": 0.679,
-          "average_oos_return_pct": -1.398,
-          "profitable_markets": 10.0
+          "markets_tested": 30.0,
+          "oos_trades": 369.0,
+          "profit_factor": 0.656,
+          "average_oos_return_pct": -1.453,
+          "profitable_markets": 9.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 270.0,
-          "profit_factor": 0.504,
-          "average_oos_return_pct": -1.546,
-          "profitable_markets": 6.0
+          "markets_tested": 30.0,
+          "oos_trades": 244.0,
+          "profit_factor": 0.491,
+          "average_oos_return_pct": -1.539,
+          "profitable_markets": 5.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.504,
-          "average_oos_return_pct": -1.546
+          "profit_factor": 0.491,
+          "average_oos_return_pct": -1.539
         },
         "MODERATE": {
-          "profit_factor": 0.377,
-          "average_oos_return_pct": -1.931
+          "profit_factor": 0.367,
+          "average_oos_return_pct": -1.903
         },
         "STRESS": {
-          "profit_factor": 0.244,
-          "average_oos_return_pct": -2.335
+          "profit_factor": 0.237,
+          "average_oos_return_pct": -2.286
         }
       },
       "upstream_qualification": false,
@@ -1198,41 +1198,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 464.0,
-          "profit_factor": 0.613,
-          "average_oos_return_pct": -1.895,
+          "markets_tested": 30.0,
+          "oos_trades": 425.0,
+          "profit_factor": 0.603,
+          "average_oos_return_pct": -1.904,
           "profitable_markets": 7.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 368.0,
-          "profit_factor": 0.674,
-          "average_oos_return_pct": -1.232,
-          "profitable_markets": 9.0
+          "markets_tested": 30.0,
+          "oos_trades": 336.0,
+          "profit_factor": 0.656,
+          "average_oos_return_pct": -1.275,
+          "profitable_markets": 8.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 254.0,
-          "profit_factor": 0.489,
-          "average_oos_return_pct": -1.465,
-          "profitable_markets": 2.0
+          "markets_tested": 30.0,
+          "oos_trades": 231.0,
+          "profit_factor": 0.501,
+          "average_oos_return_pct": -1.374,
+          "profitable_markets": 1.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.489,
-          "average_oos_return_pct": -1.465
+          "profit_factor": 0.501,
+          "average_oos_return_pct": -1.374
         },
         "MODERATE": {
-          "profit_factor": 0.36,
-          "average_oos_return_pct": -1.827
+          "profit_factor": 0.37,
+          "average_oos_return_pct": -1.732
         },
         "STRESS": {
-          "profit_factor": 0.225,
-          "average_oos_return_pct": -2.206
+          "profit_factor": 0.231,
+          "average_oos_return_pct": -2.108
         }
       },
       "upstream_qualification": false,
@@ -1242,41 +1242,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 248.0,
-          "profit_factor": 0.658,
-          "average_oos_return_pct": -0.931,
+          "markets_tested": 30.0,
+          "oos_trades": 232.0,
+          "profit_factor": 0.711,
+          "average_oos_return_pct": -0.769,
           "profitable_markets": 9.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 202.0,
-          "profit_factor": 0.742,
-          "average_oos_return_pct": -0.554,
+          "markets_tested": 30.0,
+          "oos_trades": 186.0,
+          "profit_factor": 0.782,
+          "average_oos_return_pct": -0.454,
           "profitable_markets": 12.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 123.0,
-          "profit_factor": 0.634,
-          "average_oos_return_pct": -0.499,
-          "profitable_markets": 10.0
+          "markets_tested": 30.0,
+          "oos_trades": 111.0,
+          "profit_factor": 0.646,
+          "average_oos_return_pct": -0.461,
+          "profitable_markets": 9.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.634,
-          "average_oos_return_pct": -0.499
+          "profit_factor": 0.646,
+          "average_oos_return_pct": -0.461
         },
         "MODERATE": {
-          "profit_factor": 0.497,
-          "average_oos_return_pct": -0.684
+          "profit_factor": 0.507,
+          "average_oos_return_pct": -0.642
         },
         "STRESS": {
-          "profit_factor": 0.349,
-          "average_oos_return_pct": -0.887
+          "profit_factor": 0.355,
+          "average_oos_return_pct": -0.84
         }
       },
       "upstream_qualification": false,
@@ -1286,41 +1286,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 311.0,
-          "profit_factor": 0.631,
-          "average_oos_return_pct": -1.284,
+          "markets_tested": 30.0,
+          "oos_trades": 289.0,
+          "profit_factor": 0.669,
+          "average_oos_return_pct": -1.121,
           "profitable_markets": 8.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 256.0,
-          "profit_factor": 0.722,
-          "average_oos_return_pct": -0.77,
-          "profitable_markets": 13.0
+          "markets_tested": 30.0,
+          "oos_trades": 237.0,
+          "profit_factor": 0.725,
+          "average_oos_return_pct": -0.751,
+          "profitable_markets": 12.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 166.0,
-          "profit_factor": 0.568,
-          "average_oos_return_pct": -0.827,
-          "profitable_markets": 9.0
+          "markets_tested": 30.0,
+          "oos_trades": 154.0,
+          "profit_factor": 0.575,
+          "average_oos_return_pct": -0.799,
+          "profitable_markets": 8.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.568,
-          "average_oos_return_pct": -0.827
+          "profit_factor": 0.575,
+          "average_oos_return_pct": -0.799
         },
         "MODERATE": {
-          "profit_factor": 0.447,
-          "average_oos_return_pct": -1.057
+          "profit_factor": 0.452,
+          "average_oos_return_pct": -1.029
         },
         "STRESS": {
-          "profit_factor": 0.315,
-          "average_oos_return_pct": -1.308
+          "profit_factor": 0.317,
+          "average_oos_return_pct": -1.28
         }
       },
       "upstream_qualification": false,
@@ -1330,41 +1330,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 144.0,
-          "profit_factor": 0.677,
-          "average_oos_return_pct": -0.543,
+          "markets_tested": 30.0,
+          "oos_trades": 139.0,
+          "profit_factor": 0.71,
+          "average_oos_return_pct": -0.496,
           "profitable_markets": 9.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 115.0,
-          "profit_factor": 0.799,
-          "average_oos_return_pct": -0.259,
+          "markets_tested": 30.0,
+          "oos_trades": 106.0,
+          "profit_factor": 0.821,
+          "average_oos_return_pct": -0.225,
           "profitable_markets": 9.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 69.0,
-          "profit_factor": 0.603,
-          "average_oos_return_pct": -0.329,
-          "profitable_markets": 9.0
+          "markets_tested": 30.0,
+          "oos_trades": 62.0,
+          "profit_factor": 0.582,
+          "average_oos_return_pct": -0.334,
+          "profitable_markets": 8.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.603,
-          "average_oos_return_pct": -0.329
+          "profit_factor": 0.582,
+          "average_oos_return_pct": -0.334
         },
         "MODERATE": {
-          "profit_factor": 0.469,
-          "average_oos_return_pct": -0.439
+          "profit_factor": 0.453,
+          "average_oos_return_pct": -0.436
         },
         "STRESS": {
-          "profit_factor": 0.328,
-          "average_oos_return_pct": -0.555
+          "profit_factor": 0.317,
+          "average_oos_return_pct": -0.545
         }
       },
       "upstream_qualification": false,
@@ -1374,41 +1374,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 265.0,
-          "profit_factor": 0.788,
-          "average_oos_return_pct": -0.598,
-          "profitable_markets": 12.0
+          "markets_tested": 30.0,
+          "oos_trades": 252.0,
+          "profit_factor": 0.79,
+          "average_oos_return_pct": -0.601,
+          "profitable_markets": 11.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 201.0,
-          "profit_factor": 0.902,
-          "average_oos_return_pct": -0.2,
+          "markets_tested": 30.0,
+          "oos_trades": 188.0,
+          "profit_factor": 0.934,
+          "average_oos_return_pct": -0.133,
           "profitable_markets": 15.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 124.0,
-          "profit_factor": 0.851,
-          "average_oos_return_pct": -0.191,
-          "profitable_markets": 15.0
+          "markets_tested": 30.0,
+          "oos_trades": 110.0,
+          "profit_factor": 0.913,
+          "average_oos_return_pct": -0.103,
+          "profitable_markets": 16.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.851,
-          "average_oos_return_pct": -0.191
+          "profit_factor": 0.913,
+          "average_oos_return_pct": -0.103
         },
         "MODERATE": {
-          "profit_factor": 0.622,
-          "average_oos_return_pct": -0.483
+          "profit_factor": 0.667,
+          "average_oos_return_pct": -0.393
         },
         "STRESS": {
-          "profit_factor": 0.392,
-          "average_oos_return_pct": -0.775
+          "profit_factor": 0.421,
+          "average_oos_return_pct": -0.683
         }
       },
       "upstream_qualification": false,
@@ -1418,41 +1418,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 148.0,
-          "profit_factor": 0.686,
-          "average_oos_return_pct": -0.516,
+          "markets_tested": 30.0,
+          "oos_trades": 140.0,
+          "profit_factor": 0.744,
+          "average_oos_return_pct": -0.415,
           "profitable_markets": 10.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 117.0,
-          "profit_factor": 0.798,
-          "average_oos_return_pct": -0.252,
+          "markets_tested": 30.0,
+          "oos_trades": 107.0,
+          "profit_factor": 0.877,
+          "average_oos_return_pct": -0.146,
           "profitable_markets": 11.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 70.0,
-          "profit_factor": 0.656,
-          "average_oos_return_pct": -0.268,
-          "profitable_markets": 11.0
+          "markets_tested": 30.0,
+          "oos_trades": 60.0,
+          "profit_factor": 0.703,
+          "average_oos_return_pct": -0.207,
+          "profitable_markets": 10.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.656,
-          "average_oos_return_pct": -0.268
+          "profit_factor": 0.703,
+          "average_oos_return_pct": -0.207
         },
         "MODERATE": {
-          "profit_factor": 0.5,
-          "average_oos_return_pct": -0.389
+          "profit_factor": 0.536,
+          "average_oos_return_pct": -0.324
         },
         "STRESS": {
-          "profit_factor": 0.337,
-          "average_oos_return_pct": -0.517
+          "profit_factor": 0.36,
+          "average_oos_return_pct": -0.447
         }
       },
       "upstream_qualification": false,
@@ -1462,41 +1462,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 144.0,
-          "profit_factor": 0.677,
-          "average_oos_return_pct": -0.543,
+          "markets_tested": 30.0,
+          "oos_trades": 139.0,
+          "profit_factor": 0.71,
+          "average_oos_return_pct": -0.496,
           "profitable_markets": 9.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 115.0,
-          "profit_factor": 0.799,
-          "average_oos_return_pct": -0.259,
+          "markets_tested": 30.0,
+          "oos_trades": 106.0,
+          "profit_factor": 0.821,
+          "average_oos_return_pct": -0.225,
           "profitable_markets": 9.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 69.0,
-          "profit_factor": 0.603,
-          "average_oos_return_pct": -0.329,
-          "profitable_markets": 9.0
+          "markets_tested": 30.0,
+          "oos_trades": 62.0,
+          "profit_factor": 0.582,
+          "average_oos_return_pct": -0.334,
+          "profitable_markets": 8.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.603,
-          "average_oos_return_pct": -0.329
+          "profit_factor": 0.582,
+          "average_oos_return_pct": -0.334
         },
         "MODERATE": {
-          "profit_factor": 0.469,
-          "average_oos_return_pct": -0.439
+          "profit_factor": 0.453,
+          "average_oos_return_pct": -0.436
         },
         "STRESS": {
-          "profit_factor": 0.328,
-          "average_oos_return_pct": -0.555
+          "profit_factor": 0.317,
+          "average_oos_return_pct": -0.545
         }
       },
       "upstream_qualification": false,
@@ -1506,41 +1506,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 200.0,
-          "profit_factor": 0.754,
-          "average_oos_return_pct": -0.557,
-          "profitable_markets": 10.0
+          "markets_tested": 30.0,
+          "oos_trades": 189.0,
+          "profit_factor": 0.816,
+          "average_oos_return_pct": -0.41,
+          "profitable_markets": 9.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 157.0,
-          "profit_factor": 0.904,
-          "average_oos_return_pct": -0.162,
-          "profitable_markets": 11.0
+          "markets_tested": 30.0,
+          "oos_trades": 145.0,
+          "profit_factor": 0.957,
+          "average_oos_return_pct": -0.071,
+          "profitable_markets": 10.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 97.0,
-          "profit_factor": 0.778,
-          "average_oos_return_pct": -0.241,
-          "profitable_markets": 12.0
+          "markets_tested": 30.0,
+          "oos_trades": 86.0,
+          "profit_factor": 0.829,
+          "average_oos_return_pct": -0.172,
+          "profitable_markets": 11.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.778,
-          "average_oos_return_pct": -0.241
+          "profit_factor": 0.829,
+          "average_oos_return_pct": -0.172
         },
         "MODERATE": {
-          "profit_factor": 0.604,
-          "average_oos_return_pct": -0.429
+          "profit_factor": 0.645,
+          "average_oos_return_pct": -0.358
         },
         "STRESS": {
-          "profit_factor": 0.422,
-          "average_oos_return_pct": -0.626
+          "profit_factor": 0.449,
+          "average_oos_return_pct": -0.553
         }
       },
       "upstream_qualification": false,
@@ -1550,85 +1550,85 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 151.0,
-          "profit_factor": 0.611,
-          "average_oos_return_pct": -0.7,
+          "markets_tested": 30.0,
+          "oos_trades": 146.0,
+          "profit_factor": 0.64,
+          "average_oos_return_pct": -0.661,
           "profitable_markets": 8.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 121.0,
-          "profit_factor": 0.717,
-          "average_oos_return_pct": -0.395,
+          "markets_tested": 30.0,
+          "oos_trades": 112.0,
+          "profit_factor": 0.731,
+          "average_oos_return_pct": -0.368,
           "profitable_markets": 9.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 73.0,
-          "profit_factor": 0.56,
-          "average_oos_return_pct": -0.392,
-          "profitable_markets": 8.0
+          "markets_tested": 30.0,
+          "oos_trades": 66.0,
+          "profit_factor": 0.536,
+          "average_oos_return_pct": -0.401,
+          "profitable_markets": 7.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.56,
-          "average_oos_return_pct": -0.392
+          "profit_factor": 0.536,
+          "average_oos_return_pct": -0.401
         },
         "MODERATE": {
-          "profit_factor": 0.418,
-          "average_oos_return_pct": -0.517
+          "profit_factor": 0.401,
+          "average_oos_return_pct": -0.518
         },
         "STRESS": {
-          "profit_factor": 0.277,
-          "average_oos_return_pct": -0.642
+          "profit_factor": 0.265,
+          "average_oos_return_pct": -0.635
         }
       },
       "upstream_qualification": false,
-      "rejection_count": 13
+      "rejection_count": 14
     },
     "DONCHIAN_ADX30_EMA200_DI_PLUS_RSI55": {
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 142.0,
-          "profit_factor": 0.679,
-          "average_oos_return_pct": -0.53,
+          "markets_tested": 30.0,
+          "oos_trades": 137.0,
+          "profit_factor": 0.713,
+          "average_oos_return_pct": -0.482,
           "profitable_markets": 9.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 113.0,
-          "profit_factor": 0.819,
-          "average_oos_return_pct": -0.228,
+          "markets_tested": 30.0,
+          "oos_trades": 104.0,
+          "profit_factor": 0.843,
+          "average_oos_return_pct": -0.192,
           "profitable_markets": 9.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 68.0,
-          "profit_factor": 0.614,
-          "average_oos_return_pct": -0.313,
-          "profitable_markets": 9.0
+          "markets_tested": 30.0,
+          "oos_trades": 61.0,
+          "profit_factor": 0.594,
+          "average_oos_return_pct": -0.317,
+          "profitable_markets": 8.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.614,
-          "average_oos_return_pct": -0.313
+          "profit_factor": 0.594,
+          "average_oos_return_pct": -0.317
         },
         "MODERATE": {
-          "profit_factor": 0.478,
-          "average_oos_return_pct": -0.423
+          "profit_factor": 0.463,
+          "average_oos_return_pct": -0.42
         },
         "STRESS": {
-          "profit_factor": 0.335,
-          "average_oos_return_pct": -0.539
+          "profit_factor": 0.324,
+          "average_oos_return_pct": -0.528
         }
       },
       "upstream_qualification": false,
@@ -1638,41 +1638,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 173.0,
-          "profit_factor": 0.777,
-          "average_oos_return_pct": -0.387,
-          "profitable_markets": 13.0
+          "markets_tested": 30.0,
+          "oos_trades": 164.0,
+          "profit_factor": 0.833,
+          "average_oos_return_pct": -0.287,
+          "profitable_markets": 12.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 134.0,
-          "profit_factor": 0.854,
-          "average_oos_return_pct": -0.189,
+          "markets_tested": 30.0,
+          "oos_trades": 124.0,
+          "profit_factor": 0.917,
+          "average_oos_return_pct": -0.104,
           "profitable_markets": 14.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 80.0,
-          "profit_factor": 0.726,
-          "average_oos_return_pct": -0.228,
-          "profitable_markets": 12.0
+          "markets_tested": 30.0,
+          "oos_trades": 71.0,
+          "profit_factor": 0.785,
+          "average_oos_return_pct": -0.166,
+          "profitable_markets": 11.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.726,
-          "average_oos_return_pct": -0.228
+          "profit_factor": 0.785,
+          "average_oos_return_pct": -0.166
         },
         "MODERATE": {
-          "profit_factor": 0.609,
-          "average_oos_return_pct": -0.325
+          "profit_factor": 0.658,
+          "average_oos_return_pct": -0.263
         },
         "STRESS": {
-          "profit_factor": 0.473,
-          "average_oos_return_pct": -0.439
+          "profit_factor": 0.511,
+          "average_oos_return_pct": -0.377
         }
       },
       "upstream_qualification": false,
@@ -1682,85 +1682,85 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 183.0,
-          "profit_factor": 1.12,
-          "average_oos_return_pct": 0.214,
-          "profitable_markets": 16.0
-        },
-        {
-          "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 146.0,
-          "profit_factor": 1.338,
-          "average_oos_return_pct": 0.45,
+          "markets_tested": 30.0,
+          "oos_trades": 174.0,
+          "profit_factor": 1.161,
+          "average_oos_return_pct": 0.288,
           "profitable_markets": 17.0
         },
         {
-          "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 86.0,
-          "profit_factor": 1.075,
-          "average_oos_return_pct": 0.064,
+          "fold": 2,
+          "markets_tested": 30.0,
+          "oos_trades": 136.0,
+          "profit_factor": 1.347,
+          "average_oos_return_pct": 0.458,
           "profitable_markets": 16.0
+        },
+        {
+          "fold": 3,
+          "markets_tested": 30.0,
+          "oos_trades": 79.0,
+          "profit_factor": 1.11,
+          "average_oos_return_pct": 0.091,
+          "profitable_markets": 17.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 1.075,
-          "average_oos_return_pct": 0.064
+          "profit_factor": 1.11,
+          "average_oos_return_pct": 0.091
         },
         "MODERATE": {
-          "profit_factor": 0.931,
-          "average_oos_return_pct": -0.059
+          "profit_factor": 0.961,
+          "average_oos_return_pct": -0.032
         },
         "STRESS": {
-          "profit_factor": 0.758,
-          "average_oos_return_pct": -0.206
+          "profit_factor": 0.782,
+          "average_oos_return_pct": -0.179
         }
       },
       "upstream_qualification": false,
-      "rejection_count": 8
+      "rejection_count": 7
     },
     "MOMENTUM_DI_ATR20_EMA20_EXIT": {
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 186.0,
-          "profit_factor": 0.677,
-          "average_oos_return_pct": -0.512,
-          "profitable_markets": 14.0
+          "markets_tested": 30.0,
+          "oos_trades": 175.0,
+          "profit_factor": 0.73,
+          "average_oos_return_pct": -0.429,
+          "profitable_markets": 13.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 145.0,
-          "profit_factor": 0.831,
-          "average_oos_return_pct": -0.196,
-          "profitable_markets": 14.0
+          "markets_tested": 30.0,
+          "oos_trades": 134.0,
+          "profit_factor": 0.842,
+          "average_oos_return_pct": -0.183,
+          "profitable_markets": 13.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 88.0,
-          "profit_factor": 0.609,
-          "average_oos_return_pct": -0.289,
+          "markets_tested": 30.0,
+          "oos_trades": 78.0,
+          "profit_factor": 0.597,
+          "average_oos_return_pct": -0.287,
           "profitable_markets": 9.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.609,
-          "average_oos_return_pct": -0.289
+          "profit_factor": 0.597,
+          "average_oos_return_pct": -0.287
         },
         "MODERATE": {
-          "profit_factor": 0.496,
-          "average_oos_return_pct": -0.387
+          "profit_factor": 0.485,
+          "average_oos_return_pct": -0.379
         },
         "STRESS": {
-          "profit_factor": 0.377,
-          "average_oos_return_pct": -0.503
+          "profit_factor": 0.366,
+          "average_oos_return_pct": -0.488
         }
       },
       "upstream_qualification": false,
@@ -1770,51 +1770,51 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 255.0,
-          "profit_factor": 0.559,
-          "average_oos_return_pct": -0.77,
-          "profitable_markets": 7.0
+          "markets_tested": 30.0,
+          "oos_trades": 241.0,
+          "profit_factor": 0.58,
+          "average_oos_return_pct": -0.722,
+          "profitable_markets": 8.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 206.0,
-          "profit_factor": 0.661,
-          "average_oos_return_pct": -0.44,
-          "profitable_markets": 12.0
+          "markets_tested": 30.0,
+          "oos_trades": 191.0,
+          "profit_factor": 0.666,
+          "average_oos_return_pct": -0.424,
+          "profitable_markets": 11.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 122.0,
-          "profit_factor": 0.546,
-          "average_oos_return_pct": -0.357,
+          "markets_tested": 30.0,
+          "oos_trades": 111.0,
+          "profit_factor": 0.544,
+          "average_oos_return_pct": -0.344,
           "profitable_markets": 8.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.546,
-          "average_oos_return_pct": -0.357
+          "profit_factor": 0.544,
+          "average_oos_return_pct": -0.344
         },
         "MODERATE": {
-          "profit_factor": 0.384,
-          "average_oos_return_pct": -0.497
+          "profit_factor": 0.382,
+          "average_oos_return_pct": -0.481
         },
         "STRESS": {
-          "profit_factor": 0.202,
-          "average_oos_return_pct": -0.662
+          "profit_factor": 0.2,
+          "average_oos_return_pct": -0.642
         }
       },
       "upstream_qualification": false,
-      "rejection_count": 14
+      "rejection_count": 13
     },
     "DONCHIAN_DI_CLOSE70_MAXEXT15": {
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -1822,7 +1822,7 @@
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -1830,7 +1830,7 @@
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -1858,7 +1858,7 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -1866,7 +1866,7 @@
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -1874,7 +1874,7 @@
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -1902,41 +1902,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 94.0,
-          "profit_factor": 0.754,
-          "average_oos_return_pct": -0.259,
+          "markets_tested": 30.0,
+          "oos_trades": 88.0,
+          "profit_factor": 0.83,
+          "average_oos_return_pct": -0.173,
           "profitable_markets": 9.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 67.0,
-          "profit_factor": 1.063,
-          "average_oos_return_pct": 0.043,
+          "markets_tested": 30.0,
+          "oos_trades": 61.0,
+          "profit_factor": 1.154,
+          "average_oos_return_pct": 0.099,
           "profitable_markets": 8.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 33.0,
-          "profit_factor": 0.675,
-          "average_oos_return_pct": -0.122,
-          "profitable_markets": 7.0
+          "markets_tested": 30.0,
+          "oos_trades": 29.0,
+          "profit_factor": 0.683,
+          "average_oos_return_pct": -0.111,
+          "profitable_markets": 6.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.675,
-          "average_oos_return_pct": -0.122
+          "profit_factor": 0.683,
+          "average_oos_return_pct": -0.111
         },
         "MODERATE": {
-          "profit_factor": 0.52,
-          "average_oos_return_pct": -0.18
+          "profit_factor": 0.526,
+          "average_oos_return_pct": -0.166
         },
         "STRESS": {
-          "profit_factor": 0.36,
-          "average_oos_return_pct": -0.241
+          "profit_factor": 0.361,
+          "average_oos_return_pct": -0.224
         }
       },
       "upstream_qualification": false,
@@ -1946,41 +1946,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 171.0,
-          "profit_factor": 0.731,
-          "average_oos_return_pct": -0.526,
+          "markets_tested": 30.0,
+          "oos_trades": 164.0,
+          "profit_factor": 0.799,
+          "average_oos_return_pct": -0.394,
           "profitable_markets": 10.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 136.0,
-          "profit_factor": 0.859,
-          "average_oos_return_pct": -0.21,
-          "profitable_markets": 11.0
+          "markets_tested": 30.0,
+          "oos_trades": 127.0,
+          "profit_factor": 0.916,
+          "average_oos_return_pct": -0.122,
+          "profitable_markets": 10.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 83.0,
-          "profit_factor": 0.728,
-          "average_oos_return_pct": -0.257,
-          "profitable_markets": 12.0
+          "markets_tested": 30.0,
+          "oos_trades": 74.0,
+          "profit_factor": 0.803,
+          "average_oos_return_pct": -0.173,
+          "profitable_markets": 11.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.728,
-          "average_oos_return_pct": -0.257
+          "profit_factor": 0.803,
+          "average_oos_return_pct": -0.173
         },
         "MODERATE": {
-          "profit_factor": 0.565,
-          "average_oos_return_pct": -0.41
+          "profit_factor": 0.624,
+          "average_oos_return_pct": -0.328
         },
         "STRESS": {
-          "profit_factor": 0.395,
-          "average_oos_return_pct": -0.571
+          "profit_factor": 0.435,
+          "average_oos_return_pct": -0.492
         }
       },
       "upstream_qualification": false,
@@ -1990,7 +1990,7 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -1998,7 +1998,7 @@
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -2006,7 +2006,7 @@
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -2034,7 +2034,7 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -2042,7 +2042,7 @@
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -2050,7 +2050,7 @@
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -2078,41 +2078,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 210.0,
-          "profit_factor": 0.572,
-          "average_oos_return_pct": -0.977,
+          "markets_tested": 30.0,
+          "oos_trades": 193.0,
+          "profit_factor": 0.548,
+          "average_oos_return_pct": -1.025,
           "profitable_markets": 9.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 160.0,
-          "profit_factor": 0.692,
-          "average_oos_return_pct": -0.505,
+          "markets_tested": 30.0,
+          "oos_trades": 143.0,
+          "profit_factor": 0.671,
+          "average_oos_return_pct": -0.521,
           "profitable_markets": 10.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 103.0,
-          "profit_factor": 0.596,
-          "average_oos_return_pct": -0.447,
-          "profitable_markets": 11.0
+          "markets_tested": 30.0,
+          "oos_trades": 90.0,
+          "profit_factor": 0.541,
+          "average_oos_return_pct": -0.487,
+          "profitable_markets": 10.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.596,
-          "average_oos_return_pct": -0.447
+          "profit_factor": 0.541,
+          "average_oos_return_pct": -0.487
         },
         "MODERATE": {
-          "profit_factor": 0.418,
-          "average_oos_return_pct": -0.641
+          "profit_factor": 0.382,
+          "average_oos_return_pct": -0.656
         },
         "STRESS": {
-          "profit_factor": 0.241,
-          "average_oos_return_pct": -0.835
+          "profit_factor": 0.222,
+          "average_oos_return_pct": -0.825
         }
       },
       "upstream_qualification": false,
@@ -2122,41 +2122,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 226.0,
-          "profit_factor": 0.583,
-          "average_oos_return_pct": -1.024,
+          "markets_tested": 30.0,
+          "oos_trades": 207.0,
+          "profit_factor": 0.556,
+          "average_oos_return_pct": -1.079,
           "profitable_markets": 7.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 173.0,
-          "profit_factor": 0.664,
-          "average_oos_return_pct": -0.606,
+          "markets_tested": 30.0,
+          "oos_trades": 154.0,
+          "profit_factor": 0.636,
+          "average_oos_return_pct": -0.633,
           "profitable_markets": 9.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 114.0,
-          "profit_factor": 0.583,
-          "average_oos_return_pct": -0.517,
-          "profitable_markets": 10.0
+          "markets_tested": 30.0,
+          "oos_trades": 100.0,
+          "profit_factor": 0.515,
+          "average_oos_return_pct": -0.584,
+          "profitable_markets": 9.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.583,
-          "average_oos_return_pct": -0.517
+          "profit_factor": 0.515,
+          "average_oos_return_pct": -0.584
         },
         "MODERATE": {
-          "profit_factor": 0.41,
-          "average_oos_return_pct": -0.728
+          "profit_factor": 0.363,
+          "average_oos_return_pct": -0.764
         },
         "STRESS": {
-          "profit_factor": 0.236,
-          "average_oos_return_pct": -0.939
+          "profit_factor": 0.211,
+          "average_oos_return_pct": -0.945
         }
       },
       "upstream_qualification": false,
@@ -2166,41 +2166,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 259.0,
-          "profit_factor": 0.639,
-          "average_oos_return_pct": -1.0,
+          "markets_tested": 30.0,
+          "oos_trades": 245.0,
+          "profit_factor": 0.682,
+          "average_oos_return_pct": -0.871,
           "profitable_markets": 8.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 201.0,
-          "profit_factor": 0.743,
-          "average_oos_return_pct": -0.527,
+          "markets_tested": 30.0,
+          "oos_trades": 188.0,
+          "profit_factor": 0.789,
+          "average_oos_return_pct": -0.422,
           "profitable_markets": 9.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 123.0,
-          "profit_factor": 0.633,
-          "average_oos_return_pct": -0.484,
-          "profitable_markets": 7.0
+          "markets_tested": 30.0,
+          "oos_trades": 113.0,
+          "profit_factor": 0.665,
+          "average_oos_return_pct": -0.426,
+          "profitable_markets": 6.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.633,
-          "average_oos_return_pct": -0.484
+          "profit_factor": 0.665,
+          "average_oos_return_pct": -0.426
         },
         "MODERATE": {
-          "profit_factor": 0.472,
-          "average_oos_return_pct": -0.695
+          "profit_factor": 0.496,
+          "average_oos_return_pct": -0.64
         },
         "STRESS": {
-          "profit_factor": 0.303,
-          "average_oos_return_pct": -0.917
+          "profit_factor": 0.317,
+          "average_oos_return_pct": -0.865
         }
       },
       "upstream_qualification": false,
@@ -2210,41 +2210,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 278.0,
-          "profit_factor": 0.698,
-          "average_oos_return_pct": -0.872,
-          "profitable_markets": 12.0
+          "markets_tested": 30.0,
+          "oos_trades": 262.0,
+          "profit_factor": 0.705,
+          "average_oos_return_pct": -0.852,
+          "profitable_markets": 10.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 214.0,
-          "profit_factor": 0.831,
-          "average_oos_return_pct": -0.356,
-          "profitable_markets": 12.0
+          "markets_tested": 30.0,
+          "oos_trades": 199.0,
+          "profit_factor": 0.828,
+          "average_oos_return_pct": -0.358,
+          "profitable_markets": 11.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 130.0,
-          "profit_factor": 0.748,
-          "average_oos_return_pct": -0.335,
-          "profitable_markets": 9.0
+          "markets_tested": 30.0,
+          "oos_trades": 119.0,
+          "profit_factor": 0.75,
+          "average_oos_return_pct": -0.322,
+          "profitable_markets": 8.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.748,
-          "average_oos_return_pct": -0.335
+          "profit_factor": 0.75,
+          "average_oos_return_pct": -0.322
         },
         "MODERATE": {
-          "profit_factor": 0.559,
-          "average_oos_return_pct": -0.584
+          "profit_factor": 0.56,
+          "average_oos_return_pct": -0.566
         },
         "STRESS": {
           "profit_factor": 0.359,
-          "average_oos_return_pct": -0.846
+          "average_oos_return_pct": -0.822
         }
       },
       "upstream_qualification": false,
@@ -2254,7 +2254,7 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -2262,7 +2262,7 @@
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -2270,7 +2270,7 @@
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -2298,7 +2298,7 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -2306,7 +2306,7 @@
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -2314,7 +2314,7 @@
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
+          "markets_tested": 30.0,
           "oos_trades": 0.0,
           "profit_factor": null,
           "average_oos_return_pct": 0.0,
@@ -2342,85 +2342,85 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 187.0,
-          "profit_factor": 0.523,
-          "average_oos_return_pct": -0.735,
-          "profitable_markets": 7.0
+          "markets_tested": 30.0,
+          "oos_trades": 179.0,
+          "profit_factor": 0.577,
+          "average_oos_return_pct": -0.655,
+          "profitable_markets": 8.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 147.0,
-          "profit_factor": 0.647,
-          "average_oos_return_pct": -0.407,
+          "markets_tested": 30.0,
+          "oos_trades": 136.0,
+          "profit_factor": 0.715,
+          "average_oos_return_pct": -0.317,
           "profitable_markets": 10.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 89.0,
-          "profit_factor": 0.606,
-          "average_oos_return_pct": -0.282,
+          "markets_tested": 30.0,
+          "oos_trades": 80.0,
+          "profit_factor": 0.697,
+          "average_oos_return_pct": -0.201,
           "profitable_markets": 9.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.606,
-          "average_oos_return_pct": -0.282
+          "profit_factor": 0.697,
+          "average_oos_return_pct": -0.201
         },
         "MODERATE": {
-          "profit_factor": 0.421,
-          "average_oos_return_pct": -0.432
+          "profit_factor": 0.447,
+          "average_oos_return_pct": -0.383
         },
         "STRESS": {
-          "profit_factor": 0.231,
-          "average_oos_return_pct": -0.618
+          "profit_factor": 0.24,
+          "average_oos_return_pct": -0.57
         }
       },
       "upstream_qualification": false,
-      "rejection_count": 14
+      "rejection_count": 13
     },
     "MOMENTUM_DI_SLOPE015_BE100R": {
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 183.0,
-          "profit_factor": 0.53,
-          "average_oos_return_pct": -0.771,
-          "profitable_markets": 8.0
+          "markets_tested": 30.0,
+          "oos_trades": 175.0,
+          "profit_factor": 0.614,
+          "average_oos_return_pct": -0.624,
+          "profitable_markets": 9.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 144.0,
-          "profit_factor": 0.66,
-          "average_oos_return_pct": -0.416,
+          "markets_tested": 30.0,
+          "oos_trades": 133.0,
+          "profit_factor": 0.735,
+          "average_oos_return_pct": -0.312,
           "profitable_markets": 11.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 87.0,
-          "profit_factor": 0.563,
-          "average_oos_return_pct": -0.338,
+          "markets_tested": 30.0,
+          "oos_trades": 78.0,
+          "profit_factor": 0.655,
+          "average_oos_return_pct": -0.244,
           "profitable_markets": 9.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.563,
-          "average_oos_return_pct": -0.338
+          "profit_factor": 0.655,
+          "average_oos_return_pct": -0.244
         },
         "MODERATE": {
-          "profit_factor": 0.394,
-          "average_oos_return_pct": -0.483
+          "profit_factor": 0.422,
+          "average_oos_return_pct": -0.423
         },
         "STRESS": {
-          "profit_factor": 0.218,
-          "average_oos_return_pct": -0.664
+          "profit_factor": 0.228,
+          "average_oos_return_pct": -0.608
         }
       },
       "upstream_qualification": false,
@@ -2430,85 +2430,85 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 101.0,
-          "profit_factor": 0.52,
-          "average_oos_return_pct": -0.419,
-          "profitable_markets": 7.0
+          "markets_tested": 30.0,
+          "oos_trades": 92.0,
+          "profit_factor": 0.449,
+          "average_oos_return_pct": -0.476,
+          "profitable_markets": 6.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 85.0,
-          "profit_factor": 0.592,
-          "average_oos_return_pct": -0.305,
-          "profitable_markets": 7.0
+          "markets_tested": 30.0,
+          "oos_trades": 76.0,
+          "profit_factor": 0.514,
+          "average_oos_return_pct": -0.355,
+          "profitable_markets": 6.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 65.0,
-          "profit_factor": 0.64,
-          "average_oos_return_pct": -0.2,
-          "profitable_markets": 8.0
+          "markets_tested": 30.0,
+          "oos_trades": 57.0,
+          "profit_factor": 0.569,
+          "average_oos_return_pct": -0.227,
+          "profitable_markets": 6.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.64,
-          "average_oos_return_pct": -0.2
+          "profit_factor": 0.569,
+          "average_oos_return_pct": -0.227
         },
         "MODERATE": {
-          "profit_factor": 0.435,
-          "average_oos_return_pct": -0.32
+          "profit_factor": 0.381,
+          "average_oos_return_pct": -0.333
         },
         "STRESS": {
-          "profit_factor": 0.251,
-          "average_oos_return_pct": -0.447
+          "profit_factor": 0.216,
+          "average_oos_return_pct": -0.445
         }
       },
       "upstream_qualification": false,
-      "rejection_count": 15
+      "rejection_count": 16
     },
     "MEANREV_BB20_18_RSI32_45_EMA200": {
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 172.0,
-          "profit_factor": 0.603,
-          "average_oos_return_pct": -0.538,
+          "markets_tested": 30.0,
+          "oos_trades": 161.0,
+          "profit_factor": 0.585,
+          "average_oos_return_pct": -0.565,
           "profitable_markets": 8.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 142.0,
-          "profit_factor": 0.631,
-          "average_oos_return_pct": -0.44,
-          "profitable_markets": 9.0
+          "markets_tested": 30.0,
+          "oos_trades": 130.0,
+          "profit_factor": 0.596,
+          "average_oos_return_pct": -0.486,
+          "profitable_markets": 8.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 102.0,
-          "profit_factor": 0.615,
-          "average_oos_return_pct": -0.347,
-          "profitable_markets": 11.0
+          "markets_tested": 30.0,
+          "oos_trades": 86.0,
+          "profit_factor": 0.68,
+          "average_oos_return_pct": -0.255,
+          "profitable_markets": 10.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.615,
-          "average_oos_return_pct": -0.347
+          "profit_factor": 0.68,
+          "average_oos_return_pct": -0.255
         },
         "MODERATE": {
-          "profit_factor": 0.424,
-          "average_oos_return_pct": -0.53
+          "profit_factor": 0.475,
+          "average_oos_return_pct": -0.428
         },
         "STRESS": {
-          "profit_factor": 0.244,
-          "average_oos_return_pct": -0.722
+          "profit_factor": 0.281,
+          "average_oos_return_pct": -0.61
         }
       },
       "upstream_qualification": false,
@@ -2518,41 +2518,41 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 98.0,
-          "profit_factor": 0.636,
-          "average_oos_return_pct": -0.238,
-          "profitable_markets": 11.0
-        },
-        {
-          "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 82.0,
-          "profit_factor": 0.665,
-          "average_oos_return_pct": -0.192,
+          "markets_tested": 30.0,
+          "oos_trades": 97.0,
+          "profit_factor": 0.6,
+          "average_oos_return_pct": -0.278,
           "profitable_markets": 10.0
         },
         {
+          "fold": 2,
+          "markets_tested": 30.0,
+          "oos_trades": 80.0,
+          "profit_factor": 0.642,
+          "average_oos_return_pct": -0.213,
+          "profitable_markets": 9.0
+        },
+        {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 71.0,
-          "profit_factor": 0.588,
-          "average_oos_return_pct": -0.217,
-          "profitable_markets": 11.0
+          "markets_tested": 30.0,
+          "oos_trades": 68.0,
+          "profit_factor": 0.55,
+          "average_oos_return_pct": -0.245,
+          "profitable_markets": 9.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.588,
-          "average_oos_return_pct": -0.217
+          "profit_factor": 0.55,
+          "average_oos_return_pct": -0.245
         },
         "MODERATE": {
-          "profit_factor": 0.383,
-          "average_oos_return_pct": -0.334
+          "profit_factor": 0.355,
+          "average_oos_return_pct": -0.362
         },
         "STRESS": {
-          "profit_factor": 0.203,
-          "average_oos_return_pct": -0.462
+          "profit_factor": 0.181,
+          "average_oos_return_pct": -0.489
         }
       },
       "upstream_qualification": false,
@@ -2562,54 +2562,54 @@
       "folds": [
         {
           "fold": 1,
-          "markets_tested": 32.0,
-          "oos_trades": 174.0,
-          "profit_factor": 0.427,
-          "average_oos_return_pct": -0.841,
-          "profitable_markets": 6.0
+          "markets_tested": 30.0,
+          "oos_trades": 161.0,
+          "profit_factor": 0.406,
+          "average_oos_return_pct": -0.86,
+          "profitable_markets": 5.0
         },
         {
           "fold": 2,
-          "markets_tested": 32.0,
-          "oos_trades": 133.0,
-          "profit_factor": 0.535,
-          "average_oos_return_pct": -0.527,
-          "profitable_markets": 8.0
+          "markets_tested": 30.0,
+          "oos_trades": 122.0,
+          "profit_factor": 0.513,
+          "average_oos_return_pct": -0.539,
+          "profitable_markets": 6.0
         },
         {
           "fold": 3,
-          "markets_tested": 32.0,
-          "oos_trades": 89.0,
-          "profit_factor": 0.56,
-          "average_oos_return_pct": -0.349,
+          "markets_tested": 30.0,
+          "oos_trades": 77.0,
+          "profit_factor": 0.583,
+          "average_oos_return_pct": -0.296,
           "profitable_markets": 7.0
         }
       ],
       "cost_scenarios": {
         "BASE": {
-          "profit_factor": 0.56,
-          "average_oos_return_pct": -0.349
+          "profit_factor": 0.583,
+          "average_oos_return_pct": -0.296
         },
         "MODERATE": {
-          "profit_factor": 0.357,
-          "average_oos_return_pct": -0.523
+          "profit_factor": 0.371,
+          "average_oos_return_pct": -0.461
         },
         "STRESS": {
-          "profit_factor": 0.191,
-          "average_oos_return_pct": -0.698
+          "profit_factor": 0.202,
+          "average_oos_return_pct": -0.627
         }
       },
       "upstream_qualification": false,
-      "rejection_count": 15
+      "rejection_count": 16
     }
   },
   "failure_category_counts": {
     "BASE": 85,
     "MODERATE": 86,
     "STRESS": 86,
-    "fold 1": 108,
+    "fold 1": 105,
     "fold 2": 99,
-    "fold 3": 109,
+    "fold 3": 112,
     "upstream": 43
   },
   "criteria": {
