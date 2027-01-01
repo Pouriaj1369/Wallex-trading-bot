@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: wallex-v29-extended-history
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   research:
