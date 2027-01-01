@@ -166,11 +166,11 @@ def select_markets(raw):
 
 
 def fetch_ohlc(symbol):
-    # Overlap windows to avoid losing boundary candles. Larger chunks reduce API
-    # round-trips; per-symbol elapsed-time and per-request timeouts bound failures.
+    # Wallex history endpoint caps returned bars per request. Keep each request below
+    # that cap; oversized windows silently truncate data and create artificial gaps.
     end_time = int(time.time())
     start_time = end_time - LOOKBACK_DAYS * 86400
-    chunk_seconds = 900 * RAW_BAR_SECONDS
+    chunk_seconds = 650 * RAW_BAR_SECONDS
     chunk_step = chunk_seconds - 2 * RAW_BAR_SECONDS
     candles_by_time = {}
     errors = []
@@ -1095,7 +1095,7 @@ def main():
     print("VALID MARKETS:", len(valid), "/", len(markets))
     print("REJECTED MARKETS:", json.dumps(rejected_markets, sort_keys=True))
     if not valid:
-        raise RuntimeError("No markets met the 365-day history requirement")
+        raise RuntimeError("No markets met the 730-day history and data-quality requirements")
 
     # Persist the exact validated candle set for the synchronized shared-cash
     # portfolio pass later in this same workflow. This file is an artifact only.
