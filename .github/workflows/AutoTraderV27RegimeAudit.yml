@@ -55,7 +55,22 @@ jobs:
           age_days = (datetime.now(timezone.utc) - generated.astimezone(timezone.utc)).total_seconds() / 86400
           if age_days < -0.02 or age_days > 7:
               raise SystemExit(f'V24 report is stale or timestamp is invalid (age_days={age_days:.2f}); run V24 first.')
-          print(f'Using V24 report generated {stamp}; age_days={age_days:.2f}')
+          cache_path = Path('auto_trader_v24_candles.json')
+          if not cache_path.exists():
+              raise SystemExit('Missing committed V24 candle cache; run the dedicated V24 workflow to publish report and cache together.')
+          cache = json.loads(cache_path.read_text(encoding='utf-8'))
+          if not isinstance(cache, dict) or cache.get('source_report_version') != 24 or not isinstance(cache.get('symbols'), dict):
+              raise SystemExit('V24 candle cache schema/version invalid; refusing downstream analysis.')
+          if len(cache['symbols']) < 20:
+              raise SystemExit(f'Insufficient validated V24 markets in candle cache: {len(cache["symbols"])}')
+          cache_stamp = cache.get('generated_utc')
+          if not cache_stamp:
+              raise SystemExit('V24 candle cache timestamp missing; refusing stale/unknown input.')
+          cache_generated = datetime.fromisoformat(cache_stamp.replace('Z', '+00:00'))
+          report_cache_delta = abs((generated - cache_generated).total_seconds())
+          if report_cache_delta > 3600:
+              raise SystemExit(f'V24 report/cache snapshot mismatch ({report_cache_delta:.0f}s); rerun V24.')
+          print(f'Using V24 report and candle cache generated {stamp}; age_days={age_days:.2f}; markets={len(cache["symbols"])}')
           PY
       - name: Run V25 fail-closed qualification gate
         run: python -u auto_trader_v25_gate.py
