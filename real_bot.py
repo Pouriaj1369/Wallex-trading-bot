@@ -60,8 +60,8 @@ def check_safety():
 def read_market_prices():
     # Public market data only. Retry transient network/server failures, but
     # never use cached prices or continue with an incomplete response.
-    attempts = 5
-    delays = (2, 4, 8, 16)
+    attempts = 3
+    delays = (3, 6)
     last_error = None
 
     for attempt in range(1, attempts + 1):
@@ -75,7 +75,7 @@ def read_market_prices():
             method="GET",
         )
         try:
-            with urllib.request.urlopen(request, timeout=45) as response:
+            with urllib.request.urlopen(request, timeout=30) as response:
                 data = json.loads(response.read().decode("utf-8"))
 
             if not isinstance(data, dict) or data.get("success") is not True:
