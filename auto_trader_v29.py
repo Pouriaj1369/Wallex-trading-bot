@@ -1037,7 +1037,7 @@ def main():
     except Exception as exc:
         failure = {
             "version": 29,
-            "generated_utc": utc_now().isoformat(),
+            "generated_utc": datetime.now(timezone.utc).isoformat(),
             "status": "DATA_UNAVAILABLE",
             "stage": "public_market_metadata",
             "error": str(exc)[:1000],
