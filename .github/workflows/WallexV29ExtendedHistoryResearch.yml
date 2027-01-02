@@ -52,6 +52,7 @@ jobs:
               print("DNS api.wallex.ir:", json.dumps(addresses))
           except Exception as exc:
               print("DNS FAILURE:", repr(exc))
+          failures = []
           for label, url in urls.items():
               started = time.monotonic()
               try:
@@ -60,7 +61,11 @@ jobs:
                       body = response.read(512)
                       print(f"{label.upper()} HTTP {response.status}; elapsed={time.monotonic()-started:.2f}s; sample={body[:180]!r}")
               except Exception as exc:
+                  failures.append(label)
                   print(f"{label.upper()} FAILURE; elapsed={time.monotonic()-started:.2f}s; error={type(exc).__name__}: {exc}")
+          if failures:
+              raise SystemExit("WALLEX_NETWORK_PREFLIGHT_FAILED: official endpoint(s) unreachable: " + ", ".join(failures) + ". Research stopped before the long retry loop; no substitute data was used.")
+          print("WALLEX_NETWORK_PREFLIGHT: PASS")
           PY
       - name: Fetch and analyze 730-day public OHLC history
         env:
