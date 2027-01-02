@@ -13,6 +13,13 @@ class V4PriceGuardTests(unittest.TestCase):
     def test_unlocked_ledger_may_scan(self):
         self.assertFalse(v4.should_skip_locked_scan({"risk_lock": False}))
 
+    def test_market_data_failure_locks_entries_and_records_error(self):
+        state = {"risk_lock": False, "price_data_incomplete": False}
+        v4.apply_market_data_failure(state, "Wallex timeout")
+        self.assertTrue(state["risk_lock"])
+        self.assertTrue(state["price_data_incomplete"])
+        self.assertEqual(state["last_market_error"], "Wallex timeout")
+
     def test_missing_position_price_is_detected(self):
         positions = {"BTCTMN": {"buy_price": 100}, "ETHTMN": {"buy_price": 50}}
         self.assertEqual(
