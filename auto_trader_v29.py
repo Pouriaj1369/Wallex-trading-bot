@@ -119,12 +119,15 @@ def fetch_markets():
     # Wallex public market metadata occasionally stalls or rate-limits. Retry only
     # transient transport/server failures; fail immediately on invalid payloads
     # and client-side HTTP errors. Never substitute cached or fabricated markets.
-    attempts = 3
-    delays = (3, 6)
+    # GitHub-hosted runners can experience transient DNS/TLS/connect stalls
+    # to the exchange. Use a longer bounded retry window for this metadata call.
+    # No cached or synthetic market universe is ever substituted.
+    attempts = 5
+    delays = (5, 10, 20, 30)
     last = None
     for attempt in range(1, attempts + 1):
         try:
-            data = request_json(MARKETS_URL, 30)
+            data = request_json(MARKETS_URL, 60)
             if not isinstance(data, dict) or not data.get("success"):
                 raise RuntimeError("Market endpoint returned an invalid/unsuccessful payload")
             result = data.get("result")
@@ -145,7 +148,7 @@ def fetch_markets():
             raise
         if attempt < attempts:
             delay = delays[attempt - 1]
-            print(f"MARKET TRANSIENT RETRY {attempt}/{attempts}; waiting {delay}s: {last}", flush=True)
+            print(f"MARKET TRANSIENT RETRY {attempt}/{attempts}; next timeout=60s; waiting {delay}s: {last}", flush=True)
             time.sleep(delay)
     raise RuntimeError(f"Market fetch failed after {attempts} bounded attempts: {last}") from last
 
