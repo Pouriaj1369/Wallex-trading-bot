@@ -37,6 +37,32 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run V29 deterministic engine self-tests
         run: python -c "import auto_trader_v29 as bot; print('SELF_TESTS:', bot.run_self_tests())"
+      - name: Diagnose public Wallex API connectivity
+        continue-on-error: true
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python - <<'PY'
+          import json, socket, time, urllib.request, urllib.error
+          urls = {
+              "markets": "https://api.wallex.ir/v1/markets",
+              "history": "https://api.wallex.ir/v1/udf/history?symbol=BTCTMN&resolution=60&from=1798000000&to=1798086400",
+          }
+          try:
+              addresses = sorted({item[4][0] for item in socket.getaddrinfo("api.wallex.ir", 443, type=socket.SOCK_STREAM)})
+              print("DNS api.wallex.ir:", json.dumps(addresses))
+          except Exception as exc:
+              print("DNS FAILURE:", repr(exc))
+          for label, url in urls.items():
+              started = time.monotonic()
+              try:
+                  request = urllib.request.Request(url, headers={"User-Agent": "Wallex-V29-Network-Diagnostic/1.0", "Accept": "application/json"})
+                  with urllib.request.urlopen(request, timeout=15) as response:
+                      body = response.read(512)
+                      print(f"{label.upper()} HTTP {response.status}; elapsed={time.monotonic()-started:.2f}s; sample={body[:180]!r}")
+              except Exception as exc:
+                  print(f"{label.upper()} FAILURE; elapsed={time.monotonic()-started:.2f}s; error={type(exc).__name__}: {exc}")
+          PY
       - name: Fetch and analyze 730-day public OHLC history
         env:
           PYTHONUNBUFFERED: "1"
