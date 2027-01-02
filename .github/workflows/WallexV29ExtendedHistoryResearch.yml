@@ -77,6 +77,7 @@ jobs:
           name: wallex-v29-730-day-research
           path: |
             auto_trader_v29_report.json
+            auto_trader_v29_fetch_failure.json
             auto_trader_v29_candles.json
             auto_trader_v29_gate_report.json
             auto_trader_v29_diagnostics_report.json
