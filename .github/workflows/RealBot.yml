@@ -3,6 +3,11 @@ name: Wallex Real Bot Connection Test
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'real_bot.py'
+      - '.github/workflows/RealBot.yml'
   schedule:
     - cron: "*/5 * * * *"
 
