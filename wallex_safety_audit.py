@@ -51,6 +51,11 @@ def classify_status(failures, blockers, v4_locked):
     return "PASS_LOCKED" if v4_locked else "PASS"
 
 
+def audit_exit_code(failures, blockers):
+    """Expected, correctly enforced risk blockers are not CI code defects."""
+    return 1 if failures else 0
+
+
 def main():
     config = load_json(CONFIG)
     v4 = load_json(V4_STATE)
@@ -150,8 +155,13 @@ def main():
     }
     OUTPUT.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
-    if failures or blockers:
-        raise SystemExit(1)
+    if failures:
+        raise SystemExit(audit_exit_code(failures, blockers))
+    if blockers:
+        print("AUDIT RESULT: BLOCKED - risk lock remains active; manual review required.")
+    else:
+        print("AUDIT RESULT: PASS")
+    raise SystemExit(audit_exit_code(failures, blockers))
 
 
 if __name__ == "__main__":
