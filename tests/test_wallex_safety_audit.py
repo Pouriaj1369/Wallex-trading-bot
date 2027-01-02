@@ -4,6 +4,13 @@ import wallex_safety_audit as audit
 
 
 class SafetyAuditTests(unittest.TestCase):
+    def test_expected_active_risk_blocker_is_not_a_ci_code_failure(self):
+        blocker = audit.drawdown_blocker(129743.71, 75000.0)
+        self.assertEqual(audit.audit_exit_code([], [blocker]), 0)
+
+    def test_configuration_or_integrity_failure_fails_ci(self):
+        self.assertEqual(audit.audit_exit_code(["risk_config mismatch"], []), 1)
+
     def test_drawdown_at_hard_limit_is_a_blocker(self):
         blocker = audit.drawdown_blocker(75000.0, 75000.0)
         self.assertIsNotNone(blocker)
