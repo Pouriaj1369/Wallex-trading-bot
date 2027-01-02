@@ -286,7 +286,27 @@ def main():
     print("WALLEX AUTO TRADER V9")
     print("STRATEGY RESEARCH + HISTORICAL PAPER SIMULATION ONLY")
     print("=" * 58)
-    raw = fetch_markets()
+    try:
+        raw = fetch_markets()
+    except Exception as exc:
+        failure = {
+            "version": 9,
+            "generated_utc": utc_now().isoformat(),
+            "status": "DATA_UNAVAILABLE",
+            "stage": "public_market_metadata",
+            "error": str(exc)[:1000],
+            "lookback_days": LOOKBACK_DAYS,
+            "entries_enabled": False,
+            "real_trading": False,
+            "withdrawals": False,
+            "risk_lock": True,
+            "note": "No cached or fabricated market data was used; prior research state was preserved."
+        }
+        Path("auto_trader_v9_fetch_failure.json").write_text(
+            json.dumps(failure, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print("V9 DATA FAILURE REPORT SAVED")
+        raise
     markets = parse_markets(raw)[:MAX_MARKETS_FOR_BACKTEST]
     if not markets:
         raise RuntimeError("No liquid TMN markets available for research")
