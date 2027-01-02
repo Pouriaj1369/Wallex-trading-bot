@@ -38,7 +38,6 @@ jobs:
       - name: Run V29 deterministic engine self-tests
         run: python -c "import auto_trader_v29 as bot; print('SELF_TESTS:', bot.run_self_tests())"
       - name: Diagnose public Wallex API connectivity
-        continue-on-error: true
         env:
           PYTHONUNBUFFERED: "1"
         run: |
