@@ -31,6 +31,7 @@ MIN_CANDLES = 3700
 MIN_COVERAGE_DAYS = 700
 MIN_CANDLE_DENSITY = 0.95
 MAX_GAP_HOURS = 24
+MAX_LATEST_CANDLE_AGE_HOURS = 8
 TRAIN_FRACTION = 0.70
 BASE_FEE = 0.003
 BASE_SLIPPAGE = 0.002
@@ -166,15 +167,50 @@ def select_markets(raw):
     return [s for s, _ in rows[:MAX_MARKETS]]
 
 
+def parse_history_response(data, end_time):
+    """Validate a Wallex UDF history payload and return real, completed hourly candles."""
+    if not isinstance(data, dict):
+        raise RuntimeError("Malformed history response")
+    status = data.get("s")
+    if status == "no_data":
+        return []
+    if status != "ok":
+        raise RuntimeError(str(data.get("errmsg", status or "missing history status"))[:120])
+
+    fields = [data.get(key) for key in ("t", "o", "h", "l", "c")]
+    if not all(isinstance(values, list) for values in fields):
+        raise RuntimeError("Malformed OHLC arrays")
+    if len({len(values) for values in fields}) != 1:
+        raise RuntimeError("Mismatched OHLC array lengths")
+
+    parsed = []
+    for values in zip(*fields):
+        try:
+            stamp, opn, high, low, close = values
+            stamp = int(stamp)
+            opn, high, low, close = map(float, (opn, high, low, close))
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise RuntimeError("Invalid candle value") from exc
+        if stamp < 0 or stamp % RAW_BAR_SECONDS:
+            raise RuntimeError("Invalid candle timestamp alignment")
+        if min(opn, high, low, close) <= 0:
+            raise RuntimeError("Non-positive OHLC price")
+        if high < max(opn, close, low) or low > min(opn, close, high):
+            raise RuntimeError("Invalid OHLC price range")
+        # Exclude the currently-forming hourly candle; it is not historical data.
+        if stamp + RAW_BAR_SECONDS <= end_time:
+            parsed.append({"t": stamp, "o": opn, "h": high, "l": low, "c": close})
+    return parsed
+
+
 def fetch_ohlc(symbol):
-    # Wallex history endpoint caps returned bars per request. Keep each request below
-    # that cap; oversized windows silently truncate data and create artificial gaps.
-    end_time = int(time.time())
+    # Fetch every bounded page. A failed page invalidates the symbol rather than
+    # allowing a partial history to masquerade as a complete backtest dataset.
+    end_time = (int(time.time()) // RAW_BAR_SECONDS) * RAW_BAR_SECONDS
     start_time = end_time - LOOKBACK_DAYS * 86400
     chunk_seconds = HISTORY_CHUNK_BARS * RAW_BAR_SECONDS
     chunk_step = chunk_seconds - 2 * RAW_BAR_SECONDS
     candles_by_time = {}
-    errors = []
     cursor = start_time
     chunk_total = (LOOKBACK_DAYS * 86400 + chunk_step - 1) // chunk_step
     chunk_index = 0
@@ -182,9 +218,10 @@ def fetch_ohlc(symbol):
 
     while cursor < end_time:
         if time.monotonic() - fetch_started >= MAX_SYMBOL_FETCH_SECONDS:
-            errors.append(f"symbol fetch budget exceeded ({MAX_SYMBOL_FETCH_SECONDS}s)")
-            print(f"HISTORY BUDGET EXCEEDED {symbol}: {chunk_index}/{chunk_total}", flush=True)
-            break
+            detail = f"symbol fetch budget exceeded ({MAX_SYMBOL_FETCH_SECONDS}s) at chunk {chunk_index}/{chunk_total}"
+            print(f"HISTORY BUDGET EXCEEDED {symbol}: {detail}", flush=True)
+            return "FETCH_ERROR", [], detail
+
         chunk_end = min(cursor + chunk_seconds, end_time)
         params = urllib.parse.urlencode({
             "symbol": symbol,
@@ -196,69 +233,61 @@ def fetch_ohlc(symbol):
         chunk_index += 1
         print(f"HISTORY PROGRESS {symbol}: chunk {chunk_index}/{chunk_total}", flush=True)
 
-        data = None
+        chunk_candles = None
+        last_error = None
         for attempt in range(1, 4):
             if time.monotonic() - fetch_started >= MAX_SYMBOL_FETCH_SECONDS:
-                errors.append(f"symbol fetch budget exceeded before chunk {chunk_index}")
+                last_error = f"symbol fetch budget exceeded before chunk {chunk_index}"
                 break
             try:
                 candidate = request_json(url, TIMEOUT)
-                if not isinstance(candidate, dict):
-                    raise RuntimeError("Malformed history response")
-                response_status = candidate.get("s")
-                if response_status not in ("ok", "no_data"):
-                    raise RuntimeError(str(candidate.get("errmsg", response_status or "missing history status"))[:100])
-                data = candidate
+                chunk_candles = parse_history_response(candidate, end_time)
                 break
             except urllib.error.HTTPError as exc:
-                errors.append(f"chunk {chunk_index} HTTP {exc.code} attempt {attempt}/3")
-                if exc.code not in (408, 425, 429) and not 500 <= exc.code <= 599:
+                last_error = f"HTTP {exc.code}"
+                retryable = exc.code in (408, 425, 429) or 500 <= exc.code <= 599
+                if not retryable:
                     break
             except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
-                errors.append(f"chunk {chunk_index} network {str(exc)[:80]} attempt {attempt}/3")
+                last_error = f"network error: {str(exc)[:100]}"
             except (RuntimeError, ValueError, TypeError) as exc:
-                # Invalid payloads are data-quality failures, not transient errors.
-                errors.append(f"chunk {chunk_index} invalid response: {str(exc)[:100]}")
+                # A malformed or structurally invalid payload is not retryable.
+                last_error = f"invalid response: {str(exc)[:120]}"
                 break
+
             if attempt < 3 and time.monotonic() - fetch_started < MAX_SYMBOL_FETCH_SECONDS:
                 time.sleep(attempt * 0.5)
 
-        if data and data.get("s") == "ok":
-            fields = [data.get(k) for k in ("t", "o", "h", "l", "c")]
-            if not all(isinstance(values, list) for values in fields):
-                errors.append(f"chunk {chunk_index} malformed OHLC arrays")
-            elif len({len(values) for values in fields}) != 1:
-                errors.append(f"chunk {chunk_index} mismatched OHLC array lengths")
-            else:
-                for values in zip(*fields):
-                    try:
-                        stamp, opn, high, low, close = values
-                        stamp = int(stamp)
-                        opn, high, low, close = map(float, (opn, high, low, close))
-                    except (TypeError, ValueError):
-                        errors.append(f"chunk {chunk_index} invalid candle")
-                        continue
-                    if stamp + RAW_BAR_SECONDS > end_time or min(opn, high, low, close) <= 0:
-                        continue
-                    if high < max(opn, close, low) or low > min(opn, close, high):
-                        errors.append(f"chunk {chunk_index} invalid OHLC range")
-                        continue
-                    candles_by_time[stamp] = {"t": stamp, "o": opn, "h": high, "l": low, "c": close}
+        if chunk_candles is None:
+            detail = f"chunk {chunk_index}/{chunk_total} failed after bounded retries: {last_error or 'unknown error'}"
+            print(f"HISTORY FETCH FAILED {symbol}: {detail}", flush=True)
+            return "FETCH_ERROR", [], detail
+
+        for candle in chunk_candles:
+            candles_by_time[candle["t"]] = candle
 
         cursor = min(cursor + chunk_step, end_time)
-        print(f"HISTORY CHUNK DONE {symbol}: {chunk_index}/{chunk_total}; candles={len(candles_by_time)}; errors={len(errors)}", flush=True)
+        print(
+            f"HISTORY CHUNK DONE {symbol}: {chunk_index}/{chunk_total}; "
+            f"candles={len(candles_by_time)}",
+            flush=True,
+        )
         if cursor < end_time:
             time.sleep(PAUSE)
 
+    if cursor < end_time:
+        return "FETCH_ERROR", [], f"incomplete pagination: stopped at {cursor}, expected {end_time}"
+
     hourly = [candles_by_time[t] for t in sorted(candles_by_time)]
     if not hourly:
-        return "FETCH_ERROR", [], "; ".join(errors[:5]) or "No hourly candles returned"
+        return "FETCH_ERROR", [], "No hourly candles returned"
 
     # Aggregate only complete UTC-aligned 4h bars; never synthesize missing OHLC.
     buckets = {}
     for bar in hourly:
         bucket = (bar["t"] // BAR_SECONDS) * BAR_SECONDS
         buckets.setdefault(bucket, []).append(bar)
+
     candles = []
     incomplete_buckets = 0
     for bucket in sorted(buckets):
@@ -274,13 +303,17 @@ def fetch_ohlc(symbol):
             "l": min(x["l"] for x in group),
             "c": group[-1]["c"],
         })
+
     if not candles:
         detail = f"No complete 4-hour bars; hourly={len(hourly)}; incomplete_buckets={incomplete_buckets}"
-        return "FETCH_ERROR", [], detail + ("; " + "; ".join(errors[:3]) if errors else "")
-    print(f"HISTORY AGGREGATED {symbol}: hourly={len(hourly)}; four_hour={len(candles)}; incomplete_buckets={incomplete_buckets}; errors={len(errors)}", flush=True)
+        return "FETCH_ERROR", [], detail
+
+    print(
+        f"HISTORY AGGREGATED {symbol}: hourly={len(hourly)}; "
+        f"four_hour={len(candles)}; incomplete_buckets={incomplete_buckets}",
+        flush=True,
+    )
     detail = f"hourly={len(hourly)}; incomplete_4h_buckets={incomplete_buckets}"
-    if errors:
-        detail += "; fetch_warnings=" + "; ".join(errors[:3])
     return "OK", candles, detail
 
 def ema(values, period):
@@ -661,6 +694,27 @@ def run_self_tests():
     validated_candidates = validate_candidate_configs()
     if validated_candidates != len(CANDIDATES):
         raise AssertionError('Candidate configuration validation failed')
+    # History payload validation: accept real complete candles, reject malformed data.
+    valid_history = {"s": "ok", "t": [0], "o": [10], "h": [12], "l": [9], "c": [11]}
+    if len(parse_history_response(valid_history, RAW_BAR_SECONDS * 2)) != 1:
+        raise AssertionError("Valid Wallex history payload was rejected")
+    if parse_history_response({"s": "no_data"}, RAW_BAR_SECONDS * 2) != []:
+        raise AssertionError("Wallex no_data response should produce an empty page")
+    malformed_history = {"s": "ok", "t": [0, RAW_BAR_SECONDS], "o": [10], "h": [12], "l": [9], "c": [11]}
+    try:
+        parse_history_response(malformed_history, RAW_BAR_SECONDS * 3)
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("Mismatched OHLC arrays were accepted")
+    invalid_history = {"s": "ok", "t": [0], "o": [10], "h": [8], "l": [9], "c": [11]}
+    try:
+        parse_history_response(invalid_history, RAW_BAR_SECONDS * 2)
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("Invalid OHLC range was accepted")
+
     # Deterministic equivalence test: optimized cached signals must match the reference logic.
     candles = []
     for i in range(240):
@@ -1086,11 +1140,15 @@ def main():
                 ((candles[i]["t"] - candles[i - 1]["t"]) / 3600 for i in range(1, len(candles))),
                 default=0.0
             )
+            latest_candle_age_hours = max(
+                0.0, (int(time.time()) - (candles[-1]["t"] + BAR_SECONDS)) / 3600
+            )
             quality = {
                 "candles": len(candles),
                 "coverage_days": round(coverage_days, 2),
                 "bar_density_pct": round(density * 100, 2),
-                "max_gap_hours": round(max_gap_hours, 2)
+                "max_gap_hours": round(max_gap_hours, 2),
+                "latest_candle_age_hours": round(latest_candle_age_hours, 2)
             }
             history_quality[symbol] = quality
             failures = []
@@ -1102,6 +1160,8 @@ def main():
                 failures.append(f"density<{MIN_CANDLE_DENSITY:.0%}")
             if max_gap_hours > MAX_GAP_HOURS:
                 failures.append(f"gap>{MAX_GAP_HOURS}h")
+            if latest_candle_age_hours > MAX_LATEST_CANDLE_AGE_HOURS:
+                failures.append(f"latest_candle_age>{MAX_LATEST_CANDLE_AGE_HOURS}h")
             if failures:
                 reason = "INSUFFICIENT_HISTORY: " + ", ".join(failures)
                 rejected_markets[symbol] = reason
@@ -1250,7 +1310,8 @@ def main():
             "minimum_coverage_days": MIN_COVERAGE_DAYS,
             "minimum_candles": MIN_CANDLES,
             "minimum_bar_density_pct": MIN_CANDLE_DENSITY * 100,
-            "maximum_gap_hours": MAX_GAP_HOURS
+            "maximum_gap_hours": MAX_GAP_HOURS,
+            "maximum_latest_candle_age_hours": MAX_LATEST_CANDLE_AGE_HOURS
         },
         "history_quality": history_quality,
         "rejected_markets": rejected_markets,
