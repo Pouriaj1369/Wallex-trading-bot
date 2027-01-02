@@ -54,8 +54,8 @@ def fetch_markets():
                  "Accept": "application/json", "Connection": "close"},
         method="GET"
     )
-    max_attempts = 5
-    timeout_seconds = 90
+    max_attempts = 3
+    timeout_seconds = 30
     retryable_http_codes = {408, 425, 429, 500, 502, 503, 504}
     last_error = None
 
