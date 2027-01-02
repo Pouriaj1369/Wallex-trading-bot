@@ -1,0 +1,61 @@
+name: Wallex V29 Network Runner Matrix Probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/WallexV29NetworkMatrixProbe.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wallex-v29-network-matrix-probe
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    name: Probe Wallex from ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test DNS, TLS, markets and recent OHLC history
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, socket, time, urllib.request, datetime
+          host = "api.wallex.ir"
+          try:
+              addresses = sorted({item[4][0] for item in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)})
+              print("DNS:", json.dumps(addresses))
+          except Exception as exc:
+              raise SystemExit(f"DNS_FAILURE: {type(exc).__name__}: {exc}")
+          now = int(datetime.datetime.now(datetime.timezone.utc).timestamp())
+          urls = {
+              "markets": "https://api.wallex.ir/v1/markets",
+              "history": f"https://api.wallex.ir/v1/udf/history?symbol=BTCTMN&resolution=60&from={now-86400}&to={now}",
+          }
+          failures = []
+          for label, url in urls.items():
+              started = time.monotonic()
+              try:
+                  request = urllib.request.Request(url, headers={"User-Agent": "Wallex-V29-Runner-Matrix-Probe/1.0", "Accept": "application/json"})
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      sample = response.read(256)
+                      print(f"{label.upper()} PASS: HTTP {response.status}, elapsed={time.monotonic()-started:.2f}s, bytes_sample={sample[:160]!r}")
+              except Exception as exc:
+                  failures.append(label)
+                  print(f"{label.upper()} FAIL: {type(exc).__name__}: {exc}; elapsed={time.monotonic()-started:.2f}s")
+          if failures:
+              raise SystemExit("WALLEX_ENDPOINTS_UNREACHABLE: " + ",".join(failures))
+          print("WALLEX_NETWORK_MATRIX_PROBE: PASS")
+          PY
