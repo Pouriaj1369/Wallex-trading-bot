@@ -1,6 +1,8 @@
 
 import json
 import urllib.request
+import urllib.error
+import time
 from pathlib import Path
 from datetime import datetime
 
@@ -56,19 +58,59 @@ def check_safety():
 
 
 def read_market_prices():
-    request = urllib.request.Request(
-        MARKET_URL,
-        headers={"User-Agent": "Wallex-Safe-Market-Test"},
-        method="GET"
-    )
+    # Public market data only. Retry transient network/server failures, but
+    # never use cached prices or continue with an incomplete response.
+    attempts = 5
+    delays = (2, 4, 8, 16)
+    last_error = None
 
-    with urllib.request.urlopen(request, timeout=20) as response:
-        data = json.loads(response.read().decode("utf-8"))
+    for attempt in range(1, attempts + 1):
+        request = urllib.request.Request(
+            MARKET_URL,
+            headers={
+                "User-Agent": "Wallex-Safe-Market-Test",
+                "Accept": "application/json",
+                "Connection": "close",
+            },
+            method="GET",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                data = json.loads(response.read().decode("utf-8"))
 
-    if not data.get("success"):
-        raise RuntimeError("Wallex market request failed")
+            if not isinstance(data, dict) or data.get("success") is not True:
+                raise RuntimeError("Wallex market endpoint returned an invalid response")
+            result = data.get("result")
+            symbols = result.get("symbols") if isinstance(result, dict) else None
+            if not isinstance(symbols, dict) or not symbols:
+                raise RuntimeError("Wallex market response contains no valid symbols")
+            break
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            retryable = exc.code in (408, 425, 429) or 500 <= exc.code <= 599
+            if not retryable:
+                raise RuntimeError(
+                    f"Wallex market request rejected with HTTP {exc.code}"
+                ) from exc
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
+            last_error = exc
+        except (json.JSONDecodeError, RuntimeError):
+            # Invalid JSON/schema is not a transient network failure.
+            raise
 
-    symbols = data.get("result", {}).get("symbols", {})
+        if attempt < attempts:
+            delay = delays[attempt - 1]
+            print(
+                f"MARKET CONNECTION RETRY {attempt}/{attempts}; "
+                f"waiting {delay}s: {last_error}",
+                flush=True,
+            )
+            time.sleep(delay)
+    else:
+        raise RuntimeError(
+            f"Wallex public market endpoint unavailable after {attempts} attempts: "
+            f"{last_error}"
+        ) from last_error
     found = 0
 
     print("--------------------------------")
