@@ -3,26 +3,36 @@ name: V29 History Validation
 on:
   push:
     branches:
-      - "fix/v29-fail-closed-history"
+      - main
     paths:
       - "auto_trader_v29.py"
+      - "auto_trader_v29_gate.py"
+      - "auto_trader_v29_diagnostics.py"
+      - "auto_trader_v29_regime_audit.py"
+      - "auto_trader_v29_portfolio.py"
+      - "tests/**"
       - ".github/workflows/V29-Validation.yml"
   pull_request:
     paths:
       - "auto_trader_v29.py"
+      - "auto_trader_v29_gate.py"
+      - "auto_trader_v29_diagnostics.py"
+      - "auto_trader_v29_regime_audit.py"
+      - "auto_trader_v29_portfolio.py"
+      - "tests/**"
       - ".github/workflows/V29-Validation.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: v29-history-validation-${{ github.ref }}
+  group: v29-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,7 +40,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile V29
-        run: python -m py_compile auto_trader_v29.py
-      - name: Run deterministic V29 self-tests
+      - name: Compile all V29 modules
+        run: python -m py_compile auto_trader_v29.py auto_trader_v29_gate.py auto_trader_v29_diagnostics.py auto_trader_v29_regime_audit.py auto_trader_v29_portfolio.py
+      - name: Run full repository test suite
+        run: python -m unittest discover -s tests -v
+      - name: Run V29 deterministic self-tests
         run: python -c "import auto_trader_v29 as bot; print('SELF_TESTS:', bot.run_self_tests())"
