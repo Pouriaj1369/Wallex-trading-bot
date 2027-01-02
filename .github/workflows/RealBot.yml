@@ -9,11 +9,19 @@ on:
       - 'real_bot.py'
       - '.github/workflows/RealBot.yml'
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wallex-public-api-connection-check
+  cancel-in-progress: true
 
 jobs:
   connection-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
 
     steps:
       - name: Checkout repository
