@@ -1032,7 +1032,27 @@ def main():
     print("WALLEX AUTO TRADER V29 - FOUR HOUR")
     print("730-DAY 4H WALK-FORWARD / MULTI-WINDOW / COST ROBUSTNESS RESEARCH ONLY")
     print("=" * 64)
-    raw = fetch_markets()
+    try:
+        raw = fetch_markets()
+    except Exception as exc:
+        failure = {
+            "version": 29,
+            "generated_utc": utc_now().isoformat(),
+            "status": "DATA_UNAVAILABLE",
+            "stage": "public_market_metadata",
+            "error": str(exc)[:1000],
+            "lookback_days_requested": LOOKBACK_DAYS,
+            "real_trading": False,
+            "paper_orders": False,
+            "withdrawals": False,
+            "risk_lock": True,
+            "note": "No cached or fabricated market data was used; no qualification or execution was attempted."
+        }
+        Path("auto_trader_v29_fetch_failure.json").write_text(
+            json.dumps(failure, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print("V29 DATA FAILURE REPORT SAVED")
+        raise
     markets = select_markets(raw)
     if not markets:
         raise RuntimeError("No liquid TMN markets selected")
