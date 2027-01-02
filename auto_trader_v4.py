@@ -1,6 +1,8 @@
 
 import json
+import time
 import urllib.request
+import urllib.error
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -108,24 +110,54 @@ def save_state(state):
 
 
 def get_markets():
-    request = urllib.request.Request(
-        API_URL,
-        headers={"User-Agent": "Wallex-Paper-Trader-V4"},
-        method="GET"
-    )
+    """Fetch public market metadata with bounded retries; never use stale prices."""
+    attempts = 5
+    delays = (3, 6, 12, 24)
+    last_error = None
 
-    with urllib.request.urlopen(request, timeout=25) as response:
-        data = json.loads(response.read().decode("utf-8"))
+    for attempt in range(1, attempts + 1):
+        request = urllib.request.Request(
+            API_URL,
+            headers={
+                "User-Agent": "Wallex-Paper-Trader-V4",
+                "Accept": "application/json",
+                "Connection": "close",
+            },
+            method="GET",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                data = json.loads(response.read().decode("utf-8"))
 
-    if not data.get("success"):
-        raise RuntimeError("Wallex market request failed")
+            if not isinstance(data, dict) or data.get("success") is not True:
+                raise RuntimeError("Wallex market endpoint returned an invalid response")
+            result = data.get("result")
+            symbols = result.get("symbols") if isinstance(result, dict) else None
+            if not isinstance(symbols, dict) or not symbols:
+                raise RuntimeError("Wallex market response contains no valid symbols")
+            print(f"MARKET DATA FETCH OK on attempt {attempt}/{attempts}")
+            return symbols
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            retryable = exc.code in (408, 425, 429) or 500 <= exc.code <= 599
+            if not retryable:
+                raise RuntimeError(f"Wallex market request rejected with HTTP {exc.code}") from exc
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
+            last_error = exc
+        except (json.JSONDecodeError, RuntimeError):
+            raise
 
-    symbols = data.get("result", {}).get("symbols", {})
+        if attempt < attempts:
+            delay = delays[attempt - 1]
+            print(f"MARKET CONNECTION RETRY {attempt}/{attempts}; waiting {delay}s: {last_error}", flush=True)
+            time.sleep(delay)
 
-    if not isinstance(symbols, dict) or not symbols:
-        raise RuntimeError("Market data unavailable")
+    raise RuntimeError(f"Wallex market endpoint unavailable after {attempts} attempts: {last_error}") from last_error
 
-    return symbols
+
+def should_skip_locked_scan(state):
+    """A breached, manually locked paper ledger is immutable until reviewed."""
+    return state.get("risk_lock") is True
 
 
 def parse_market(symbol, item):
@@ -340,8 +372,13 @@ def main():
     print("=" * 45)
 
     state = load_state()
-    state["scan_number"] += 1
+    if should_skip_locked_scan(state):
+        print("RISK LOCK ACTIVE - preserving paper ledger; manual review required")
+        print("NO MARKET REQUESTS, NO PAPER ORDERS, NO STATE MUTATION")
+        print("REAL TRADING: DISABLED")
+        return
 
+    state["scan_number"] += 1
     markets = get_markets()
 
     parsed = {}
