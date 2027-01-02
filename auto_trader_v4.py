@@ -160,6 +160,14 @@ def should_skip_locked_scan(state):
     return state.get("risk_lock") is True
 
 
+def apply_market_data_failure(state, error):
+    """Freeze entries when a current market snapshot cannot be obtained."""
+    state["risk_lock"] = True
+    state["price_data_incomplete"] = True
+    state["last_market_error"] = str(error)[:500]
+    return state
+
+
 def parse_market(symbol, item):
     if symbol.endswith("TMN"):
         quote = "TMN"
@@ -379,7 +387,14 @@ def main():
         return
 
     state["scan_number"] += 1
-    markets = get_markets()
+    try:
+        markets = get_markets()
+    except Exception as error:
+        apply_market_data_failure(state, error)
+        save_state(state)
+        print("MARKET DATA UNAVAILABLE - RISK LOCK ACTIVATED; NO NEW ENTRIES")
+        print("ERROR:", str(error))
+        raise
 
     parsed = {}
     prices = {}
