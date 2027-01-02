@@ -19,10 +19,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Verify Python
         run: |
           python --version
-          python -c "import sys; assert sys.version_info >= (3, 10), sys.version"
+          python -c "import sys; assert sys.version_info[:2] == (3, 12), sys.version"
       - name: Compile V29 research modules
         run: python -m py_compile auto_trader_v29.py auto_trader_v29_gate.py auto_trader_v29_diagnostics.py auto_trader_v29_regime_audit.py auto_trader_v29_portfolio.py
       - name: Run repository tests
