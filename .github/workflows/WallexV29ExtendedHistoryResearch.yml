@@ -35,7 +35,11 @@ jobs:
         run: python -m py_compile auto_trader_v29.py auto_trader_v29_gate.py auto_trader_v29_diagnostics.py auto_trader_v29_regime_audit.py auto_trader_v29_portfolio.py
       - name: Run repository tests
         run: python -m unittest discover -s tests -v
+      - name: Run V29 deterministic engine self-tests
+        run: python -c "import auto_trader_v29 as bot; print('SELF_TESTS:', bot.run_self_tests())"
       - name: Fetch and analyze 730-day public OHLC history
+        env:
+          PYTHONUNBUFFERED: "1"
         run: python -u auto_trader_v29.py
       - name: Validate fresh report and candle-cache pair
         run: |
