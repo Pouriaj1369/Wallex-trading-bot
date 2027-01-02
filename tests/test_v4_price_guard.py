@@ -4,6 +4,15 @@ import auto_trader_v4 as v4
 
 
 class V4PriceGuardTests(unittest.TestCase):
+    def test_locked_ledger_is_skipped_without_mutation(self):
+        state = {"risk_lock": True, "scan_number": 132, "cash_tmn": 1370256.29}
+        snapshot = dict(state)
+        self.assertTrue(v4.should_skip_locked_scan(state))
+        self.assertEqual(state, snapshot)
+
+    def test_unlocked_ledger_may_scan(self):
+        self.assertFalse(v4.should_skip_locked_scan({"risk_lock": False}))
+
     def test_missing_position_price_is_detected(self):
         positions = {"BTCTMN": {"buy_price": 100}, "ETHTMN": {"buy_price": 50}}
         self.assertEqual(
