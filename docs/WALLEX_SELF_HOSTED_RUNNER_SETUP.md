@@ -15,7 +15,7 @@ This is required because the GitHub-hosted Ubuntu and Windows runners tested so 
 3. Choose **Windows** and **x64**.
 4. Follow GitHub's displayed download and extraction commands in PowerShell.
 5. In the configuration command GitHub displays, add the custom label `wallex-network` (GitHub's standard `self-hosted`, `Windows`, and `X64` labels are added automatically). Do not share the temporary registration token.
-6. Start the runner with `.\run.cmd and leave that PowerShell window open while the research runs.
+6. Start the runner with `.\run.cmd` and leave that PowerShell window open while the research runs.
 
 ## Run the research
 1. In GitHub, open **Actions → Wallex V29 Self-Hosted Extended Research**.
