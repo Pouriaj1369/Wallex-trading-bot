@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: wallex-v29-network-matrix-probe
+  group: wallex-v29-network-matrix-probe-v2
   cancel-in-progress: true
 
 jobs:
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-22.04, ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     steps:
