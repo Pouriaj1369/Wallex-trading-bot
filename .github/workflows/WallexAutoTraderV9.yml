@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: wallex-v9-research
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   research:
